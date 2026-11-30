@@ -262,3 +262,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 
 /* demos sit on a raised panel, so nested tiles step up one level */
 .ds-demo .stats div, .ds-demo .steps li { background: var(--bg-hover); }
+
+/* hero greeting sits inside the selection frame */
+.hero .frame h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-display); line-height: 1.05; letter-spacing: -0.02em; }
+.hero .bio { margin-top: var(--space-6); }
