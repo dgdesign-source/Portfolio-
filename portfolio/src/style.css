@@ -274,3 +274,8 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 
 /* section titles match the hero: serif */
 .sec-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.015em; }
+
+/* hero: no selection frame; the role label sits above the greeting */
+.hero .frame { display: block; padding: 0; margin: 0; }
+.hero .frame::before, .hero .h { display: none; }
+.hero .frame-label { position: static; display: inline-block; margin: 0 0 var(--space-4); animation: none; }
