@@ -28,6 +28,7 @@ jobs:
           python-version: "3.12"
 
       - name: Build site
+        working-directory: portfolio
         env:
           PORTFOLIO_EMAIL: ${{ vars.PORTFOLIO_EMAIL }}
         run: python3 build.py --download
@@ -36,12 +37,12 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add site/assets/files || true
+          git add portfolio/site/assets/files || true
           git diff --cached --quiet || (git commit -m "Save portfolio images [skip ci]" && git push)
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: portfolio/site
       - id: deployment
         uses: actions/deploy-pages@v4
