@@ -213,3 +213,12 @@ blockquote cite { font-style: normal; font-family: var(--sans); font-size: var(-
   .phones { grid-template-columns: repeat(2, 1fr); }
   .prose { font-size: 1.125rem; }
 }
+
+/* case studies in two columns (phones: one column) */
+.cases { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 3rem; }
+.case img { border-radius: 10px; }
+.case-text { grid-template-columns: 1fr; }
+.case-text .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; padding-top: 0.9rem; max-width: none; }
+.case h3 { font-size: var(--step-1); line-height: 1.25; }
+.case p { font-size: 1.125rem; }
+@media (max-width: 760px) { .cases { grid-template-columns: 1fr; } }
