@@ -20,7 +20,7 @@ SITE = {
     "linkedin": "https://www.linkedin.com/in/dan-guo/",
     "resume": S3 + "/Resume_Product_Designer_Dan_Guo_2026_d8G.pdf",
     "url": "",  # set to https://yourdomain.com once live, for social previews
-    "bio": "I’m a product designer driven by a passion for crafting intuitive, user-focused experiences that make a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
+    "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
 ORDER = ["smartops", "sprint", "intranet"]
 GATED = [
@@ -271,10 +271,10 @@ def build_home(cases):
     body = f"""<section class="hero">
   <div class="frame">
     <span class="frame-label" aria-hidden="true">{html.escape(SITE['role'])}</span>
-    <h1>{SITE['name']}</h1>
+    <h1>Hi, I’m Dan</h1>
     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
   </div>
-  <p class="statement">I design B2B tools and internal platforms for the people who run the work.</p>
+  
   <p class="bio">{html.escape(SITE['bio'])}</p>
   <div class="hero-actions"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{asset(SITE['resume'], p)}">Resume</a></div>
 </section>
@@ -315,7 +315,7 @@ DS_COLORS = [
                   ("brand-subtle", "teal-950 · tinted chip"), ("on-brand", "#041D1D · text on teal")]),
 ]
 DS_TYPE = [
-    ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">I design B2B tools.</p>'),
+    ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
     ("text-2xl", "Schibsted 700 · 44px · page titles", '<p style="margin:0;font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.025em;line-height:1">SmartOps</p>'),
     ("text-xl", "Schibsted 700 · 30px · section headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Selected work</p>'),
     ("text-lg", "Schibsted 700 · 22px · card titles", '<p style="margin:0;font-size:var(--text-lg);font-weight:700">Company Intranet</p>'),
