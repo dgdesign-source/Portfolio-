@@ -278,7 +278,7 @@ def build_home(cases):
   <p class="bio">{html.escape(SITE['bio'])}</p>
   <div class="hero-actions"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{asset(SITE['resume'], p)}">Resume</a></div>
 </section>
-{shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items)}
+{shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items).replace('class="shelf"', 'class="shelf grid"')}
 {side}
 {contact_block("Let’s talk")}"""
     return page(f"{SITE['name']} — {SITE['role']}", SITE["bio"], body, p, "home")
@@ -403,7 +403,7 @@ def build_design_system(cases):
 
   <h3>Shelf card</h3>
   <div class="ds-demo stack"><ul class="chips" style="display:block">{case_card(sample, p).replace('<li>', '<li style="list-style:none">')}</ul></div>
-  <span class="ds-tag">.card › .card-media + .card-body. Lives in a horizontal .shelf with scroll snapping; arrows on desktop, swipe on phones.</span>
+  <span class="ds-tag">.card › .card-media + .card-body. On the home page it sits in a two-column .shelf.grid (one column on phones); at the end of each case study it sits in a horizontal .shelf with arrows.</span>
 
   <h3>Metrics</h3>
   <div class="ds-demo stack"><dl class="stats" style="margin:0"><div><dt>6x</dt><dd>faster estimates</dd></div><div><dt>70%</dt><dd>error reduction</dd></div><div><dt>80%</dt><dd>user adoption</dd></div></dl></div>
