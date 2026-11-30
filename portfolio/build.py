@@ -39,6 +39,51 @@ SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations
 
 DOWNLOAD = "--download" in sys.argv
 
+# ---------- thumbnails uploaded to src/ (replace the uxfolio originals) ----------
+THUMB_FILES = {
+    "smartops": "SmartOps-thumb.jpg",
+    "six-hour-design-sprint": "6-Hour Design Sprint-thumb.png",
+    "company-intranet": "Company intranet-thumb.jpg",
+}
+GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
+GATED[1]["thumb"] = "thumb:construction platform-thumb.jpg"
+THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
+
+
+def thumb_out(name):
+    base = re.sub(r"[^a-z0-9]+", "-", os.path.splitext(name)[0].lower()).strip("-")
+    return f"assets/thumbs/{base}.jpg"
+
+
+def process_thumbs():
+    names = list(THUMB_FILES.values()) + [g["thumb"][6:] for g in GATED if g["thumb"].startswith("thumb:")]
+    os.makedirs(os.path.join(OUT, "assets", "thumbs"), exist_ok=True)
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for n in names:
+        src = os.path.join(ROOT, "src", n)
+        dest = os.path.join(OUT, thumb_out(n))
+        if not os.path.exists(src):
+            print("  missing thumbnail:", n)
+            continue
+        if Image is None:
+            shutil.copy(src, dest)  # without Pillow the original is used as-is
+            continue
+        im = Image.open(src)
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            bg = Image.new("RGB", im.size, (16, 18, 18))
+            bg.paste(im, mask=im.split()[-1])
+            im = bg
+        else:
+            im = im.convert("RGB")
+        if im.width > THUMB_WIDTH:
+            im = im.resize((THUMB_WIDTH, round(im.height * THUMB_WIDTH / im.width)), Image.LANCZOS)
+        im.save(dest, "JPEG", quality=82, optimize=True, progressive=True)
+        print("  thumbnail", thumb_out(n), f"{os.path.getsize(dest) // 1024}KB")
+
 
 # ---------- assets ----------
 def local_name(url):
@@ -49,6 +94,8 @@ def local_name(url):
 
 def asset(url, prefix):
     """Local copy if downloaded, otherwise the original remote URL."""
+    if url.startswith("thumb:"):
+        return prefix + thumb_out(url[6:])
     if not url.startswith("http") or "uxfolio" not in url:
         return url
     rel = local_name(url)
@@ -82,6 +129,8 @@ def parse(path):
             blocks.append((tag, val))
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["blocks"] = blocks
+    if meta.get("slug") in THUMB_FILES:
+        meta["thumb"] = "thumb:" + THUMB_FILES[meta["slug"]]
     return meta
 
 
@@ -455,6 +504,7 @@ def build_design_system(cases):
 
 def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
+    process_thumbs()
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     for name in ("style.css", "favicon.svg", "Dglogo.png"):
         src = os.path.join(ROOT, "src", name)
