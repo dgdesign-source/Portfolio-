@@ -148,6 +148,30 @@ def render_blocks(cs, prefix):
 
 
 # ---------- pages ----------
+ARROW_L = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>'
+ARROW_R = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>'
+
+SCRIPT = """<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){
+      var t=b.textContent;b.textContent='Copied';b.classList.add('done');
+      setTimeout(function(){b.textContent=t;b.classList.remove('done')},1800);
+    });
+  });
+});
+document.querySelectorAll('[data-shelf]').forEach(function(sec){
+  var track=sec.querySelector('.shelf'), prev=sec.querySelector('[data-prev]'), next=sec.querySelector('[data-next]');
+  if(!track||!prev||!next) return;
+  function step(){ var c=track.querySelector('li'); return c ? c.getBoundingClientRect().width + 24 : 400; }
+  function update(){ prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; }
+  prev.addEventListener('click',function(){ track.scrollBy({left:-step(),behavior:'smooth'}); });
+  next.addEventListener('click',function(){ track.scrollBy({left:step(),behavior:'smooth'}); });
+  track.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+});
+</script>"""
+
+
 def page(title, desc, body, prefix, current=""):
     work_cur = ' aria-current="page"' if current == "work" else ""
     og = f'<meta property="og:url" content="{SITE["url"]}">' if SITE["url"] else ""
@@ -176,9 +200,9 @@ def page(title, desc, body, prefix, current=""):
   <a class="mark" href="{prefix}index.html" aria-label="Dan Guo, home"><img src="{prefix}assets/Dglogo.png" alt="" width="36" height="36"></a>
   <nav aria-label="Main">
     <a href="{prefix}index.html#work"{work_cur}>Work</a>
-    <a href="{resume}">Resume</a>
+    <a class="nav-hide" href="{resume}">Resume</a>
     <a href="{SITE['linkedin']}">LinkedIn</a>
-    <a class="nav-cta" href="mailto:{mail}">Email me</a>
+    <a class="btn btn-primary" href="mailto:{mail}">Email me</a>
   </nav>
 </header>
 <main id="main">
@@ -186,18 +210,9 @@ def page(title, desc, body, prefix, current=""):
 </main>
 <footer class="site-foot">
   <p>{SITE['name']}, {SITE['role'].lower()}</p>
-  <p class="foot-links"><a href="mailto:{mail}">Email</a><a href="{SITE['linkedin']}">LinkedIn</a><a href="{resume}">Resume</a></p>
+  <p class="foot-links"><a href="mailto:{mail}">Email</a><a href="{SITE['linkedin']}">LinkedIn</a><a href="{resume}">Resume</a><a href="{prefix}design-system/index.html">Design system</a></p>
 </footer>
-<script>
-document.querySelectorAll('[data-copy]').forEach(function(b){{
-  b.addEventListener('click',function(){{
-    navigator.clipboard.writeText(b.dataset.copy).then(function(){{
-      var t=b.textContent;b.textContent='Copied';b.classList.add('done');
-      setTimeout(function(){{b.textContent=t;b.classList.remove('done')}},1800);
-    }});
-  }});
-}});
-</script>
+{SCRIPT}
 </body>
 </html>
 """
@@ -210,89 +225,213 @@ def contact_block(heading):
   <p>Have a product idea, want to talk through a project, or need a designer? Send me an email.</p>
   <div class="contact-row">
     <a class="email-big" href="mailto:{e}">{e}</a>
-    <button type="button" class="copy" data-copy="{e}">Copy address</button>
+    <button type="button" class="btn btn-secondary" data-copy="{e}">Copy address</button>
   </div>
+</section>"""
+
+
+def chips(items, cls="chip"):
+    return '<ul class="chips">' + "".join(f'<li class="{cls}">{html.escape(t)}</li>' for t in items) + "</ul>"
+
+
+def case_card(cs, prefix):
+    return f"""<li><a class="card" href="{prefix}work/{cs['slug']}/index.html">
+  <div class="card-media"><img src="{asset(cs['thumb'], prefix)}" alt="" loading="lazy"></div>
+  <div class="card-body"><h3>{html.escape(cs['title'])}</h3><p>{html.escape(cs['subtitle'])}</p>{chips(cs['tags'])}</div>
+</a></li>"""
+
+
+def gated_card(g, prefix):
+    return f"""<li><a class="card" href="mailto:{SITE['email']}?subject={html.escape(g['title'])}">
+  <div class="card-media"><span class="chip">Shared on request</span><img src="{asset(g['thumb'], prefix)}" alt="" loading="lazy"></div>
+  <div class="card-body"><h3>{html.escape(g['title'])}</h3><p>{html.escape(g['note'])}</p>{chips([g['kind']])}<span class="card-cta">Request access</span></div>
+</a></li>"""
+
+
+def shelf(title, sub, items):
+    return f"""<section class="shelf-section" id="work" data-shelf>
+  <div class="sec-head">
+    <div><h2>{title}</h2><p>{sub}</p></div>
+    <div class="shelf-nav">
+      <button type="button" class="icon-btn" data-prev aria-label="Previous project">{ARROW_L}</button>
+      <button type="button" class="icon-btn" data-next aria-label="Next project">{ARROW_R}</button>
+    </div>
+  </div>
+  <ol class="shelf">{''.join(items)}</ol>
 </section>"""
 
 
 def build_home(cases):
     p = ""
-    rows = []
-    for cs in cases:
-        tags = "".join(f"<li>{html.escape(t)}</li>" for t in cs["tags"])
-        rows.append(f"""<li class="case">
-  <a href="work/{cs['slug']}/index.html">
-    <img src="{asset(cs['thumb'], p)}" alt="" loading="lazy">
-    <div class="case-text">
-      <h3>{html.escape(cs['title'])}</h3>
-      <p>{html.escape(cs['subtitle'])}</p>
-      <ul class="tags">{tags}</ul>
-    </div>
-  </a>
-</li>""")
-    gated = "".join(f"""<li class="gated">
-  <img src="{asset(g['thumb'], p)}" alt="" loading="lazy">
-  <div>
-    <p class="kind">{html.escape(g['kind'])}</p>
-    <h3>{html.escape(g['title'])}</h3>
-    <p>{html.escape(g['note'])}</p>
-    <a href="mailto:{SITE['email']}?subject={html.escape(g['title'])}">Request access</a>
-  </div>
-</li>""" for g in GATED)
-    side = "".join(f"""<li class="side">
+    items = [case_card(c, p) for c in cases] + [gated_card(g, p) for g in GATED]
+    side = "".join(f"""<section class="side">
   <img src="{asset(s['img'], p)}" alt="" loading="lazy">
-  <div><h3>{html.escape(s['title'])}</h3><p>{html.escape(s['desc'])}</p><a href="{s['href']}">{html.escape(s['cta'])}</a></div>
-</li>""" for s in SIDE)
-
+  <div><p class="kind">Side project</p><h3>{html.escape(s['title'])}</h3><p>{html.escape(s['desc'])}</p><a class="btn btn-secondary" href="{s['href']}">{html.escape(s['cta'])}</a></div>
+</section>""" for s in SIDE)
     body = f"""<section class="hero">
   <div class="frame">
     <span class="frame-label" aria-hidden="true">{html.escape(SITE['role'])}</span>
     <h1>{SITE['name']}</h1>
     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
   </div>
-  <p class="role">I design B2B tools and internal platforms for the people who run the work.</p>
+  <p class="statement">I design B2B tools and internal platforms for the people who run the work.</p>
   <p class="bio">{html.escape(SITE['bio'])}</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{asset(SITE['resume'], p)}">Resume</a></div>
 </section>
-
-<section class="work" id="work">
-  <h2>Case studies</h2>
-  <ol class="cases">
-{''.join(rows)}
-  </ol>
-  <h2 class="sub">Shared on request</h2>
-  <ul class="gated-list">{gated}</ul>
-  <h2 class="sub">Side projects</h2>
-  <ul class="side-list">{side}</ul>
-</section>
-
-{contact_block("Let’s talk")}"""
+{shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items)}
+{side}
+{contact_block("Have a product that needs a designer?")}"""
     return page(f"{SITE['name']} — {SITE['role']}", SITE["bio"], body, p, "home")
 
 
 def build_case(cs, cases):
     p = "../../"
     hero = f'<img class="cs-hero" src="{asset(cs["thumb"], p)}" alt="">' if cs.get("hero") == "thumb" else ""
-    others = [c for c in cases if c["slug"] != cs["slug"]]
-    more = "".join(f"""<li><a href="{p}work/{o['slug']}/index.html"><img src="{asset(o['thumb'], p)}" alt="" loading="lazy"><span>{html.escape(o['title'])}</span></a></li>""" for o in others)
-    tags = "".join(f"<li>{html.escape(t)}</li>" for t in cs["tags"])
+    others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     body = f"""<article class="cs">
   <header class="cs-head">
     <a class="back" href="{p}index.html#work">All work</a>
     <h1>{html.escape(cs['title'])}</h1>
     <p class="cs-sub">{html.escape(cs['subtitle'])}</p>
-    <ul class="tags">{tags}</ul>
+    {chips(cs['tags'])}
   </header>
   {hero}
   <div class="prose">
 {render_blocks(cs, p)}
   </div>
 </article>
-<section class="more">
-  <h2>More case studies</h2>
-  <ul>{more}</ul>
-</section>
+{shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
 {contact_block("Want to work together?")}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
+
+
+# ---------- design system page ----------
+DS_COLORS = [
+    ("Primitives", [("neutral-950", "#101212"), ("neutral-900", "#181B1B"), ("neutral-800", "#242828"), ("neutral-700", "#343939"),
+                    ("neutral-400", "#9AA3A3"), ("neutral-50", "#F1F4F3"), ("teal-300", "#5FD6D6"), ("teal-400", "#04BFBF"), ("teal-950", "#062A2A")]),
+    ("Semantic", [("bg", "neutral-950 · page"), ("bg-raised", "neutral-900 · cards, tiles"), ("bg-hover", "neutral-800 · chips, hover"),
+                  ("line", "neutral-700 · dividers"), ("text", "neutral-50 · body text"), ("text-muted", "neutral-400 · secondary text"),
+                  ("brand", "teal-400 · logo, actions, accents"), ("brand-hover", "teal-300 · hover, focus ring"),
+                  ("brand-subtle", "teal-950 · tinted chip"), ("on-brand", "#041D1D · text on teal")]),
+]
+DS_TYPE = [
+    ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">I design B2B tools.</p>'),
+    ("text-2xl", "Schibsted 700 · 44px · page titles", '<p style="margin:0;font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.025em;line-height:1">SmartOps</p>'),
+    ("text-xl", "Schibsted 700 · 30px · section headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Selected work</p>'),
+    ("text-lg", "Schibsted 700 · 22px · card titles", '<p style="margin:0;font-size:var(--text-lg);font-weight:700">Company Intranet</p>'),
+    ("text-read", "Newsreader 400 · 19px · case study text", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-read)">The client’s legacy estimation process relied on paper forms and siloed spreadsheets.</p>'),
+    ("text-md", "Schibsted 400 · 17px · interface", '<p style="margin:0">Have a product idea? Send me an email.</p>'),
+    ("text-sm", "Schibsted 500 · 15px · nav, buttons, captions", '<p style="margin:0;font-size:var(--text-sm);font-weight:500">Request access</p>'),
+    ("text-xs", "Schibsted 400 · 13px · chips, labels", '<p style="margin:0;font-size:var(--text-xs);color:var(--text-muted)">B2B SaaS</p>'),
+]
+DS_SPACE = [("space-1", 4), ("space-2", 8), ("space-3", 12), ("space-4", 16), ("space-5", 24), ("space-6", 32), ("space-7", 48), ("space-8", 64), ("space-9", 96), ("space-10", 128)]
+DS_RADIUS = [("radius-sm", "6px · focus ring"), ("radius-md", "12px · images, tiles"), ("radius-lg", "20px · shelf cards, hero images"), ("radius-pill", "999px · buttons, chips")]
+
+
+def build_design_system(cases):
+    p = "../"
+    sw = ""
+    for group, items in DS_COLORS:
+        cells = "".join(
+            f'<div class="swatch"><i style="background:{v if v.startswith("#") else "var(--" + k + ")"}"></i><div><b>--{k}</b><span>{html.escape(v)}</span></div></div>'
+            for k, v in items)
+        sw += f'<h3>{group}</h3><div class="ds-grid">{cells}</div>'
+    typ = "".join(f'<div class="ds-row"><code><b>--{k}</b>{html.escape(d)}</code><div>{ex}</div></div>' for k, d, ex in DS_TYPE)
+    spc = "".join(f'<div class="ds-row"><code><b>--{k}</b>{px}px</code><div class="space-bar" style="width:{px}px"></div></div>' for k, px in DS_SPACE)
+    rad = "".join(f'<div class="ds-row"><code><b>--{k}</b>{html.escape(d)}</code><div class="radius-box" style="border-radius:var(--{k})"></div></div>' for k, d in DS_RADIUS)
+    sample = cases[0]
+    toc = "".join(f'<li><a class="chip" href="#{a}">{t}</a></li>' for a, t in [("principles", "Principles"), ("color", "Color"), ("type", "Typography"), ("space", "Spacing"), ("radius", "Radius"), ("components", "Components"), ("motion", "Motion")])
+    body = f"""<section class="ds-intro">
+  <a class="back" href="{p}index.html">Home</a>
+  <h1>Design system</h1>
+  <p>The tokens and components this site is built from. Everything on this page is rendered with the site’s own stylesheet, so it always matches the live pages.</p>
+  <ul class="ds-toc">{toc}</ul>
+</section>
+
+<section class="ds-sec" id="principles">
+  <h2>Principles</h2>
+  <p>Gallery shelf: the work is the picture, and everything around it stays quiet.</p>
+  <ul class="ds-rules">
+    <li><b>Show work whole.</b> Thumbnails and screenshots keep their real proportions. Nothing gets cropped to fit a box.</li>
+    <li><b>One accent.</b> Teal comes from the logo and marks actions, links, focus and results. Nothing else is colored.</li>
+    <li><b>Serif speaks, sans works.</b> Newsreader carries statements and long reading; Schibsted Grotesk carries interface and headings.</li>
+    <li><b>Tokens only.</b> New styles use the variables below; no one-off hex values or pixel sizes.</li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="color">
+  <h2>Color</h2>
+  <p>Primitives hold the raw values. Components only use the semantic names, so a palette change happens in one place.</p>
+  {sw}
+</section>
+
+<section class="ds-sec" id="type">
+  <h2>Typography</h2>
+  <p>Two families, eight sizes. Body text stays at 17px or larger; reading text runs at 19px with a 40rem measure.</p>
+  {typ}
+</section>
+
+<section class="ds-sec" id="space">
+  <h2>Spacing</h2>
+  <p>A 4px base. Small steps for inside components, large steps for the space between sections.</p>
+  {spc}
+</section>
+
+<section class="ds-sec" id="radius">
+  <h2>Radius</h2>
+  <p>Larger surfaces get larger corners.</p>
+  {rad}
+</section>
+
+<section class="ds-sec" id="components">
+  <h2>Components</h2>
+  <p>Each one as it appears on the site, with its class name.</p>
+
+  <h3>Buttons</h3>
+  <div class="ds-demo">
+    <a class="btn btn-primary" href="#components">Email me</a>
+    <a class="btn btn-secondary" href="#components">Resume</a>
+    <button type="button" class="icon-btn" aria-label="Previous">{ARROW_L}</button>
+    <button type="button" class="icon-btn" aria-label="Next">{ARROW_R}</button>
+    <button type="button" class="icon-btn" aria-label="Disabled" disabled>{ARROW_R}</button>
+  </div>
+  <span class="ds-tag">.btn.btn-primary · .btn.btn-secondary · .icon-btn (disabled at the shelf’s ends)</span>
+
+  <h3>Chips</h3>
+  <div class="ds-demo">{chips(sample['tags'])}<span class="chip chip-brand">Shared on request</span></div>
+  <span class="ds-tag">.chip · .chip.chip-brand</span>
+
+  <h3>Shelf card</h3>
+  <div class="ds-demo stack"><ul class="chips" style="display:block">{case_card(sample, p).replace('<li>', '<li style="list-style:none">')}</ul></div>
+  <span class="ds-tag">.card › .card-media + .card-body. Lives in a horizontal .shelf with scroll snapping; arrows on desktop, swipe on phones.</span>
+
+  <h3>Metrics</h3>
+  <div class="ds-demo stack"><dl class="stats" style="margin:0"><div><dt>6x</dt><dd>faster estimates</dd></div><div><dt>70%</dt><dd>error reduction</dd></div><div><dt>80%</dt><dd>user adoption</dd></div></dl></div>
+  <span class="ds-tag">.stats</span>
+
+  <h3>Process steps</h3>
+  <div class="ds-demo stack"><ol class="steps" style="margin:0"><li><span class="step-n">1</span><span class="step-name">Empathize</span></li><li><span class="step-n">2</span><span class="step-name">Define</span></li><li><span class="step-n">3</span><span class="step-name">Design &amp; development</span></li></ol></div>
+  <span class="ds-tag">.steps (only for real sequences)</span>
+
+  <h3>Statement, quote and caption</h3>
+  <div class="ds-demo stack"><div class="prose">
+    <p class="hmw">How might we streamline the sales-to-operations workflow?</p>
+    <blockquote><p>“The design team was able to adapt to our requests without missing a beat.”</p><cite>The client</cite></blockquote>
+    <p class="caption">Home page: main search bar and divisions.</p>
+  </div></div>
+  <span class="ds-tag">.hmw · blockquote · .caption</span>
+</section>
+
+<section class="ds-sec" id="motion">
+  <h2>Motion</h2>
+  <p>One orchestrated moment and small responses to input. All of it turns off when the visitor asks for reduced motion.</p>
+  <ul class="ds-rules">
+    <li><b>Signature:</b> the selection frame draws around the name on load (700ms, --ease).</li>
+    <li><b>Feedback:</b> buttons and borders change color over --dur-fast (150ms); shelf images scale 1.5% on hover over --dur-med (300ms).</li>
+    <li><b>Focus:</b> a 2px --focus outline on every interactive element.</li>
+  </ul>
+</section>"""
+    return page(f"Design system — {SITE['name']}", "Tokens and components for Dan Guo’s portfolio site.", body, p)
 
 
 def main():
@@ -309,12 +448,15 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(build_case(cs, cases))
+    os.makedirs(os.path.join(OUT, "design-system"), exist_ok=True)
+    with open(os.path.join(OUT, "design-system", "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_design_system(cases))
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(page("Page not found", "Page not found",
                      '<section class="hero"><h1 class="nf">This page doesn’t exist.</h1><p class="bio"><a href="/">Go to the home page</a></p></section>', "/"))
     if SITE["email"] == "hello@example.com":
         print("Note: set PORTFOLIO_EMAIL to your address before publishing.")
-    print("Built site/ with", 1 + len(cases), "pages")
+    print("Built site/ with", 2 + len(cases), "pages")
 
 
 if __name__ == "__main__":
