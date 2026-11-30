@@ -49,6 +49,15 @@ GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
 GATED[1]["thumb"] = "thumb:construction platform-thumb.jpg"
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
 
+# Short descriptions shown on the work cards
+SUMMARIES = {
+    "smartops": "A custom platform for a geotechnical and environmental drilling company. It automates estimating, project management and invoicing.",
+    "six-hour-design-sprint": "A mobile trivia game concept that uses role-playing game mechanics to make learning more engaging for students and teachers.",
+    "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
+}
+GATED[0]["note"] = "A redesign of a B2B SaaS platform built on Ruby on Rails about 20 years ago. It moves the product to a modern tech stack with responsive web and mobile layouts so it scales and is easier to use. The case study is a Figma deck, available on request."
+GATED[1]["note"] = "A B2B and B2C SaaS platform that makes construction management simpler for contractors, vendors and homeowners who aren't comfortable with technology. The work also gave the product a consistent brand and made it work across devices. The case study is a Figma deck, available on request."
+
 
 def thumb_out(name):
     base = re.sub(r"[^a-z0-9]+", "-", os.path.splitext(name)[0].lower()).strip("-")
@@ -304,7 +313,7 @@ def chips(items, cls="chip"):
 def case_card(cs, prefix):
     return f"""<li><a class="card" href="{prefix}work/{cs['slug']}/index.html">
   <div class="card-media"><img src="{asset(cs['thumb'], prefix)}" alt="" loading="lazy"></div>
-  <div class="card-body"><h3>{html.escape(cs['title'])}</h3><p>{html.escape(cs['subtitle'])}</p>{chips(cs['tags'])}</div>
+  <div class="card-body"><h3>{html.escape(cs['title'])}</h3><p>{html.escape(SUMMARIES.get(cs['slug'], cs['subtitle']))}</p>{chips(cs['tags'])}</div>
 </a></li>"""
 
 
