@@ -402,7 +402,7 @@ DS_TYPE = [
     ("text-xs", "Schibsted 400 · 13px · chips, labels", '<p style="margin:0;font-size:var(--text-xs);color:var(--text-muted)">B2B SaaS</p>'),
 ]
 DS_SPACE = [("space-1", 4), ("space-2", 8), ("space-3", 12), ("space-4", 16), ("space-5", 24), ("space-6", 32), ("space-7", 48), ("space-8", 64), ("space-9", 96), ("space-10", 128)]
-DS_RADIUS = [("radius-sm", "6px · focus ring"), ("radius-md", "12px · images, tiles"), ("radius-lg", "20px · shelf cards, hero images"), ("radius-pill", "999px · buttons, chips")]
+DS_RADIUS = [("radius-xs", "4px · cards, buttons, inputs"), ("radius-sm", "6px · focus ring"), ("radius-md", "12px · case study images, tiles"), ("radius-lg", "20px · hero images"), ("radius-pill", "999px · chips")]
 
 
 def build_design_system(cases):
