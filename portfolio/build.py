@@ -427,7 +427,7 @@ def build_design_system(cases):
   <h2>Motion</h2>
   <p>One orchestrated moment and small responses to input. All of it turns off when the visitor asks for reduced motion.</p>
   <ul class="ds-rules">
-    <li><b>Signature:</b> the selection frame draws around the name on load (700ms, --ease).</li>
+    <li><b>Page load:</b> no entrance animation; pages appear as they are.</li>
     <li><b>Feedback:</b> buttons and borders change color over --dur-fast (150ms); shelf images scale 1.5% on hover over --dur-med (300ms).</li>
     <li><b>Focus:</b> a 2px --focus outline on every interactive element.</li>
   </ul>
