@@ -259,3 +259,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .prose { font-size: 1.125rem; }
   .ds-row { grid-template-columns: 1fr; gap: var(--space-2); }
 }
+
+/* demos sit on a raised panel, so nested tiles step up one level */
+.ds-demo .stats div, .ds-demo .steps li { background: var(--bg-hover); }
