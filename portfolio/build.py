@@ -222,11 +222,29 @@ def contact_block(heading):
     e = SITE["email"]
     return f"""<section class="contact" id="contact">
   <h2>{heading}</h2>
-  <p>Have a product idea, want to talk through a project, or need a designer? Send me an email.</p>
-  <div class="contact-row">
-    <a class="email-big" href="mailto:{e}">{e}</a>
-    <button type="button" class="btn btn-secondary" data-copy="{e}">Copy address</button>
+  <div class="contact-grid">
+    <div>
+      <p>Have a product idea, want to talk through a project, or need a designer? Send me a message.</p>
+      <p class="contact-direct">Or email me directly at <a href="mailto:{e}">{e}</a><button type="button" class="link-btn" data-copy="{e}">Copy</button></p>
+    </div>
+    <form class="contact-form" data-mailto="{e}">
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button type="submit" class="btn btn-primary">Send message</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
   </div>
+  <script>
+  document.querySelectorAll('.contact-form').forEach(function(f){{
+    f.addEventListener('submit',function(ev){{
+      ev.preventDefault();
+      var n=f.elements['name'].value.trim(), m=f.elements['email'].value.trim(), t=f.elements['message'].value.trim();
+      window.location.href='mailto:'+f.dataset.mailto+'?subject='+encodeURIComponent('Portfolio inquiry from '+n)+'&body='+encodeURIComponent(t+'\\n\\n'+n+'\\n'+m);
+      f.querySelector('.form-note').textContent='Your email app should open with the message ready to send. If it doesn’t, email me at '+f.dataset.mailto+'.';
+    }});
+  }});
+  </script>
 </section>"""
 
 
