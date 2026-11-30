@@ -271,3 +271,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .shelf.grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-7); overflow: visible; margin-right: 0; padding-right: 0; }
 .shelf-section:has(.shelf.grid) .shelf-nav { display: none; }
 @media (max-width: 760px) { .shelf.grid { grid-template-columns: 1fr; } }
+
+/* section titles match the hero: serif */
+.sec-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.015em; }
