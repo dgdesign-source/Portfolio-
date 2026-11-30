@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install image tools
+        run: pip install pillow
+
       - name: Build site
         working-directory: portfolio
         env:
