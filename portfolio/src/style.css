@@ -1,12 +1,13 @@
-/* Dan Guo portfolio — tokens */
+/* Dan Guo portfolio — tokens (dark, after the Figma canvas) */
 :root {
-  --ground: #FFFFFF;
-  --surface: #F3F4F6;
-  --ink: #14171C;
-  --muted: #5D6470;
-  --line: #DDE0E4;
-  --select: #2D5BFF;
-  --select-ink: #1E45D6;
+  color-scheme: dark;
+  --ground: #1E1E1E;
+  --surface: #2C2C2C;
+  --ink: #F2F2F2;
+  --muted: #A8A8A8;
+  --line: #3A3A3A;
+  --select: #4C7DFF;
+  --select-ink: #8AA8FF;
 
   --sans: "Schibsted Grotesk", system-ui, sans-serif;
   --serif: "Newsreader", Georgia, serif;
@@ -105,12 +106,14 @@ main > section, main > article { max-width: var(--wide); margin: 0 auto; padding
 .cases, .gated-list, .side-list, .more ul, .tags { list-style: none; margin: 0; padding: 0; }
 
 .cases { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
-.case a { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; text-decoration: none; }
-.case img { border-radius: 14px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; outline: 1.5px solid transparent; outline-offset: 6px; transition: outline-color 0.15s; }
+.case a { display: block; text-decoration: none; }
+.case img { border-radius: 14px; width: 100%; height: auto; margin-bottom: 1.25rem; outline: 1.5px solid transparent; outline-offset: 6px; transition: outline-color 0.15s; }
+.case-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: start; }
+.case-text .tags { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; padding-top: 0.45rem; max-width: 22rem; }
 .case a:hover img, .case a:focus-visible img { outline-color: var(--select); }
 .case a:focus-visible { outline: none; }
-.case h3 { font-size: var(--step-2); margin: 0 0 0.5rem; letter-spacing: -0.015em; }
-.case p { margin: 0 0 1rem; color: var(--muted); font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; }
+.case h3 { font-size: var(--step-2); margin: 0 0 0.35rem; letter-spacing: -0.015em; }
+.case p { margin: 0; max-width: 40rem; color: var(--muted); font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; }
 .case a:hover h3 { text-decoration: underline; text-decoration-color: var(--select); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -118,7 +121,7 @@ main > section, main > article { max-width: var(--wide); margin: 0 auto; padding
 
 .gated-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .gated { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-.gated img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; filter: saturate(0.6); }
+.gated img { width: 100%; height: auto; filter: saturate(0.7); }
 .gated div { padding: 1.25rem 1.25rem 1.5rem; }
 .gated .kind { font-size: var(--step--1); color: var(--muted); margin: 0 0 0.25rem; }
 .gated h3 { margin: 0 0 0.5rem; font-size: var(--step-1); line-height: 1.25; }
@@ -193,7 +196,7 @@ blockquote cite { font-style: normal; font-family: var(--sans); font-size: var(-
 .more h2 { font-size: var(--step-2); margin: 0 0 1.5rem; }
 .more ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
 .more a { text-decoration: none; display: block; }
-.more img { border-radius: 10px; margin-bottom: 0.75rem; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.more img { border-radius: 10px; margin-bottom: 0.75rem; width: 100%; height: auto; }
 .more span { font-weight: 500; font-size: var(--step-1); }
 .more a:hover span { text-decoration: underline; text-decoration-color: var(--select); }
 
@@ -203,7 +206,8 @@ blockquote cite { font-style: normal; font-family: var(--sans); font-size: var(-
 @media (max-width: 760px) {
   .site-head nav { gap: 1rem; }
   .site-head nav a:not(.nav-cta):nth-child(2) { display: none; }
-  .case a { grid-template-columns: 1fr; }
+  .case-text { grid-template-columns: 1fr; }
+  .case-text .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; padding-top: 0.9rem; }
   .gated-list { grid-template-columns: 1fr; }
   .side { grid-template-columns: 1fr; }
   .side img { max-width: 20rem; }
