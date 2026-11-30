@@ -30,7 +30,7 @@ jobs:
       - name: Build site
         working-directory: portfolio
         env:
-          PORTFOLIO_EMAIL: ${{ vars.PORTFOLIO_EMAIL }}
+          PORTFOLIO_EMAIL: ${{ vars.PORTFOLIOEMAIL }}
         run: python3 build.py --download
 
       - name: Save downloaded images to the repo
