@@ -1,0 +1,77 @@
+META|slug=company-intranet
+META|id=622ce8dbac1f320003deba98
+META|title=Company Intranet
+META|subtitle=Stay connected anywhere through an easy-to-use company intranet app.
+META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/622ce8dbac1f320003deba98/thumbnail/Frame_5812-c88d2296-6c22-4d62-bf2b-7405abe077ef.webp
+META|tags=Responsive web, Enterprise, UX research
+META|hero=thumb
+H3|🚧 The challenge
+P|A fast-growing financial company wanted a custom-built, modern and user-friendly portal for their employees to stay connected with the company. The portal would provide a central place to access the most up-to-date company information, including employee profiles and organizational documents. It also needed to be scalable and customizable.
+H3|💡 The solution
+P|The design team practiced a high level of user-centered design throughout the entire process. We created a responsive web portal that is easy to use, with intelligent search and a modern user experience. The portal is mobile-friendly, so employees can stay connected and aligned with the company from anywhere. It integrates with the client's ADP (Automatic Data Processing) service and uses Single Sign-On (SSO) to log in.
+H3|🛠 Tools we used
+UL|Sketch and Mural for design;React for frontend UI;Azure DevOps for code hosting;Node.js for backend
+H3|🕵🏻‍♂️ My role & design process
+P|I worked as the solo product designer for 3 months and was responsible for the complete end-to-end UX process. Given the creative freedom to tackle challenges, I refined my design framework to deeply understand users' needs and identify the project scope with the project manager and developers. My approach was to research, create user flows, design, validate a suitable solution, and run QA testing.
+STEPS|1. Research
+STEPS|2. Define
+STEPS|3. Ideation
+STEPS|4. Test & Refine
+STEPS|5. Takeaways
+H3|1. Research
+P|We were designing a web portal that needed to be responsive, mobile-friendly and easy to use. We looked into what other popular intranet systems on the market offer and quickly arrived at some critical points that reputable systems have in common:
+H4|Appearance
+P|An employee directory or intranet system can contain a lot of information and features, but the UI should stay simple, with clear hierarchies and without too many colors.
+H4|Intuitiveness
+P|The portal should provide a one-click-access-to-everything experience to streamline quick search, facilitate knowledge sharing, and enable collaboration.
+I|u13JDAsymFoTFpjG.png
+P|Buying off-the-shelf software can be cheaper and more convenient at the start. However, long-term cost, lack of data control, scalability and compatibility can be disadvantages in the long run.
+H3|2. Organize ideas into direction
+H4|User stories
+P|I generated user stories to identify essential features to meet users' needs and project scope:
+UL|Activity / news feed;Search employees and view details;Divisions;Display company executives;Links to useful tools & documents
+H4|Site map
+P|I organized the main features and functionalities through a sitemap to get a high-level overview of the screens and to visualize the navigation structure and hierarchy.
+I|eS6uRicdKlmRo6cG.png
+H3|3. Turning ideas into designs
+P|We decided to provide three design options for the client.
+P|First, with the information architecture laid out, I visualized ideas with quick drawings and wireframes to define design directions.
+P|Second, I created mood boards for each option to guide the UI design and convey the general look and feel of the product.
+P|Last, with a few solid options, I brought them into Sketch and created high-fidelity designs for each option, ready for the client review meeting.
+P|Below are the design options we offered our client:
+H4|Option 1 — Traditional
+I|sbz9U4YLnindRJE7.png
+I|EgBQcwgwUVTU8ESj.png
+H4|Option 2 — Structured
+I|v1YlPXSSqEstKuTo.png
+I|zEFYmWpQwIGH8FoS.png
+H4|Option 3 — Simple
+I|IT4zPuBJ8Z0Ic1oZ.png
+I|4dGpDevgZS1MSzMH.png
+H3|3.1 Iterations & finalization
+P|Our client was thrilled to receive three drastically different designs and chose Option 1 to move into development. Our team worked closely with the client on iterations and kept communication efficient and timely. We identified three critical issues and made the following changes:
+UL|The search function needed to be more visible on the home page, as it is the key feature.;The executives section could be removed, as it was not a top priority.;Profile cards needed to stand out more, and profile detail cards needed to fit a wide range of screen sizes.
+P|Below is the finalized version for development handoff:
+H4|💻 Final web portal design
+I|6DyY5FzMdqQsjjMk.png
+CAP|Home page: main search bar and divisions.
+I|raPyuKYUKi3Flm7n.png
+CAP|Employee page: browse all employees; search and filters help users quickly find someone. Click “Show more” to load more.
+I|bJK8pr7vzokEoQfe.png
+CAP|Employee profile details: click a profile card to view details.
+I|LLCgaADRRNOMIriu.png
+CAP|Useful links page: browse company-wide documents and links — download PDFs, view CSV files and open external links.
+H4|📱 Final mobile design
+GRID|R4s7VNHsO8bcYZD5.png;0Yt8p1oLmw96AjMx.png;vvE7rAucjn737VFw.png;jaAD5TrLvE6e2W4k.png;Su1dnobOAHDPeJnd.png;S3kz6HH627JmjfWf.png
+H3|4. Test & refine
+P|We conducted internal and external tests to discover design and development issues and keep polishing the product.
+H4|Internal test
+P|I ran QA sessions with the project manager and developers to test each function and workflow. I explained my design rationale and validated it to ensure design and development stayed within the project scope. We also reviewed previous development items, and I provided feedback to ensure the design was implemented properly.
+H4|External test
+P|I created a clickable, high-fidelity prototype in Sketch and shared it with key members of the client's team to conduct a usability test. Their input was invaluable for fine-tuning design and development.
+H4|In conclusion
+P|Overall, the client agreed that the portal works very well across browsers and the appearance is consistent on mobile. The portal is intuitive, the search is slick, and the overall look is visually appealing. The one-click-access-to-everything experience came to life.
+H3|5. Takeaways
+P|This intranet project was smaller and one of my early projects. My focus was to bring an easy-to-use experience to life and keep communication between the team and client clear.
+P|I also learned to look at design from a different perspective — from the management and tech side:
+UL|Thinking about what we can create with various constraints applied;Mapping out key deliverables and validating feasible technology;Laying down project strategy and foundation before diving too deep into the design

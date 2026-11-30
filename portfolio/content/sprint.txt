@@ -1,0 +1,77 @@
+META|slug=six-hour-design-sprint
+META|id=6529b4d880f1a100029a98b8
+META|title=The 6-Hour Design Sprint
+META|subtitle=Crafting an interactive trivia app under pressure.
+META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/6529b4d880f1a100029a98b8/thumbnail/Frame_141-bfbc695d-cce1-46c0-8380-606f9f361980.webp
+META|tags=Design sprint, Mobile game, EdTech
+I|7jygqBgjkg8rWLi4.webp
+H3|Background
+P|An ambitious investor approached my software development agency with an intriguing proposition: run an experimental design sprint to create an innovative trivia app that could break away from traditional, repetitive trivia games to better connect students and educators.
+P|The challenge? We had only six hours, from 10 a.m. to 4 p.m., to ideate, design, and pitch a compelling concept.
+NOTE|Disclaimer: Due to time constraints, free-spell icons and 3D character assets were sourced from the Figma Marketplace. Additionally, the campaign map was generated post-project using Microsoft Copilot to streamline finalization.
+H3|Role & responsibility
+P|Teamed up with one developer and a salesperson, I was the sole product designer tasked with bringing this vision to life. With no room for hesitation, we had to align on a direction quickly, making every decision count. Success hinged on creativity, teamwork, and the ability to craft a product that could captivate and connect users innovatively.
+H3|Problem to solve
+Q|How might we create an innovative trivia app that effectively engages students and educators, making learning more interactive, personalized, and rewarding while overcoming the limitations of traditional trivia platforms?
+H3|Process
+STEPS|1. Research: Understand problems; Identify business and user goals
+STEPS|2. Approach: Ideation; Affinity diagram; 2nd round of research; Solution backed by research data
+STEPS|3. Resolution: Decision made; Create key designs
+STEPS|4. Takeaways: Reflection; Learning
+H3|Research at warp speed
+P|Given the tight deadline and limited resources, I prioritized qualitative research to define the problem space quickly. Fortunately, by interviewing colleagues who had experience as elementary school teachers and a high school summer intern, we uncovered key frustrations with existing trivia platforms like Kahoot and Quizizz. They also shared valuable insights on what an educationally focused trivia experience should offer to meet their needs better.
+H4|Why are trivia games on the market not working for teachers and students?
+P|Research methods used: Interviews | Web search | Hands-on experience (app testing) | Competitor analysis
+I|v1te16XkC3a7uPNt.webp
+H5|Interview: Elementary school teacher — Susanne, aged 42
+P|**Pain points:** Lack of tools technology, training and resources. Students have diverse learning styles.
+P|**Needs:** Support for collaboration, personalization, gamified learning, and rewards for participating.
+I|LuylJpYkCrS7Ml2Z.webp
+H5|Interview: High-school student intern — Adam, age 16
+P|**Pain points:** Boring and repetitive, no clear goals, fear of failure and embarrassment.
+P|**Needs:** Leverage modern tools, establish clear, achievable goals and rewards, and prioritize interactive, hands-on learning experiences over traditional lectures.
+I|csjzHcwemEU1ePrU.webp
+H5|App testing: trivia apps in the market — Kahoot, Quizizz, Gimkit…
+P|**Pain points:** Repetitive gameplay, time-consuming to build custom games.
+P|**Needs:** Accessible on mobile, diversify gameplays, track progression and learning, offer meaningful rewards.
+H3|Approach
+P|Our cross-functional team wasn’t just colleagues. Our shared love for collaborative chaos (Mario Party), story-driven depth (D&D), and RPG progression became the DNA of our ideation. When the clock started ticking, we didn’t just design an app, but we built a game we wished we’d had in school. We initially generated 3 ideas:
+I|KzcW9ss5NLNF0ZbM.webp
+H5|Option 1: Mario Party-style collaborative trivia
+P|An app that can be used in classrooms. Split students into teams to compete in fast-paced trivia challenges on a shared game board.
+I|1cYGUJOl9SqxnCCi.webp
+H5|Option 2: D&D-inspired quest-based trivia
+P|A self-guided experience where students explore virtual worlds by solving subject-specific trivia.
+I|ffCLAzCHfVie247f.webp
+H5|Option 3: Role-play (RPG) trivia hybrid
+P|Battles and character progression are driven by trivia accuracy and speed. Answer questions to “attack” opponents or level up avatars, with rewards for streaks and creativity.
+H4|Weighting trade-offs using an affinity diagram
+P|To prioritize solutions, we used an affinity diagram to cluster pain points, research insights, and constraints into thematic groups. This helped identify which solution aligned best with critical priorities.
+I|UutAFKL7eLRAETGe.webp
+P|Option 3, the “RPG Trivia Hybrid,” scored highest in critical themes, and the RPG mechanics showed real potential. But we needed more data to prove it, so we ran quick quantitative research to support the idea.
+I|omzSaScdTCh7ybX5.webp
+H4|Research validation
+P|Source: Public data | Web search
+I|xL07e9UpA5ZnIIT2.webp
+STATS|80%=of modern-day games have RPG elements and mechanics.;60%=of U.S. gamers are aged 18 to 34, which aligns with our user demographics.;50/50=Almost an even split between male and female players — suitable for reaching a wide audience.
+I|FoOIJ3h5B95sYhdF.webp
+I|BSASjJRJrl32E7Fs.webp
+H3|Concept decided
+P|A role-play (RPG) trivia mobile game to create an immersive experience to connect students and teachers.
+I|2fOBQyV8YxTwOKn9.webp
+I|ABRNZkNEOfLZttAL.webp
+H3|Meet the solution: WitzBattle
+UL|Mobile game;Grow your character;Learning on the go;Choose your learning path;Immersive game-play;Single or multiplayer at your choice
+I|tsG9U9mGH5aCQfb4.webp
+I|jDqXSR6GrWrcQSbV.webp
+CAP|Map illustration was generated by AI.
+I|v9n547AeTDlGwU6S.webp
+I|wqSZV29ldECxxWQA.webp
+I|EagzPLa6Gcwahdnx.webp
+H3|Wrap-up & takeaways
+H5|🏃 The journey
+P|We began with a chaotic brainstorming session, torn between simplicity and innovation. Early interviews revealed that students craved diverse learning experiences, not just quizzes, while teachers needed more accessible technology and tools. The RPG concept emerged from a blend of nostalgia (think Pokémon battles) and data showing RPGs’ popularity.
+H5|🧐 Lessons learned
+UL|**Constraints spark creativity:** Pre-made assets and rapid prototyping saved time.;**Empathy over perfection:** A pixelated dragon mattered less than solving teacher pain points.;**Team synergy:** Developer pragmatism + sales hustle = viable MVP.
+H5|🎯 Outcome
+UL|**Won a cash prize for creativity:** Validated the concept’s potential.;**Future vision:** Nourish a great customer relationship and earn trust for future cooperation.

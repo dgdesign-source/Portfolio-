@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<meta name="description" content="Page not found">
+<meta property="og:title" content="Page not found">
+<meta property="og:description" content="Page not found">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="mark" href="/index.html" aria-label="Home">dg</a>
+  <nav aria-label="Main">
+    <a href="/index.html#work">Work</a>
+    <a href="https://uxfolio-prod.s3.us-east-1.amazonaws.com/5f9b8b8525654400048afe9f/Resume_Product_Designer_Dan_Guo_2026_d8G.pdf">Resume</a>
+    <a href="https://www.linkedin.com/in/dan-guo/">LinkedIn</a>
+    <a class="nav-cta" href="mailto:hello@example.com">Email me</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero"><h1 class="nf">This page doesn’t exist.</h1><p class="bio"><a href="/">Go to the home page</a></p></section>
+</main>
+<footer class="site-foot">
+  <p>Dan Guo, product designer</p>
+  <p class="foot-links"><a href="mailto:hello@example.com">Email</a><a href="https://www.linkedin.com/in/dan-guo/">LinkedIn</a><a href="https://uxfolio-prod.s3.us-east-1.amazonaws.com/5f9b8b8525654400048afe9f/Resume_Product_Designer_Dan_Guo_2026_d8G.pdf">Resume</a></p>
+</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){
+      var t=b.textContent;b.textContent='Copied';b.classList.add('done');
+      setTimeout(function(){b.textContent=t;b.classList.remove('done')},1800);
+    });
+  });
+});
+</script>
+</body>
+</html>
