@@ -163,7 +163,8 @@ def page(title, desc, body, prefix, current=""):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 {og}
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/Dglogo.png" type="image/png">
+<link rel="apple-touch-icon" href="{prefix}assets/Dglogo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -172,7 +173,7 @@ def page(title, desc, body, prefix, current=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <a class="mark" href="{prefix}index.html" aria-label="Home">dg</a>
+  <a class="mark" href="{prefix}index.html" aria-label="Dan Guo, home"><img src="{prefix}assets/Dglogo.png" alt="" width="36" height="36"></a>
   <nav aria-label="Main">
     <a href="{prefix}index.html#work"{work_cur}>Work</a>
     <a href="{resume}">Resume</a>
@@ -297,8 +298,10 @@ def build_case(cs, cases):
 def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    for name in ("style.css", "favicon.svg"):
-        shutil.copy(os.path.join(ROOT, "src", name), os.path.join(OUT, "assets", name))
+    for name in ("style.css", "favicon.svg", "Dglogo.png"):
+        src = os.path.join(ROOT, "src", name)
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(OUT, "assets", name))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_home(cases))
     for cs in cases:
