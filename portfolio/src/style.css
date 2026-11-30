@@ -50,10 +50,8 @@ a:hover { color: var(--select-ink); }
   max-width: var(--wide); margin: 0 auto; padding: 1.25rem var(--gutter);
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.mark {
-  font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none;
-  border: 1.5px solid var(--select); padding: 0.05rem 0.45rem 0.15rem;
-}
+.mark { display: inline-flex; line-height: 0; border-radius: 50%; }
+.mark img { width: 2.25rem; height: 2.25rem; }
 .site-head nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .site-head nav a { text-decoration: none; font-weight: 500; }
 .site-head nav a:hover, .site-head nav a[aria-current] { text-decoration: underline; }
