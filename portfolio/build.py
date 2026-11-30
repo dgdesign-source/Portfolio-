@@ -280,7 +280,7 @@ def build_home(cases):
 </section>
 {shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items)}
 {side}
-{contact_block("Have a product that needs a designer?")}"""
+{contact_block("Let’s talk")}"""
     return page(f"{SITE['name']} — {SITE['role']}", SITE["bio"], body, p, "home")
 
 
