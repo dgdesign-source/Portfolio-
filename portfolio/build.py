@@ -317,7 +317,8 @@ DS_COLORS = [
 DS_TYPE = [
     ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
     ("text-2xl", "Schibsted 700 · 44px · page titles", '<p style="margin:0;font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.025em;line-height:1">SmartOps</p>'),
-    ("text-xl", "Schibsted 700 · 30px · section headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Selected work</p>'),
+    ("text-2xl", "Newsreader 400 · 44px · section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-2xl);line-height:1.1">Selected work</p>'),
+    ("text-xl", "Schibsted 700 · 30px · case study headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Context</p>'),
     ("text-lg", "Schibsted 700 · 22px · card titles", '<p style="margin:0;font-size:var(--text-lg);font-weight:700">Company Intranet</p>'),
     ("text-read", "Newsreader 400 · 19px · case study text", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-read)">The client’s legacy estimation process relied on paper forms and siloed spreadsheets.</p>'),
     ("text-md", "Schibsted 400 · 17px · interface", '<p style="margin:0">Have a product idea? Send me an email.</p>'),
