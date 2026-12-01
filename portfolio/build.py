@@ -409,7 +409,10 @@ SHAPES = {
 
 def build_about():
     p = "../"
-    more = "".join(f'<div class="about-item"><dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>' for t, d in ABOUT_MORE)
+    more = "".join(
+        f'<div class="about-item"><span class="about-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">{SHAPES[sh]}</svg></span>'
+        f'<dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>'
+        for sh, (t, d) in zip(("square", "triangle", "circle"), ABOUT_MORE))
     steps = "".join(
         f'<li><span class="about-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">{SHAPES[sh]}</svg></span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
