@@ -232,6 +232,7 @@ document.querySelectorAll('[data-shelf]').forEach(function(sec){
 
 def page(title, desc, body, prefix, current=""):
     work_cur = ' aria-current="page"' if current == "work" else ""
+    about_cur = ' aria-current="page"' if current == "about" else ""
     og = f'<meta property="og:url" content="{SITE["url"]}">' if SITE["url"] else ""
     resume = asset(SITE["resume"], prefix)
     mail = SITE["email"]
@@ -258,6 +259,7 @@ def page(title, desc, body, prefix, current=""):
   <a class="mark" href="{prefix}index.html" aria-label="Dan Guo, home"><img src="{prefix}assets/Dglogo.png" alt="" width="36" height="36"></a>
   <nav aria-label="Main">
     <a href="{prefix}index.html#work"{work_cur}>Work</a>
+    <a href="{prefix}about/index.html"{about_cur}>About</a>
     <a class="nav-hide" href="{resume}">Resume</a>
     <a href="{SITE['linkedin']}">LinkedIn</a>
     <a class="btn btn-primary" href="mailto:{mail}">Email me</a>
@@ -378,6 +380,63 @@ def build_case(cs, cases):
 {shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
 {contact_block("Want to work together?")}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
+
+
+# ---------- about page ----------
+ABOUT_MORE = [
+    ("From graphic design to product",
+     "I started out in graphic design and branding at Rileys and TC Energy. Then I moved into product, and I've since led design at Bolster, Geoforce IoT, Launchcode and RV Standby. My eye for detail came along with me."),
+    ("Lots of different products",
+     "I've worked on B2B tools and consumer apps, brand-new products and old systems that needed a refresh. So far that's included construction and renovation software, an IoT platform and a health and fitness app. Each one needed something a little different from me."),
+    ("Always learning",
+     "Outside of work I hang out in design communities, online and at Calgary UX. I've jumped into design contests, done some work for a non-profit, and I like mentoring and coaching other designers."),
+]
+ABOUT_STEPS = [
+    ("square", "Research", "Empathize with users, understand their problems and needs, and look at possible solutions."),
+    ("triangle", "Design guides", "Set up the style guide, design system and a web accessibility checklist."),
+    ("circle", "User stories", "Map the journey, write personas, and pin down goals and pain points."),
+    ("square", "Conceptualize", "Explore options, test technical feasibility, and prototype."),
+    ("triangle", "Define and iterate", "Iterate on the design, document it, and get it ready for dev handoff."),
+    ("circle", "Dev handoff", "Align with developers, document decisions, and work closely with them through implementation."),
+    ("square", "Monitor and improve", "Collect feedback from customer success and users, track how the product performs, and find the next things to improve."),
+]
+SHAPES = {
+    "square": '<rect x="1.5" y="1.5" width="13" height="13"/>',
+    "triangle": '<path d="M8 2 L14.5 14 H1.5 Z" stroke-linejoin="round"/>',
+    "circle": '<circle cx="8" cy="8" r="6.5"/>',
+}
+
+
+def build_about():
+    p = "../"
+    more = "".join(f'<div class="about-item"><dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>' for t, d in ABOUT_MORE)
+    steps = "".join(
+        f'<li><span class="about-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">{SHAPES[sh]}</svg></span>'
+        f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
+        for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
+    body = f"""<section class="about-intro">
+  <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="128" height="128">
+  <div>
+    <h1>Hi, I’m Dan.</h1>
+    <p>I’m a product designer in Calgary. I’ve been designing products end to end for over five years, and before that I spent about eight years doing graphic design and branding.</p>
+    <p>My favourite quote is Bruce Lee’s “be water, my friend,” and it’s pretty much how I approach design. Every product, team and problem is a different shape, so I go with the flow and adjust how I work to fit it.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
+  </div>
+</section>
+
+<section class="about-sec" aria-labelledby="more">
+  <h2 id="more">A bit more about me</h2>
+  <dl class="about-more">{more}</dl>
+</section>
+
+<section class="about-sec" aria-labelledby="how">
+  <h2 id="how">How I work</h2>
+  <p class="about-lede">This is roughly how I work. Every project bends it a bit, but these are the steps I keep coming back to.</p>
+  <ol class="about-steps">{steps}</ol>
+  <p class="about-lede about-end">Want to see it in action? My case studies walk through real projects and the calls I made along the way. <a href="{p}index.html#work">Take a look.</a></p>
+</section>
+{contact_block("Want to work together?")}"""
+    return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than five years of end-to-end product design and eight years in graphic design and branding.", body, p, "about")
 
 
 # ---------- design system page ----------
@@ -514,7 +573,7 @@ def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
     process_thumbs()
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    for name in ("style.css", "favicon.svg", "Dglogo.png"):
+    for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png"):
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
             shutil.copy(src, os.path.join(OUT, "assets", name))
@@ -525,6 +584,9 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(build_case(cs, cases))
+    os.makedirs(os.path.join(OUT, "about"), exist_ok=True)
+    with open(os.path.join(OUT, "about", "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_about())
     os.makedirs(os.path.join(OUT, "design-system"), exist_ok=True)
     with open(os.path.join(OUT, "design-system", "index.html"), "w", encoding="utf-8") as f:
         f.write(build_design_system(cases))
@@ -533,7 +595,7 @@ def main():
                      '<section class="hero"><h1 class="nf">This page doesn’t exist.</h1><p class="bio"><a href="/">Go to the home page</a></p></section>', "/"))
     if SITE["email"] == "hello@example.com":
         print("Note: set PORTFOLIO_EMAIL to your address before publishing.")
-    print("Built site/ with", 2 + len(cases), "pages")
+    print("Built site/ with", 3 + len(cases), "pages")
 
 
 if __name__ == "__main__":
