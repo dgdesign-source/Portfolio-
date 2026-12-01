@@ -267,7 +267,6 @@ def page(title, desc, body, prefix, current=""):
 {body}
 </main>
 <footer class="site-foot">
-  <p>{SITE['name']}, {SITE['role'].lower()}</p>
   <p class="foot-links"><a href="mailto:{mail}">Email</a><a href="{SITE['linkedin']}">LinkedIn</a><a href="{resume}">Resume</a><a href="{prefix}design-system/index.html">Design system</a></p>
 </footer>
 {SCRIPT}
