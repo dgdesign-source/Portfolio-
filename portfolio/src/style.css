@@ -318,3 +318,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .card:hover h3, .card:focus-visible h3 { text-decoration: none; }
 .card:hover, .card:focus-visible { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); outline: none; }
 .card:hover, .card:focus-visible { color: var(--text); }
+
+/* footer: links only, centered */
+.site-foot { justify-content: center; }
+.foot-links { justify-content: center; }
