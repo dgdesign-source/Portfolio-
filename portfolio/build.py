@@ -217,6 +217,8 @@ def render_blocks(cs, prefix):
 #   ROW|wide      full content width             ROW|divider   thin rule
 #   ROW|bleed     image edge to edge of the window
 #   Add |center to any row to center its text, e.g. ROW|cols-3|center
+#   AT|10:00|Label starts a timeline stop: a sticky rail on the left lists every stop
+#   (META|timeline_title=… heads it); on phones each stop shows as a label instead.
 # Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, NUMS (numbered steps
 # joined by a line, items separated by ;), and I|file|panel|alt
 # ("panel" puts the image on white, for art made for a white page).
@@ -226,12 +228,17 @@ ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center
 def render_rows(cs, prefix):
     rows = []
     for tag, val in cs["blocks"]:
+        if tag == "AT":
+            rows.append(("AT", val, None))
+            continue
         if tag == "ROW":
             kind, _, opts = val.partition("|")
             if kind not in ROW_KINDS:
                 raise ValueError(f"Unknown row {val} in {cs['slug']}")
             rows.append((kind, opts, [[]]))
         elif tag == "COL":
+            if rows[-1][0] == "AT":
+                raise ValueError(f"COL right after AT in {cs['slug']}")
             rows[-1][2].append([])
         else:
             if not rows:
@@ -269,7 +276,16 @@ def render_rows(cs, prefix):
         raise ValueError(f"Unknown tag {tag} in {cs['slug']}")
 
     out = []
+    seg_open = False
     for kind, opts, cols in rows:
+        if kind == "AT":
+            time, _, label = opts.partition("|")
+            if seg_open:
+                out.append("</div>")
+            sid = "t-" + re.sub(r"[^0-9a-z]+", "", time.lower())
+            out.append(f'<div class="x-seg" id="{sid}"><p class="x-seg-time"><span>{html.escape(time)}</span> {html.escape(label)}</p>')
+            seg_open = True
+            continue
         if kind == "divider":
             out.append('<hr class="x-rule">')
             continue
@@ -277,7 +293,31 @@ def render_rows(cs, prefix):
             '<div class="x-col">' + "".join(block(t, v) for t, v in col) + "</div>" for col in cols)
         extra = " x-tc" if "center" in opts.split("|") else ""
         out.append(f'<section class="x-row x-{kind}{extra}">{inner}</section>')
+    if seg_open:
+        out.append("</div>")
     return "\n".join(out)
+
+
+def timeline_rail(cs):
+    """Sticky left timeline for case studies with AT|time|label markers."""
+    stops = [v for t, v in cs["blocks"] if t == "AT"]
+    if not stops:
+        return "", ""
+    items = ""
+    for v in stops:
+        time, _, label = v.partition("|")
+        sid = "t-" + re.sub(r"[^0-9a-z]+", "", time.lower())
+        items += f'<li><a href="#{sid}"><span class="x-tl-time">{html.escape(time)}</span><span class="x-tl-label">{html.escape(label)}</span></a></li>'
+    head = html.escape(cs.get("timeline_title", ""))
+    rail = f'<aside class="x-tl" aria-label="Timeline"><p class="x-tl-head">{head}</p><ol>{items}</ol></aside>'
+    script = """<script>{
+const links=[...document.querySelectorAll('.x-tl a')];
+const segs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const update=()=>{let cur=-1;segs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*0.45)cur=i});
+links.forEach((a,i)=>{a.classList.toggle('done',i<cur);if(i===cur)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
+addEventListener('scroll',update,{passive:true});update();
+}</script>"""
+    return rail, script
 
 
 # ---------- pages ----------
@@ -479,6 +519,9 @@ def build_case_rows(cs, cases):
     fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
                f'<div class="x-laptop">{LAPTOP_SVG}<img src="{fg_src}" alt=""></div></div>') if fg else ""
     mobile_img = "" if fg else f'<img class="x-hero-img" src="{hero_src}" alt="">'
+    rail, tl_script = timeline_rail(cs)
+    rows_html = render_rows(cs, p)
+    body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
     body = f"""<article class="x-case">
   <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
     <div class="x-hero-text">
@@ -489,10 +532,10 @@ def build_case_rows(cs, cases):
     </div>
     {fg_html}{mobile_img}
   </header>
-{render_rows(cs, p)}
+{body_rows}
 </article>
 {shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
-{contact_block("Want to work together?")}"""
+{contact_block("Want to work together?")}{tl_script}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
 
 

@@ -7,6 +7,9 @@ META|tags=Design sprint, Mobile game, EdTech
 META|layout=rows
 META|hero=UAUEwrvZYam87OTU.webp
 META|hero_bg=#F2D9FC
+META|timeline_title=6 hours, 10 a.m. to 4 p.m.
+
+AT|10:00|Briefing & interviews
 
 ROW|split
 I|7jygqBgjkg8rWLi4.webp|panel|One-day design contest, cash prize and bonus
@@ -71,6 +74,8 @@ P|++Needs:++ Accessible on mobile, diversify gameplays, track progression and le
 
 ROW|divider
 
+AT|11:00|Ideas & affinity diagram
+
 ROW|center
 H3|==Approach==
 P|Our cross-functional team wasn’t just colleagues. Our shared love for collaborative chaos _(Mario Party)_, story-driven depth _(D&D)_, and _RPG progression_ became the DNA of our ideation. When the clock started ticking, we didn’t just design an app, but we built a game we wished we’d had in school. **We initially generated 3 ideas:**
@@ -94,6 +99,8 @@ P|To **prioritize** solutions, we used an affinity diagram to cluster pain point
 
 ROW|center
 I|UutAFKL7eLRAETGe.webp||Affinity diagram grouping pain points, insights and constraints
+
+AT|12:30|Decision
 
 ROW|split-r
 H4|Option 3, the “RPG Trivia Hybrid,” scored highest in critical themes, and the RPG mechanics showed real potential.
@@ -129,6 +136,8 @@ P|A role-play (RPG) trivia mobile game to create an immersive experience to conn
 COL
 I|2fOBQyV8YxTwOKn9.webp|panel|Hero character with game icons
 
+AT|1:00–3:30|Screens
+
 ROW|split
 I|ABRNZkNEOfLZttAL.webp|panel|WitzBattle app screens on phones
 COL
@@ -151,6 +160,8 @@ I|wqSZV29ldECxxWQA.webp||WitzBattle app screens
 
 ROW|wide
 I|EagzPLa6Gcwahdnx.webp||WitzBattle app screens
+
+AT|4:00|Pitch
 
 ROW|divider
 

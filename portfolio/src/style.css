@@ -454,3 +454,28 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .x-nums li { font-size: var(--text-sm); }
 }
 .x-case .x-hero .chips { padding-left: 0; }
+
+/* sprint timeline: sticky rail on the left (AT|time|label markers) */
+.x-tl-wrap { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: var(--space-7); }
+.x-tl { position: sticky; top: 6rem; align-self: start; padding-top: var(--space-8); }
+.x-tl-head { font-size: var(--text-xs); color: var(--text-muted); margin: 0 0 var(--space-5); line-height: 1.4; }
+.x-tl ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.x-tl ol::before { content: ""; position: absolute; left: 5px; top: 0.5rem; bottom: 1.75rem; width: 1px; background: var(--line); }
+.x-tl a { position: relative; display: grid; gap: 2px; padding: 0 0 var(--space-5) 1.5rem; color: var(--text-muted); text-decoration: none; transition: color 150ms; }
+.x-tl a::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--text-muted); background: var(--bg); transition: background 150ms, border-color 150ms, box-shadow 150ms; }
+.x-tl a:hover { color: var(--text); }
+.x-tl a.done::before { background: var(--brand); border-color: var(--brand); }
+.x-tl a[aria-current]::before { background: var(--brand); border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-subtle); }
+.x-tl-time { font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.x-tl-label { font-size: var(--text-xs); line-height: 1.35; }
+.x-tl a[aria-current] .x-tl-time { color: var(--brand); }
+.x-tl a[aria-current] .x-tl-label { color: var(--text); }
+.x-seg { scroll-margin-top: 6rem; }
+.x-seg-time { display: none; }
+@media (max-width: 1100px) {
+  .x-tl-wrap { display: block; }
+  .x-tl { display: none; }
+  .x-case .x-seg-time { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-7) 0 0; font-size: var(--text-sm); color: var(--text); }
+  .x-seg-time span { background: var(--brand); color: var(--on-brand); font-weight: 600; padding: 2px var(--space-3); border-radius: var(--radius-pill); font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { .x-tl a, .x-tl a::before { transition: none; } }
