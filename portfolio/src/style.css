@@ -336,15 +336,15 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .about-end a { color: var(--brand); }
 .about-more { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
 .about-item { display: flex; flex-direction: column; gap: var(--space-3); background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: var(--space-6) var(--space-5); }
-.material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: 300; font-style: normal; font-size: 1.375rem; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; display: inline-block; width: 1em; height: 1em; overflow: hidden; visibility: hidden; }
+.material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: 300; font-style: normal; font-size: 2rem; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; display: inline-block; width: 1em; height: 1em; overflow: hidden; visibility: hidden; }
 .icons-ready .material-symbols-outlined { visibility: visible; }
-.about-icon, .about-mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--brand-subtle); color: var(--brand); }
+.about-icon, .about-mark { display: grid; place-items: center start; width: 2rem; height: 2rem; color: var(--brand); }
 .about-icon { margin-bottom: var(--space-2); }
 .about-item dt { font-size: var(--text-lg); font-weight: 500; line-height: 1.3; }
 .about-item dd { margin: 0; color: var(--text-muted); line-height: 1.6; }
 .about-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-7); }
-.about-steps li { position: relative; padding-top: 4.25rem; }
-.about-steps li::before { content: ""; position: absolute; left: 2.75rem; right: calc(-1 * var(--space-6)); top: 1.375rem; height: 1px; background: var(--line); }
+.about-steps li { position: relative; padding-top: 3.5rem; }
+.about-steps li::before { content: ""; position: absolute; left: 2.75rem; right: calc(-1 * var(--space-6)); top: 1rem; height: 1px; background: var(--line); }
 .about-steps li:nth-child(4n)::before, .about-steps li:last-child::before { right: 0; }
 .about-mark { position: absolute; top: 0; left: 0; }
 .about-n { font-size: var(--text-xs); color: var(--text-muted); letter-spacing: 0.08em; }
@@ -355,7 +355,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .about-photo { width: 6.5rem; height: 6.5rem; margin: 0; }
   .about-more { grid-template-columns: 1fr; gap: var(--space-4); }
   .about-steps { grid-template-columns: 1fr; row-gap: 0; }
-  .about-steps li { padding: 0.5rem 0 var(--space-6) 4.25rem; }
-  .about-steps li::before { left: 1.375rem; right: auto; top: 2.75rem; bottom: 0; width: 1px; height: auto; }
+  .about-steps li { padding: 0.25rem 0 var(--space-6) 3.5rem; }
+  .about-steps li::before { left: 1rem; right: auto; top: 2.75rem; bottom: 0; width: 1px; height: auto; }
   .about-steps li:last-child::before { display: none; }
 }
