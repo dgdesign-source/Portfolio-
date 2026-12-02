@@ -465,10 +465,11 @@ def build_case_rows(cs, cases):
     hero_src = asset(f"{S3}/{cs['id']}/{cs['hero']}", p)
     fg = cs.get("hero_img")
     fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
-    fg_html = f'<img class="x-hero-fg" src="{fg_src}" alt="">' if fg else ""
+    fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
+               f'<img class="x-hero-fg" src="{fg_src}" alt=""></div>') if fg else ""
     mobile_img = "" if fg else f'<img class="x-hero-img" src="{hero_src}" alt="">'
     body = f"""<article class="x-case">
-  <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};background-image:url('{hero_src}')">
+  <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
       <h1>{html.escape(cs['title'])}</h1>
