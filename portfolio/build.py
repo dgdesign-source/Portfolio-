@@ -452,7 +452,7 @@ def build_case_rows(cs, cases):
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     hero_src = asset(f"{S3}/{cs['id']}/{cs['hero']}", p)
     body = f"""<article class="x-case">
-  <header class="x-hero" style="--hero-bg:{html.escape(cs.get('hero_bg', '#F1F4F3'))};--hero-img:url('{hero_src}')">
+  <header class="x-hero" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};background-image:url('{hero_src}')">
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
       <h1>{html.escape(cs['title'])}</h1>

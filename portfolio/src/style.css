@@ -372,14 +372,14 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 :root { --paper: #FFFFFF; --hero-ink: #111012; --tag-bad: #FF7EB6; --tag-good: #5FD38A; }
 .x-case { font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.65; }
 .x-hero {
-  margin-inline: calc(50% - 50vw); background: var(--hero-bg) var(--hero-img) right center / cover no-repeat;
+  margin-inline: calc(50% - 50vw); background-position: right center; background-size: cover; background-repeat: no-repeat;
   color: var(--hero-ink); aspect-ratio: 3336 / 1210; max-height: 46rem; min-height: 26rem; display: flex; align-items: center;
 }
 .x-hero-text { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
 .x-hero-text > * { max-width: 26rem; }
 .x-hero .back { color: var(--hero-ink); }
 .x-hero h1 { font-family: var(--font-sans); font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: var(--space-4) 0 var(--space-4); }
-.x-hero p { font-size: var(--text-lg); line-height: 1.4; margin: 0 0 var(--space-5); }
+.x-case .x-hero p { color: var(--hero-ink); font-size: var(--text-lg); line-height: 1.4; margin: 0 0 var(--space-5); }
 .x-hero .chip { color: var(--hero-ink); border-color: rgba(17, 16, 18, .25); background: rgba(255, 255, 255, .35); }
 .x-hero-img { display: none; }
 
@@ -420,7 +420,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-center .x-fig, .x-wide .x-fig { margin-top: var(--space-2); }
 
 @media (max-width: 860px) {
-  .x-hero { aspect-ratio: auto; max-height: none; min-height: 0; flex-direction: column; align-items: stretch; background-image: none; padding-top: var(--space-7); }
+  .x-hero { aspect-ratio: auto; max-height: none; min-height: 0; flex-direction: column; align-items: stretch; background-image: none !important; padding-top: var(--space-7); }
   .x-hero-text > * { max-width: none; }
   .x-hero-img { display: block; width: 100%; height: 15rem; object-fit: cover; object-position: right center; }
   .x-row { padding-block: var(--space-6); }
