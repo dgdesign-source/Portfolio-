@@ -1,7 +1,7 @@
 META|slug=six-hour-design-sprint
 META|id=6529b4d880f1a100029a98b8
 META|title=Level Up in Six Hours
-META|subtitle=Designing WitzBattle, an RPG trivia game for students and teachers, from brief to pitch in one day.
+META|subtitle=Designing an RPG trivia game for students and teachers, from brief to pitch in one day.
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/6529b4d880f1a100029a98b8/thumbnail/Frame_141-bfbc695d-cce1-46c0-8380-606f9f361980.webp
 META|tags=Design sprint, Mobile game, EdTech
 META|layout=rows
