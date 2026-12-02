@@ -97,31 +97,29 @@ I|UutAFKL7eLRAETGe.webp||Affinity diagram grouping pain points, insights and con
 
 ROW|split-r
 H4|Option 3, the “RPG Trivia Hybrid,” scored highest in critical themes, and the RPG mechanics showed real potential.
-H4|But we needed more data to prove it, so we ran quick ==quantitative research== to support the idea.
+H4|But we needed more data to prove it, so we did some quick ==desk research== to support the idea.
 COL
 I|omzSaScdTCh7ybX5.webp||Mapping basic RPG mechanics to users' needs
 
 ROW|center
-H4|Research validation
-P|Source: Public data | Web search
+H4|Desk research: does an RPG fit our players?
+P|To test the idea fast, we checked published data on how kids and teens play games.
 
-ROW|split
-I|xL07e9UpA5ZnIIT2.webp||RPG games illustration
+ROW|cols-3|center
+BIG|85%
+LEAD|of U.S. teens play video games
+P|About 4 in 10 play every day. Kids and teens make up nearly a quarter of all U.S. players.
 COL
-BIG|80%
-P|of modern-day games have RPG elements and mechanics.
+BIG|70%
+LEAD|of teens play on a smartphone
+P|And 43% of tweens (ages 8 to 12) play mobile games daily, so we designed mobile first.
+COL
+BIG|97% & 75%
+LEAD|of teen boys and girls play
+P|An RPG gives both something to play for: battles for players who like **competition**, and quests, collecting and character growth for players driven by **completion** and **fantasy**, the top two motivations for women gamers.
 
-ROW|split-r
-BIG|60%
-P|of U.S. gamers are aged 18 to 34, which aligns with our user demographics.
-COL
-I|FoOIJ3h5B95sYhdF.webp||Chart of U.S. gamers by age
-
-ROW|split
-I|BSASjJRJrl32E7Fs.webp||Chart of gamers by gender
-COL
-BIG|50% split
-P|Almost an even split between male and female players. It brings male and female video game players together, which suits our goal of reaching a wide audience.
+ROW|center
+NOTE|Data updated for this case study. Sources: Pew Research Center, “Teens and Video Games Today” (2024); Entertainment Software Association, “Essential Facts About the U.S. Video Game Industry” (2025); Common Sense Media, “The Common Sense Census: Media Use by Tweens and Teens” (2021); Quantic Foundry, Gamer Motivation Profile research on gender and genre (2017).
 
 ROW|divider
 
