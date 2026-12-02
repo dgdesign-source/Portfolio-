@@ -479,3 +479,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .x-seg-time span { background: var(--brand); color: var(--on-brand); font-weight: 600; padding: 2px var(--space-3); border-radius: var(--radius-pill); font-variant-numeric: tabular-nums; }
 }
 @media (prefers-reduced-motion: reduce) { .x-tl a, .x-tl a::before { transition: none; } }
+/* stat rows: keep numbers on one line, smaller labels */
+.x-tc .x-big { font-size: clamp(2.25rem, 3.4vw, 3.25rem); white-space: nowrap; margin-bottom: var(--space-3); }
+.x-case .x-lead { font-size: var(--text-lg); line-height: 1.35; margin-bottom: var(--space-3); }
+.x-cols-3 h3 { margin-top: 0; }
