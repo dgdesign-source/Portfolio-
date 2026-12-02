@@ -579,7 +579,7 @@ def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
     process_thumbs()
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png"):
+    for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png", "topo.svg"):
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
             shutil.copy(src, os.path.join(OUT, "assets", name))
