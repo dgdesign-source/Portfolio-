@@ -121,7 +121,11 @@ def asset(url, prefix):
 # ---------- content ----------
 def inline(s):
     s = html.escape(s, quote=False)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"==(.+?)==", r'<span class="hl">\1</span>', s)       # accent words
+    s = re.sub(r"!!(.+?)!!", r'<span class="tag-bad">\1</span>', s)   # "Pain points" style label
+    s = re.sub(r"\+\+(.+?)\+\+", r'<span class="tag-good">\1</span>', s)  # "Needs" style label
+    return re.sub(r"(?<![\w/])_(.+?)_(?![\w/])", r"<em>\1</em>", s)
 
 
 def parse(path):
@@ -202,6 +206,65 @@ def render_blocks(cs, prefix):
         else:
             raise ValueError(f"Unknown tag {tag} in {cs['slug']}")
     flush()
+    return "\n".join(out)
+
+
+# ---------- row layout (mirrors the uxfolio originals) ----------
+# A case study with META|layout=rows is written as rows:
+#   ROW|split     image/text columns, 5:6      ROW|split-r   text/image, 6:5
+#   ROW|cols-2 | cols-3 | cols-4   equal columns  (separate columns with COL)
+#   ROW|center    centered narrow column         ROW|center-l  narrow column, left aligned
+#   ROW|wide      full content width             ROW|divider   thin rule
+# Blocks inside a row: H3 H4 H5 P NOTE CAP UL OL BIG, and I|file|panel|alt
+# ("panel" puts the image on white, for art made for a white page).
+ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "divider"}
+
+
+def render_rows(cs, prefix):
+    rows = []
+    for tag, val in cs["blocks"]:
+        if tag == "ROW":
+            if val not in ROW_KINDS:
+                raise ValueError(f"Unknown row {val} in {cs['slug']}")
+            rows.append((val, [[]]))
+        elif tag == "COL":
+            rows[-1][1].append([])
+        else:
+            if not rows:
+                raise ValueError(f"Block before first ROW in {cs['slug']}")
+            rows[-1][1][-1].append((tag, val))
+
+    def block(tag, val):
+        if tag == "I":
+            f, _, rest = val.partition("|")
+            opt, _, alt = rest.partition("|")
+            src = asset(f"{S3}/{cs['id']}/{f}", prefix)
+            cls = "x-fig panel" if opt == "panel" else "x-fig"
+            return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+        if tag in ("H3", "H4", "H5"):
+            lv = {"H3": 2, "H4": 3, "H5": 4}[tag]
+            return f"<h{lv}>{inline(val)}</h{lv}>"
+        if tag == "P":
+            return f"<p>{inline(val)}</p>"
+        if tag == "NOTE":
+            return f'<p class="x-note">{inline(val)}</p>'
+        if tag == "CAP":
+            return f'<p class="x-cap">{inline(val)}</p>'
+        if tag == "BIG":
+            return f'<p class="x-big">{inline(val)}</p>'
+        if tag in ("UL", "OL"):
+            t = tag.lower()
+            return f"<{t}>" + "".join(f"<li>{inline(i)}</li>" for i in val.split(";")) + f"</{t}>"
+        raise ValueError(f"Unknown tag {tag} in {cs['slug']}")
+
+    out = []
+    for kind, cols in rows:
+        if kind == "divider":
+            out.append('<hr class="x-rule">')
+            continue
+        inner = "".join(
+            '<div class="x-col">' + "".join(block(t, v) for t, v in col) + "</div>" for col in cols)
+        out.append(f'<section class="x-row x-{kind}">{inner}</section>')
     return "\n".join(out)
 
 
@@ -363,6 +426,8 @@ def build_home(cases):
 
 def build_case(cs, cases):
     p = "../../"
+    if cs.get("layout") == "rows":
+        return build_case_rows(cs, cases)
     hero = f'<img class="cs-hero" src="{asset(cs["thumb"], p)}" alt="">' if cs.get("hero") == "thumb" else ""
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     body = f"""<article class="cs">
@@ -376,6 +441,27 @@ def build_case(cs, cases):
   <div class="prose">
 {render_blocks(cs, p)}
   </div>
+</article>
+{shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
+{contact_block("Want to work together?")}"""
+    return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
+
+
+def build_case_rows(cs, cases):
+    p = "../../"
+    others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
+    hero_src = asset(f"{S3}/{cs['id']}/{cs['hero']}", p)
+    body = f"""<article class="x-case">
+  <header class="x-hero" style="--hero-bg:{html.escape(cs.get('hero_bg', '#F1F4F3'))};--hero-img:url('{hero_src}')">
+    <div class="x-hero-text">
+      <a class="back" href="{p}index.html#work">All work</a>
+      <h1>{html.escape(cs['title'])}</h1>
+      <p>{html.escape(cs['subtitle'])}</p>
+      {chips(cs['tags'])}
+    </div>
+    <img class="x-hero-img" src="{hero_src}" alt="">
+  </header>
+{render_rows(cs, p)}
 </article>
 {shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
 {contact_block("Want to work together?")}"""

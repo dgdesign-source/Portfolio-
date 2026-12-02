@@ -367,3 +367,63 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .about-steps li::before { left: 1.375rem; right: auto; top: 2.75rem; bottom: 0; width: 1px; height: auto; }
   .about-steps li:last-child::before { display: none; }
 }
+
+/* ---------- case study rows (mirrors the uxfolio layouts) ---------- */
+:root { --paper: #FFFFFF; --hero-ink: #111012; --tag-bad: #FF7EB6; --tag-good: #5FD38A; }
+.x-case { font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.65; }
+.x-hero {
+  margin-inline: calc(50% - 50vw); background: var(--hero-bg) var(--hero-img) right center / cover no-repeat;
+  color: var(--hero-ink); aspect-ratio: 3336 / 1210; max-height: 46rem; min-height: 26rem; display: flex; align-items: center;
+}
+.x-hero-text { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.x-hero-text > * { max-width: 26rem; }
+.x-hero .back { color: var(--hero-ink); }
+.x-hero h1 { font-family: var(--font-sans); font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: var(--space-4) 0 var(--space-4); }
+.x-hero p { font-size: var(--text-lg); line-height: 1.4; margin: 0 0 var(--space-5); }
+.x-hero .chip { color: var(--hero-ink); border-color: rgba(17, 16, 18, .25); background: rgba(255, 255, 255, .35); }
+.x-hero-img { display: none; }
+
+.x-row { padding-block: var(--space-7); }
+.x-split, .x-split-r, .x-cols-2, .x-cols-3, .x-cols-4 { display: grid; column-gap: clamp(var(--space-6), 9vw, 8.5rem); align-items: center; }
+.x-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.x-split-r { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.x-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.x-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-7); align-items: start; }
+.x-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-7); align-items: start; }
+.x-center, .x-center-l { max-width: 41.5rem; margin-inline: auto; }
+.x-center { text-align: center; }
+.x-row + .x-center { padding-top: 0; }
+.x-rule + .x-row, .x-row:first-of-type { padding-top: var(--space-8); }
+.x-rule { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
+
+.x-case h2 { font-size: var(--text-xl); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 var(--space-4); }
+.x-case h3 { font-size: var(--text-lg); font-weight: 500; line-height: 1.3; margin: 0 0 var(--space-3); }
+.x-case h4 { font-size: var(--text-md); font-weight: 600; line-height: 1.4; margin: var(--space-4) 0 var(--space-3); color: var(--text); }
+.x-case h3 + h3 { margin-top: var(--space-5); }
+.x-case p { color: var(--text-muted); margin: 0 0 var(--space-4); }
+.x-case strong { color: var(--text); font-weight: 600; }
+.x-case .hl { color: var(--brand); }
+.tag-bad { color: var(--tag-bad); font-weight: 600; }
+.tag-good { color: var(--tag-good); font-weight: 600; }
+.x-case ul, .x-case ol { color: var(--text-muted); padding-left: 1.3em; margin: 0 0 var(--space-4); }
+.x-case li { margin-bottom: var(--space-1); }
+.x-case li::marker { color: var(--brand); }
+.x-case .x-note { font-size: var(--text-sm); }
+.x-case .x-cap { font-size: var(--text-sm); text-align: center; margin-top: var(--space-3); }
+.x-case .x-big { font-size: clamp(2.75rem, 5vw, 3.75rem); line-height: 1; font-weight: 500; color: var(--brand); margin: 0 0 var(--space-4); letter-spacing: -0.02em; }
+.x-col > :last-child { margin-bottom: 0; }
+.x-fig { margin: 0; }
+.x-fig img { width: 100%; border-radius: var(--radius-md); }
+.x-fig.panel { background: var(--paper); border-radius: var(--radius-md); padding: var(--space-4); }
+.x-fig.panel img { border-radius: 0; }
+.x-cols-3 .x-fig { margin-bottom: var(--space-4); }
+.x-center .x-fig, .x-wide .x-fig { margin-top: var(--space-2); }
+
+@media (max-width: 860px) {
+  .x-hero { aspect-ratio: auto; max-height: none; min-height: 0; flex-direction: column; align-items: stretch; background-image: none; padding-top: var(--space-7); }
+  .x-hero-text > * { max-width: none; }
+  .x-hero-img { display: block; width: 100%; height: 15rem; object-fit: cover; object-position: right center; }
+  .x-row { padding-block: var(--space-6); }
+  .x-split, .x-split-r, .x-cols-2, .x-cols-3 { grid-template-columns: 1fr; row-gap: var(--space-6); }
+  .x-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); column-gap: var(--space-5); }
+}
