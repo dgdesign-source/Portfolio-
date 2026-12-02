@@ -458,6 +458,17 @@ def build_case(cs, cases):
 {contact_block("Want to work together?")}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
 
+# Laptop frame drawn around a hero screenshot (proportions from the uxfolio mockup, 1872x1212)
+LAPTOP_SVG = ('<svg viewBox="0 0 1872 1212" aria-hidden="true">'
+              '<defs><linearGradient id="lt-base" x1="0" y1="0" x2="0" y2="1">'
+              '<stop offset="0" stop-color="#E9EAEC"/><stop offset="1" stop-color="#A9ACB0"/></linearGradient></defs>'
+              '<rect x="189" y="58" width="1494" height="1059" rx="72" fill="#434343"/>'
+              '<rect x="193" y="62" width="1486" height="1051" rx="66" fill="#070607"/>'
+              '<rect x="30" y="1077" width="1812" height="66" rx="10" fill="url(#lt-base)"/>'
+              '<rect x="777" y="1078" width="317" height="22" rx="11" fill="#9DA0A4"/>'
+              '<rect x="130" y="1143" width="119" height="5" rx="2" fill="#434343"/>'
+              '<rect x="1623" y="1143" width="119" height="5" rx="2" fill="#434343"/></svg>')
+
 
 def build_case_rows(cs, cases):
     p = "../../"
@@ -466,7 +477,7 @@ def build_case_rows(cs, cases):
     fg = cs.get("hero_img")
     fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
     fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
-               f'<img class="x-hero-fg" src="{fg_src}" alt=""></div>') if fg else ""
+               f'<div class="x-laptop">{LAPTOP_SVG}<img src="{fg_src}" alt=""></div></div>') if fg else ""
     mobile_img = "" if fg else f'<img class="x-hero-img" src="{hero_src}" alt="">'
     body = f"""<article class="x-case">
   <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">

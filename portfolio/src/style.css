@@ -432,8 +432,10 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* hero with a screen placed inside a device drawn in the background art (positions measured from the original) */
 .x-hero.has-fg { position: relative; min-height: 0; max-height: none; }
 .x-hero-art { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; }
-.x-hero.has-fg .x-hero-text { position: relative; }
-.x-hero-fg { position: absolute; left: 59.8%; top: 44%; width: 18.9%; }
+.x-hero.has-fg .x-hero-text { position: relative; z-index: 1; }
+.x-laptop { position: absolute; left: 57%; top: 31.6%; width: 24.6%; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .18)); }
+.x-laptop svg { display: block; width: 100%; height: auto; }
+.x-laptop img { position: absolute; left: 11.43%; top: 9.82%; width: 77.14%; height: 74.59%; object-fit: cover; object-position: top; }
 .x-bleed { margin-inline: calc(50% - 50vw); padding-block: var(--space-5); }
 .x-bleed .x-fig img { border-radius: 0; }
 .x-tc { text-align: center; }
@@ -447,7 +449,8 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-wide .x-nums, .x-center .x-nums { margin-top: var(--space-2); }
 @media (max-width: 860px) {
   .x-hero-art { position: relative; inset: auto; margin-top: var(--space-6); aspect-ratio: 1.6; background-size: 300% auto; background-position: 78.5% 69%; }
-  .x-hero-fg { left: 22.4%; top: 25.6%; width: 56.7%; }
+  .x-laptop { left: 13.9%; top: 4%; width: 73.7%; }
   .x-bleed { padding-block: var(--space-3); }
   .x-nums li { font-size: var(--text-sm); }
 }
+.x-case .x-hero .chips { padding-left: 0; }
