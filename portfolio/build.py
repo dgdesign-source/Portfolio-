@@ -230,7 +230,7 @@ document.querySelectorAll('[data-shelf]').forEach(function(sec){
 </script>"""
 
 
-def page(title, desc, body, prefix, current=""):
+def page(title, desc, body, prefix, current="", head=""):
     work_cur = ' aria-current="page"' if current == "work" else ""
     about_cur = ' aria-current="page"' if current == "about" else ""
     og = f'<meta property="og:url" content="{SITE["url"]}">' if SITE["url"] else ""
@@ -252,7 +252,7 @@ def page(title, desc, body, prefix, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}assets/style.css">
-</head>
+{head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -392,29 +392,29 @@ ABOUT_MORE = [
      "Outside of work I hang out in design communities, online and at Calgary UX. I've jumped into design contests, done some work for a non-profit, and I like mentoring and coaching other designers."),
 ]
 ABOUT_STEPS = [
-    ("square", "Research", "Empathize with users, understand their problems and needs, and look at possible solutions."),
-    ("triangle", "Design guides", "Set up the style guide, design system and a web accessibility checklist."),
-    ("circle", "User stories", "Map the journey, write personas, and pin down goals and pain points."),
-    ("square", "Conceptualize", "Explore options, test technical feasibility, and prototype."),
-    ("triangle", "Define and iterate", "Iterate on the design, document it, and get it ready for dev handoff."),
-    ("circle", "Dev handoff", "Align with developers, document decisions, and work closely with them through implementation."),
-    ("square", "Monitor and improve", "Collect feedback from customer success and users, track how the product performs, and find the next things to improve."),
+    ("person_search", "Research", "Empathize with users, understand their problems and needs, and look at possible solutions."),
+    ("palette", "Design guides", "Set up the style guide, design system and a web accessibility checklist."),
+    ("route", "User stories", "Map the journey, write personas, and pin down goals and pain points."),
+    ("lightbulb", "Conceptualize", "Explore options, test technical feasibility, and prototype."),
+    ("autorenew", "Define and iterate", "Iterate on the design, document it, and get it ready for dev handoff."),
+    ("code", "Dev handoff", "Align with developers, document decisions, and work closely with them through implementation."),
+    ("monitoring", "Monitor and improve", "Collect feedback from customer success and users, track how the product performs, and find the next things to improve."),
 ]
-SHAPES = {
-    "square": '<rect x="1.5" y="1.5" width="13" height="13"/>',
-    "triangle": '<path d="M8 2 L14.5 14 H1.5 Z" stroke-linejoin="round"/>',
-    "circle": '<circle cx="8" cy="8" r="6.5"/>',
-}
+ABOUT_CARD_ICONS = ("brush", "devices", "school")
+
+
+def icon(name):
+    return f'<span class="material-symbols-outlined" aria-hidden="true">{name}</span>'
 
 
 def build_about():
     p = "../"
     more = "".join(
-        f'<div class="about-item"><span class="about-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">{SHAPES[sh]}</svg></span>'
+        f'<div class="about-item"><span class="about-icon">{icon(sh)}</span>'
         f'<dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>'
-        for sh, (t, d) in zip(("square", "triangle", "circle"), ABOUT_MORE))
+        for sh, (t, d) in zip(ABOUT_CARD_ICONS, ABOUT_MORE))
     steps = "".join(
-        f'<li><span class="about-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">{SHAPES[sh]}</svg></span>'
+        f'<li><span class="about-mark">{icon(sh)}</span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
     body = f"""<section class="about-intro">
@@ -439,7 +439,10 @@ def build_about():
   <p class="about-lede about-end">Want to see it in action? My case studies walk through real projects and the calls I made along the way. <a href="{p}index.html#work">Take a look.</a></p>
 </section>
 {contact_block("Want to work together?")}"""
-    return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than five years of end-to-end product design and eight years in graphic design and branding.", body, p, "about")
+    names = ",".join(sorted(set(ABOUT_CARD_ICONS) | {sh for sh, _, _ in ABOUT_STEPS}))
+    head = (f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names={names}&display=block">\n'
+            '<script>document.fonts&&document.fonts.load(\'24px "Material Symbols Outlined"\',"code").then(function(f){if(f.length)document.documentElement.classList.add("icons-ready")});</script>\n')
+    return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than five years of end-to-end product design and eight years in graphic design and branding.", body, p, "about", head)
 
 
 # ---------- design system page ----------
