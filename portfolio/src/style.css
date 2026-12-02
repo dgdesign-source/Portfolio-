@@ -427,3 +427,25 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .x-split, .x-split-r, .x-cols-2, .x-cols-3 { grid-template-columns: 1fr; row-gap: var(--space-6); }
   .x-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); column-gap: var(--space-5); }
 }
+
+/* row layout additions (SmartOps) */
+.x-hero.has-fg { position: relative; }
+.x-hero-fg { position: absolute; right: max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter)); top: 50%; transform: translateY(-50%); width: min(30rem, 38vw); }
+.x-hero.has-fg .x-hero-text > * { max-width: 34rem; }
+.x-bleed { margin-inline: calc(50% - 50vw); padding-block: var(--space-5); }
+.x-bleed .x-fig img { border-radius: 0; }
+.x-tc { text-align: center; }
+.x-case .x-lead { font-size: var(--text-xl); line-height: 1.3; color: var(--text); }
+.x-quote { margin: var(--space-5) 0 0; padding: var(--space-5) var(--space-6); border-left: 2px solid var(--brand); background: var(--bg-raised); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+.x-case .x-quote p { color: var(--text); font-family: var(--font-serif); font-size: var(--text-read); margin: 0; }
+.x-nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.x-nums li { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); color: var(--text); text-align: center; }
+.x-nums li + li::before { content: ""; position: absolute; top: 1.375rem; right: calc(50% + 2.25rem); left: calc(-50% + 2.25rem); height: 1px; background: var(--line); }
+.x-num { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--text-muted); font-size: var(--text-lg); }
+.x-wide .x-nums, .x-center .x-nums { margin-top: var(--space-2); }
+@media (max-width: 860px) {
+  .x-hero.has-fg { padding-bottom: var(--space-6); }
+  .x-hero-fg { position: static; transform: none; width: 100%; max-width: 28rem; margin: var(--space-6) auto 0; padding-inline: var(--gutter); }
+  .x-bleed { padding-block: var(--space-3); }
+  .x-nums li { font-size: var(--text-sm); }
+}

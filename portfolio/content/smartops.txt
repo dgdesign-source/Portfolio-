@@ -4,83 +4,178 @@ META|title=SmartOps
 META|subtitle=A digital transformation designed to streamline processes and enhance overall business performance.
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/622ce90dac1f320003deba99/thumbnail/Frame_5811-3f2e8541-4c79-4e76-b056-8dfc8e2e1559.webp
 META|tags=B2B SaaS, Web app, Design system
-I|jc1vVkiJRHXh3BVb.png
-I|eSsSg5pNVRjZ2OLv.png
-H3|Context
+META|layout=rows
+META|hero=mGMUhNbEDvxAqtyR.png
+META|hero_bg=#D8F1E1
+META|hero_img=jc1vVkiJRHXh3BVb.png
+
+ROW|split
+I|eSsSg5pNVRjZ2OLv.png||Drilling rig at a job site at sunset
+COL
+H3|==Context==
 P|A fast-growing Canadian geotechnical and environmental drilling company approached our agency to address scaling challenges with technology and maintain market competitiveness.
-P|They sought a back-office solution to replace their manual, paper-based sales-to-operations workflow, which was hindering their ability to scale.
-H3|My role & contribution
-P|I was the sole product designer, collaborating with a team of one product manager, two developers, and one customer success manager.
-P|I led the end-to-end product design process, conducted user interviews, facilitated design sprint updates and presentations, and created and maintained a flexible design system.
-H3|Problem to solve
-Q|How might we streamline the sales-to-operations workflow to enable the sales team to deliver accurate quotes quickly while bridging the gap between field operations and internal teams for seamless project execution?
-I|2raydBgvLFCEH7kT.png
-H4|Solution — Faster estimation with accurate handoffs to operations
-P|A web portal designed for robust estimation to reduce errors and enhance efficiency, empowering the sales team to win more jobs in less time. Seamlessly hand off estimates to operations with a single click.
-I|VLj8OntLKZzTQUXp.png
-H4|Solution — Track and analyze data to measure project success
-P|An overarching operation dashboard with high-level insights and the ability to drill down to individual data points.
-H3|Impact
+P|They sought a back-office solution to replace their **manual, paper-based sales-to-operations** workflow, which was hindering their **ability to scale**.
+
+ROW|divider
+
+ROW|center-l
+H3|==My role & contribution==
+P|I was the sole **product designer**, collaborating with a team of one product manager, two developers, and one customer success manager.
+P|I led the **end-to-end** product design process, conducted **user interviews**, **facilitated design sprint** updates and presentations, and created and maintained a flexible **design system**.
+H3|==Problem to solve==
+P|**How might we** streamline the sales-to-operations workflow to enable the sales team to deliver accurate quotes quickly while bridging the gap between field operations and internal teams for seamless project execution?
+
+ROW|divider
+
+ROW|split
+I|2raydBgvLFCEH7kT.png||SmartOps estimate screen on a laptop
+COL
+H3|==Solution: faster estimation with accurate handoffs to operations==
+P|A web portal designed for robust estimation to **reduce errors** and **enhance efficiency**, empowering the sales team to win more jobs in less time. **Seamlessly** hand off estimates to operations with a single click.
+
+ROW|split
+I|VLj8OntLKZzTQUXp.png||SmartOps operations dashboard on a laptop
+COL
+H3|==Solution: track and analyze data to measure project success==
+P|An overarching operation dashboard with **high-level insights** and the ability to **drill down** to individual data points.
+
+ROW|divider
+
+ROW|center
+H3|==Impact==
 P|We collaborated with the client throughout every stage of development, allowing them to begin testing the solution and providing feedback three weeks into the process. I transformed their vision into reality within a limited timeframe through rapid iterations and testing.
-STATS|6x=faster estimates;70%=error reduction;80%=user adoption
-H3|Design process
-P|As a product designer, my approach centers on user research to decode pain points, motivations, and unmet needs — translating ambiguity into actionable strategies. Here’s how I structured the process:
-STEPS|1. Empathize
-STEPS|2. Define
-STEPS|3. Design & Development
-I|HjOLZiEYx9MBkfZW.png
-P|The client’s legacy estimation process relied on a fragmented ecosystem of paper-based tools — disparate forms, handwritten checklists, and siloed spreadsheets — resulting in manual data entry bottlenecks, inconsistent record-keeping, and a high risk of human error.
-H3|Empathize: Divergent exploration
+
+ROW|cols-3|center
+BIG|6x
+LEAD|faster estimates
+COL
+BIG|70%
+LEAD|error reduction
+COL
+BIG|80%
+LEAD|user adoption
+
+ROW|divider
+
+ROW|center
+H3|==Design process==
+P|As a product designer, my approach centers on **user research** to decode pain points, motivations, and unmet needs, translating ambiguity into actionable strategies. Here’s how I structured the process:
+
+ROW|wide
+NUMS|Empathize;Define;Design & development
+
+ROW|split
+I|HjOLZiEYx9MBkfZW.png||The client's paper-based estimation tools
+CAP|The client’s legacy estimation process relied on a fragmented ecosystem of paper-based tools (disparate forms, handwritten checklists, and siloed spreadsheets), resulting in manual data entry bottlenecks, inconsistent record-keeping, and a high risk of human error.
+COL
+H3|==Empathize: divergent exploration==
 H4|Exploratory research & early concept validation
-P|To ground our work in user realities, I led on-site interviews with sales teams, project managers (PMs), and office staff, observing their daily workflows and contextual challenges. Collaborating with cross-functional stakeholders, we identified these user pain points:
+P|To ground our work in user realities, I led **on-site interviews** with sales teams, project managers (PMs), and office staff, observing their daily workflows and contextual challenges. Collaborating with cross-functional stakeholders, we identified these **user pain points**:
 UL|**Process inefficiencies:** Manual handoffs, repetitive tasks, and fragmented tools.;**Business context:** Pressure to deliver estimates swiftly, client expectations, and field crew constraints.
-I|fMi1wasFrXTWQWZO.png
+
+ROW|split
+I|fMi1wasFrXTWQWZO.png||Research outcome illustration
+COL
 H4|Outcome
-P|By synthesizing findings into affinity maps:
-UL|We identified recurring themes and co-created early workflow concepts — like reusable templates and automated job conversion — to test with users.;These concepts addressed observed pain points but required deeper validation.
-I|Alevqo4FNS3prHCW.webp
-H3|Define: Convergent analysis & prioritization
+P|By **synthesizing** findings into **affinity maps**:
+UL|We identified recurring themes and co-created **early workflow concepts**, like _reusable templates_ and _automated job conversion_, to test with users.;These concepts addressed observed pain points but required deeper validation.
+
+ROW|divider
+
+ROW|split
+I|Alevqo4FNS3prHCW.webp||Define phase illustration
+COL
+H3|==Define: convergent analysis & prioritization==
 H4|Strategic prioritization & alignment
-P|I was overwhelmed with insights and had to conduct secondary research to refine the product strategy and experience.
-UL|**Observations:** Shadowing PMs in the field to grasp tech literacy barriers and on-site task demands.;**Co-creation sessions:** Presenting low- and high-fidelity mockups to PMs and office staff, iterating based on usability and workflow integration feedback.;**Prioritization workshops:** Collaborating with stakeholders to rank pain points (e.g., estimation accuracy vs. search functionality) using impact-effort matrices.
-P|This phase culminated in stakeholder buy-in for a user-centred roadmap, balancing immediate needs (e.g., automation) with long-term experience goals (e.g., intuitive interfaces).
-H3|Key insights & validated needs
-H5|💼 Office staff
+P|I was overwhelmed with insights and had to conduct **secondary research** to refine the product strategy and experience.
+UL|**Observations:** Shadowing PMs in the field to grasp tech literacy barriers and on-site task demands.;**Co-creation sessions:** Presenting **low- and high-fidelity mockups** to PMs and office staff, iterating based on usability and workflow integration feedback.;**Prioritization workshops:** Collaborating with stakeholders to rank pain points (e.g., estimation accuracy vs. search functionality) using impact-effort matrices.
+P|This phase culminated in **stakeholder buy-in** for a **user-centred roadmap**, balancing immediate needs (e.g., automation) with long-term experience goals (e.g., intuitive interfaces).
+
+ROW|divider
+
+ROW|center
+H3|==Key insights & validated needs==
+
+ROW|cols-2
+H4|💼 Office staff
 UL|**Fast, accurate estimations:** Eliminate manual errors and delays to meet client deadlines.;**Reusable templates:** Reduce repetitive work by 60% through modular, customizable templates.;**Smart search & filters:** Enable quick access to pre-installed items.;**Automated estimation to job conversion:** Remove manual data entry risks with seamless workflows.
-H5|👷🏼 Field workers
+COL
+H4|👷🏼 Field workers
 UL|**Simple, easy-to-understand interface:** Design for low-tech users and minimal text input.;**Project dashboard:** Empower PMs to track progress, manage crews, and log activities, all in one view.
-H3|Design & development
+
+ROW|divider
+
+ROW|center
+H3|==Design & development==
 P|We were on a tight deadline, and developers needed to start building soon. The team aligned on the MVP goals:
-I|0SPhs1hwANEstepR.webp
-P|Established a centralized source of truth for a flexible and scalable design system.
-I|Iwi9YVL9BCjcdaim.webp
-P|Based on our research, we prioritized developing the web portal for desktops first, as most users would be using it from their laptops.
-I|QGMQ9KcaY8rJLiGk.webp
-P|Focused on main features such as the estimation-to-job process and the project dashboard.
-I|rUEjVRxVic6d03SC.webp
-P|Design and development without a scalable design system can be a major bottleneck.
+
+ROW|cols-3|center
+I|0SPhs1hwANEstepR.webp||Design system goal
+P|Established a **centralized** source of truth for a **flexible** and **scalable** design system.
+COL
+I|Iwi9YVL9BCjcdaim.webp||Desktop-first goal
+P|Based on our **research**, we **prioritized** developing the web portal for desktops first, as most users would be using it from their laptops.
+COL
+I|QGMQ9KcaY8rJLiGk.webp||Main features goal
+P|Focused on main features such as the **estimation-to-job process** and the **project dashboard**.
+
+ROW|split
+I|rUEjVRxVic6d03SC.webp||Design system illustration
+CAP|Design and development without a scalable design system can be a major bottleneck.
+COL
 H4|A scalable design system for speed and consistency
 P|Design systems keep teams organized and ensure efficiency, but true effectiveness comes from adaptability and scalability.
-P|Through experience with diverse clients, we recognized that a one-size-fits-all approach doesn’t work. Instead, we built a versatile and scalable system that allows us to quickly create tailored solutions while maintaining consistency.
-I|rp04f0XNLsO2gQS0.webp
+P|Through experience with diverse clients, we recognized that a **one-size-fits-all approach doesn’t work**. Instead, we built a **versatile and scalable system** that allows us to quickly **create tailored solutions** while **maintaining consistency**.
+
+ROW|split
+I|rp04f0XNLsO2gQS0.webp||Design system illustration
+COL
 H4|My approach to design system creation
-P|I built a core library of commonly used Figma components, including global tokens, essential UI elements, and structured layouts for cards, tables, and forms. To ensure seamless implementation, I collaborated closely with developers to create a live, scalable version in Storybook.
-P|The ultimate goal of this flexible and scalable design system is to create a living framework that evolves over time to meet clients' needs. It not only enhances design and development efficiency but also allows room for expansion and creativity.
-I|owRFHOhUZmgXG5Ev.png
-H3|Main features: Convert estimate to job & project dashboard
-I|3CNJF1p9AVuFfYpU.png
-H4|👩🏼‍💼 For sales and admin
-I|K9WaIcwXlvRFlssD.png
-P|The interface was designed to ensure that sales and administration personnel could fill in as much information about the job as possible for an accurate quotation and handover process.
-I|t2sStxLojKH7E3pE.png
-I|8fDE09VkJNVGIBS8.png
-I|BJf7pn6xWlBSRvAu.png
-H4|👷🏻‍♀️ For on-site crews
-H5|Use data to manage projects effortlessly
+P|I built a core library of commonly used Figma components, including global tokens, essential UI elements, and structured layouts for cards, tables, and forms. To ensure seamless implementation, I collaborated closely with developers to create a live, scalable version in **_Storybook_**.
+P|_==The ultimate goal of this flexible and scalable design system is to create a living framework that evolves over time to meet clients' needs. It not only enhances design and development efficiency but also allows room for expansion and creativity.==_
+
+ROW|bleed
+I|owRFHOhUZmgXG5Ev.png||SmartOps design system
+
+ROW|center
+H3|==Main features: convert estimate to job & project dashboard==
+
+ROW|bleed
+I|3CNJF1p9AVuFfYpU.png||SmartOps main features
+
+ROW|center
+H3|👩🏼‍💼 For sales and admin
+
+ROW|bleed
+I|K9WaIcwXlvRFlssD.png||SmartOps estimate screens
+
+ROW|center-l
+H4|The interface was designed to ensure that sales and administration personnel could fill in as much information about the job as possible for an accurate quotation and handover process.
+
+ROW|bleed
+I|t2sStxLojKH7E3pE.png||SmartOps estimate screens
+
+ROW|bleed
+I|8fDE09VkJNVGIBS8.png||SmartOps estimate screens
+
+ROW|bleed
+I|BJf7pn6xWlBSRvAu.png||SmartOps estimate screens
+
+ROW|center-l
+H3|👷🏻‍♀️ For on-site crews
+H4|Use data to manage projects effortlessly
 P|An estimate can convert to a job with just one click and carry all the critical information to a dedicated job page. The job dashboard displays vital project metrics captured throughout the project. The project manager can use this data to quickly identify whether the project is on the right track and make intelligent decisions backed by data.
 P|Below is a sneak peek of the job dashboard page design that we implemented in phase one.
-I|o8shG5zgskbZE0sE.png
-P|Once all the data reached the in-field crew, it was imperative to consider the rigors of working at a drilling rig site. Using a mouse can be a pain even in an office environment, so the on-site crew forms were made keyboard-accessible.
+
+ROW|bleed
+I|o8shG5zgskbZE0sE.png||SmartOps job dashboard
+
+ROW|center
+H4|Once all the data reached the in-field crew, it was imperative to consider the rigors of working at a drilling rig site. Using a mouse can be a pain even in an office environment, so the on-site crew forms were made keyboard-accessible.
+
+ROW|divider
+
+ROW|center-l
 H3|🎉 Takeaways
 P|**For me:** the experience was like walking into a surprise party. Nervousness and anxiety began hitting after a few seconds of excitement. The most rewarding moment was working closely with clients to understand their process and workflow and discover actual pain points and needs. I learned that pivoting quickly and not getting attached to the design can find a better way to solve problems.
 P|**For the team:** we managed to finish all deliverables for phase one on time and within budget. The application resulted in massive cost and time savings at different levels. At the quotation end of the process, the solution resulted in average cost savings of more than 90% annually with a quick return on investment. The application replaced cumbersome manual paperwork, which also made archival and referral processes simpler and easier. The process automation ensured that all jobs passed health and safety audits while also ensuring data reliability. Here is what the client said:

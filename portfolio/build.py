@@ -215,24 +215,28 @@ def render_blocks(cs, prefix):
 #   ROW|cols-2 | cols-3 | cols-4   equal columns  (separate columns with COL)
 #   ROW|center    centered narrow column         ROW|center-l  narrow column, left aligned
 #   ROW|wide      full content width             ROW|divider   thin rule
-# Blocks inside a row: H3 H4 H5 P NOTE CAP UL OL BIG, and I|file|panel|alt
+#   ROW|bleed     image edge to edge of the window
+#   Add |center to any row to center its text, e.g. ROW|cols-3|center
+# Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, NUMS (numbered steps
+# joined by a line, items separated by ;), and I|file|panel|alt
 # ("panel" puts the image on white, for art made for a white page).
-ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "divider"}
+ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "bleed", "divider"}
 
 
 def render_rows(cs, prefix):
     rows = []
     for tag, val in cs["blocks"]:
         if tag == "ROW":
-            if val not in ROW_KINDS:
+            kind, _, opts = val.partition("|")
+            if kind not in ROW_KINDS:
                 raise ValueError(f"Unknown row {val} in {cs['slug']}")
-            rows.append((val, [[]]))
+            rows.append((kind, opts, [[]]))
         elif tag == "COL":
-            rows[-1][1].append([])
+            rows[-1][2].append([])
         else:
             if not rows:
                 raise ValueError(f"Block before first ROW in {cs['slug']}")
-            rows[-1][1][-1].append((tag, val))
+            rows[-1][2][-1].append((tag, val))
 
     def block(tag, val):
         if tag == "I":
@@ -252,19 +256,27 @@ def render_rows(cs, prefix):
             return f'<p class="x-cap">{inline(val)}</p>'
         if tag == "BIG":
             return f'<p class="x-big">{inline(val)}</p>'
+        if tag == "LEAD":
+            return f'<p class="x-lead">{inline(val)}</p>'
+        if tag == "QUOTE":
+            return f'<blockquote class="x-quote"><p>“{inline(val)}”</p></blockquote>'
+        if tag == "NUMS":
+            items = "".join(f'<li><span class="x-num">{i}</span><span>{inline(t)}</span></li>' for i, t in enumerate(val.split(";"), 1))
+            return f'<ol class="x-nums">{items}</ol>'
         if tag in ("UL", "OL"):
             t = tag.lower()
             return f"<{t}>" + "".join(f"<li>{inline(i)}</li>" for i in val.split(";")) + f"</{t}>"
         raise ValueError(f"Unknown tag {tag} in {cs['slug']}")
 
     out = []
-    for kind, cols in rows:
+    for kind, opts, cols in rows:
         if kind == "divider":
             out.append('<hr class="x-rule">')
             continue
         inner = "".join(
             '<div class="x-col">' + "".join(block(t, v) for t, v in col) + "</div>" for col in cols)
-        out.append(f'<section class="x-row x-{kind}">{inner}</section>')
+        extra = " x-tc" if "center" in opts.split("|") else ""
+        out.append(f'<section class="x-row x-{kind}{extra}">{inner}</section>')
     return "\n".join(out)
 
 
@@ -451,15 +463,19 @@ def build_case_rows(cs, cases):
     p = "../../"
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     hero_src = asset(f"{S3}/{cs['id']}/{cs['hero']}", p)
+    fg = cs.get("hero_img")
+    fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
+    fg_html = f'<img class="x-hero-fg" src="{fg_src}" alt="">' if fg else ""
+    mobile_img = "" if fg else f'<img class="x-hero-img" src="{hero_src}" alt="">'
     body = f"""<article class="x-case">
-  <header class="x-hero" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};background-image:url('{hero_src}')">
+  <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};background-image:url('{hero_src}')">
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
       <h1>{html.escape(cs['title'])}</h1>
       <p>{html.escape(cs['subtitle'])}</p>
       {chips(cs['tags'])}
     </div>
-    <img class="x-hero-img" src="{hero_src}" alt="">
+    {fg_html}{mobile_img}
   </header>
 {render_rows(cs, p)}
 </article>
