@@ -151,10 +151,10 @@ I|2fOBQyV8YxTwOKn9.webp|panel|Hero character with game icons
 AT|1:00–3:30|Screens
 
 ROW|split
-I|ABRNZkNEOfLZttAL.webp|panel|WitzBattle app screens on phones
+I|ABRNZkNEOfLZttAL.webp|panel|App screens on two phones
 COL
-P|**Meet the solution, and we named the app**
-H3|==WitzBattle==
+P|**Meet the solution**
+H3|An ==RPG trivia game== for the classroom
 UL|Mobile game;Grow your character;Learning on the go;Choose your learning path;Immersive game-play;Single or multiplayer at your choice
 
 ROW|center-l
