@@ -7,7 +7,10 @@ META|layout=rows
 META|assets=local
 META|hero=hero.jpg
 META|hero_bg=#F4F2ED
+META|page=wide
+META|timeline_title=On this page
 
+AT|01|Overview
 ROW|cols-4
 H5|Role
 P|Senior product designer
@@ -30,7 +33,7 @@ P|The brief had three goals. Make the platform simple for contractors, vendors a
 P|Those read like three projects. After the research I treated them as one, because they all came back to the same person: a contractor who runs the business his own way and sees new software as one more thing slowing him down. Every decision on this page traces back to him.
 
 ROW|divider
-
+AT|02|Who it's for
 ROW|split
 I|whiteboard.jpg||Whiteboard sorting contractors by motivation, tech comfort, process, business structure, expectations and personality
 CAP|The whiteboard we used to sort contractors before designing for them.
@@ -41,24 +44,21 @@ UL|Are they motivated to change?;Are they comfortable with tech?;How do they do 
 P|The bottom of the board sorts them into five personalities. The **Tough Guy** is controlling, a know-it-all and a bad listener. **Old School** is closed minded and has little patience. **Happy Go Lucky** is easy going and open to new ideas. And the **Unicorn** is the customer every software company wishes it had.
 P|I designed for the Tough Guy and Old School, because if they could finish a task without calling support, everyone else could too.
 
-ROW|cols-2
+ROW|center-l
 H4|!!What we found!!
 UL|Low tech literacy, for homeowners and contractors alike;They think and act in a straight line, one task after another, and don't explore menus;Motivation varies a lot from one business to the next;Personality and habits decide whether a tool sticks
-COL
 H4|++What it meant for the design++
 UL|Plain language and clear labels;Screens built around one action at a time;Tell people what just happened;Guide them through, so they never have to work it out
 
-ROW|divider
-
 ROW|center-l
 H3|==Four rules I held every screen to==
-P|I turned the research into rules the team could check work against. Each section below is one of them in practice.
-NUMS|Eliminate jargon;Reduce clicks;One decision at a time;Use what they already know
+P|I turned the research into four rules the team could check work against. The next four sections show each one in practice.
+NUMS|Plain words;Fewer clicks;One step at a time;Familiar tools
 
 ROW|divider
-
+AT|03|Plain words
 ROW|center-l
-H3|==Rule 1: eliminate jargon==
+H3|==Rule 1: plain words==
 H4|The pipeline, before
 P|The pipeline is where a contractor sees every job, from first lead to final invoice. The old board spoke the language of the software. Columns were called Prospects and Proposals, every header shouted a dollar total in a different saturated color, and groups like "Longer than a week" said how old something was without saying what to do about it.
 
@@ -76,9 +76,9 @@ I|pipeline-after.jpg||The redesigned Bolster pipeline with plain column names an
 CAP|After: the same board in Bolster, sorted by what needs doing.
 
 ROW|divider
-
+AT|04|Fewer clicks
 ROW|center-l
-H3|==Rule 2: reduce clicks==
+H3|==Rule 2: fewer clicks==
 P|Messages went through three rounds, and it shows how I work on one feature. Every round followed the same loop: audit the current screen for usability issues, bugs and missing features, sketch several concepts, take the strongest one further, then test with the team before testing with customers.
 
 ROW|cols-2
@@ -110,9 +110,9 @@ I|kyc-after.jpg|panel|The new first step with Organization and Sole proprietorsh
 CAP|After: three steps. The business type decides which fields appear.
 
 ROW|divider
-
+AT|05|One step at a time
 ROW|center-l
-H3|==Rule 3: one decision at a time==
+H3|==Rule 3: one step at a time==
 P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. They see the estimate as a presentation, and every choice waiting for them is marked Selections, with "Not viewed" until they open it. Opening one asks for one thing at a time: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
 P|The mobile pipeline follows the same idea for contractors. Each stage is one row with its count and value, and tapping it opens that stage only.
 
@@ -127,12 +127,13 @@ I|mobile-pipeline.png||Mobile pipeline with one row per stage
 CAP|The contractor's pipeline, one stage per row.
 
 ROW|divider
-
-ROW|split-r
-H3|==Rule 4: use what they already know==
+AT|06|Familiar tools
+ROW|center-l
+H3|==Rule 4: familiar tools==
 P|The estimate is the heart of the product and a big spreadsheet of line items, quantities and prices. The safe move for mobile would have been a cut-down card view. I went the other way and kept the full spreadsheet on the phone.
 P|Contractors already estimate in spreadsheets, and the best reference for a spreadsheet on a small screen is one they've seen before: Excel's mobile app. I studied how it handles zooming and moving around a big sheet, and borrowed what fit, including a mini map and zoom buttons. The result works the same as on desktop, so there's nothing new to learn and a contractor can price a job from the site instead of driving back to the office.
-COL
+
+ROW|wide
 I|estimate-mobile.jpg|panel|Excel on mobile next to the Bolster estimate spreadsheet on mobile
 CAP|Excel on mobile (left) as the reference for Bolster's mobile estimate (right).
 
@@ -150,9 +151,9 @@ I|estimate-summary.png||Pricing summary popup with costs, profit, tax and grand 
 CAP|The pricing summary behind the grand total.
 
 ROW|divider
-
+AT|07|Brand and trust
 ROW|center-l
-H3|==Trust is part of usability==
+H3|==Brand and trust==
 P|For a contractor who's wary of software, a product that looks patched together feels risky to run a business on. Before the rebrand, the logo, marketing and product each looked like a different company.
 
 ROW|wide
@@ -175,7 +176,7 @@ I|features.jpg|panel|Grid of Bolster's core features grouped by outcome
 CAP|The core features, grouped by what they do for a contractor.
 
 ROW|divider
-
+AT|08|Results
 ROW|center
 H3|==Results==
 P|Retention and sign-ups come from HubSpot. Reviews come from Capterra.
@@ -193,7 +194,7 @@ COL
 BIG|4.3
 LEAD|average on Capterra, from 38 reviews
 
-ROW|center
+ROW|wide
 I|cross-device.jpg||Bolster on two phones and a laptop
 CAP|The same pipeline and messages on phone and desktop.
 
@@ -202,7 +203,7 @@ QUOTE|I used to be the guy who would list 10–15 items and there here's your pr
 CAP|Pete Farris, Epic Remodelers
 
 ROW|divider
-
+AT|09|What's next
 ROW|center-l
 H3|==What I'd work on next==
 P|Ease of Use is the lowest Capterra score at 4.0, below the 4.3 overall. One reviewer put a finger on why: bids are slow for the first couple of months while you build up your items and assemblies. The product gets easier once it's set up, and setup is where the Tough Guy gives up. With more time I'd go after that first month: starter templates by trade and guided setup, so a new contractor sends a first estimate in days.

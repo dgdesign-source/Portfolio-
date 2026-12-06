@@ -526,7 +526,8 @@ def build_case_rows(cs, cases):
     rail, tl_script = timeline_rail(cs)
     rows_html = render_rows(cs, p)
     body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
-    body = f"""<article class="x-case">
+    wide = " x-page-wide" if cs.get("page") == "wide" else ""
+    body = f"""<article class="x-case{wide}">
   <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>

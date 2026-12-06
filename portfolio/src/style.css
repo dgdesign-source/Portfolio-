@@ -498,3 +498,29 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
   .x-cols-3.x-phones { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); }
   .x-phones .x-cap { font-size: var(--text-xs); }
 }
+
+/* wide case study page (META|page=wide), first used on Bolster.
+   One text column (41.5rem), visuals use the full content width, one vertical rhythm. */
+.x-case.x-page-wide { max-width: 92rem; }
+.x-page-wide .x-tl-wrap { grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-8); }
+.x-page-wide .x-row { padding-block: var(--space-5); }
+.x-page-wide .x-row + .x-center { padding-top: var(--space-5); }
+.x-page-wide .x-rule { margin: var(--space-7) 0 var(--space-5); }
+.x-page-wide .x-seg > .x-row:first-of-type,
+.x-page-wide .x-seg > .x-seg-time + .x-row { padding-top: var(--space-7); }
+.x-page-wide .x-center, .x-page-wide .x-center-l { max-width: 41.5rem; }
+.x-page-wide .x-center-l h3 { margin-top: var(--space-6); }
+.x-page-wide .x-center-l > .x-col > h3:first-child { margin-top: 0; }
+.x-page-wide .x-fig img { width: auto; max-width: 100%; display: block; margin-inline: auto; }
+.x-page-wide .x-phones { max-width: none; column-gap: var(--space-6); }
+.x-page-wide .x-phones .x-fig img { width: 100%; max-width: 23rem; }
+.x-page-wide .x-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); }
+.x-page-wide .x-split .x-col > *, .x-page-wide .x-cols-2 .x-col > p, .x-page-wide .x-cols-2 .x-col > h3 { max-width: 41.5rem; }
+.x-page-wide .x-cols-2 { column-gap: var(--space-7); }
+.x-page-wide .x-tl { padding-top: var(--space-7); }
+@media (max-width: 860px) {
+  .x-page-wide .x-row { padding-block: var(--space-4); }
+  .x-page-wide .x-split { row-gap: var(--space-5); }
+}
+.x-page-wide .x-fig.panel { width: fit-content; max-width: 100%; margin-inline: auto; }
+.x-page-wide .x-hero-text { max-width: 92rem; }
