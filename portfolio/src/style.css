@@ -483,3 +483,10 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-tc .x-big { font-size: clamp(2.25rem, 3.4vw, 3.25rem); white-space: nowrap; margin-bottom: var(--space-3); }
 .x-case .x-lead { font-size: var(--text-lg); line-height: 1.35; margin-bottom: var(--space-3); }
 .x-cols-3 h3 { margin-top: 0; }
+
+/* card and side project titles: medium, not bold */
+.card-body h3, .side h3 { font-weight: 500; }
+
+/* header Email me: keyline button, teal outline on hover */
+.site-head .btn-primary { background: transparent; color: var(--text); border-color: var(--line); }
+.site-head .btn-primary:hover, .site-head .btn-primary:focus-visible { background: transparent; color: var(--text); border-color: var(--brand); }
