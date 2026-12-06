@@ -365,7 +365,7 @@ def page(title, desc, body, prefix, current="", head=""):
 <link rel="apple-touch-icon" href="{prefix}assets/Dglogo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@600&family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 {head}</head>
 <body>
@@ -612,7 +612,7 @@ DS_COLORS = [
                   ("brand-subtle", "teal-950 · tinted chip"), ("on-brand", "#041D1D · text on teal")]),
 ]
 DS_TYPE = [
-    ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
+    ("text-display", "Libre Caslon Condensed 600 · 40–76px · hero", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
     ("text-2xl", "Schibsted 700 · 44px · page titles", '<p style="margin:0;font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.025em;line-height:1">SmartOps</p>'),
     ("text-2xl", "Newsreader 400 · 44px · section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-2xl);line-height:1.1">Selected work</p>'),
     ("text-xl", "Schibsted 700 · 30px · case study headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Context</p>'),
