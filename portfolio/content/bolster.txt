@@ -1,0 +1,176 @@
+META|slug=bolster
+META|id=bolster
+META|title=Software for contractors who'd rather not use software
+META|subtitle=How I redesigned Bolster's construction platform around the people who trust it least.
+META|tags=B2B2C SaaS, Construction, Mobile, Design system
+META|layout=rows
+META|assets=local
+META|hero=hero.jpg
+META|hero_bg=#F4F2ED
+
+ROW|cols-4
+H5|Role
+P|Senior product designer
+COL
+H5|Timeline
+P|Feb 2024 to Feb 2025
+COL
+H5|Product
+P|Bolster, formerly CostCertified
+COL
+H5|Scope
+P|Research, product design, brand, design system
+
+ROW|divider
+
+ROW|center-l
+H3|==Context==
+P|Bolster is one place for contractors and homeowners to buy, sell and manage renovation projects: estimates, proposals, selections, scheduling, payments and messages. It started life as CostCertified and was rebranding to Bolster when I joined.
+P|The brief had three goals. Make the platform simple for contractors, vendors and homeowners who aren't comfortable with technology. Give it a brand people would trust. Make it work on any device.
+P|Those read like three projects. After the research I treated them as one, because they all came back to the same person: a contractor who runs the business his own way and sees new software as one more thing slowing him down. Every decision on this page traces back to him.
+
+ROW|divider
+
+ROW|split
+I|whiteboard.jpg||Whiteboard sorting contractors by motivation, tech comfort, process, business structure, expectations and personality
+CAP|The whiteboard we used to sort contractors before designing for them.
+COL
+H3|==Who we were designing for==
+P|I pulled together interviews, notes from our relationship managers and web research, then mapped contractors on a whiteboard with the questions that changed how they'd use the product:
+UL|Are they motivated to change?;Are they comfortable with tech?;How do they do the work today, and do they want their old process rebuilt in new software or coaching on a new one?;Do they use subcontractors, and what do they keep in house?;Are they trying to scale, and how involved do they want onboarding to be?
+P|The bottom of the board sorts them into five personalities. The **Tough Guy** is controlling, a know-it-all and a bad listener. **Old School** is closed minded and has little patience. **Happy Go Lucky** is easy going and open to new ideas. And the **Unicorn** is the customer every software company wishes it had.
+P|I designed for the Tough Guy and Old School, because if they could finish a task without calling support, everyone else could too.
+
+ROW|cols-2
+H4|!!What we found!!
+UL|Low tech literacy, for homeowners and contractors alike;They think and act in a straight line, one task after another, and don't explore menus;Motivation varies a lot from one business to the next;Personality and habits decide whether a tool sticks
+COL
+H4|++What it meant for the design++
+UL|Plain language and clear labels;Screens built around one action at a time;Tell people what just happened;Guide them through, so they never have to work it out
+
+ROW|divider
+
+ROW|center-l
+H3|==Four rules I held every screen to==
+P|I turned the research into rules the team could check work against. Each section below is one of them in practice.
+NUMS|Eliminate jargon;Reduce clicks;One decision at a time;Use what they already know
+
+ROW|divider
+
+ROW|center-l
+H3|==Rule 1: eliminate jargon==
+H4|The pipeline, before
+P|The pipeline is where a contractor sees every job, from first lead to final invoice. The old board spoke the language of the software. Columns were called Prospects and Proposals, every header shouted a dollar total in a different saturated color, and groups like "Longer than a week" said how old something was without saying what to do about it.
+
+ROW|wide
+I|pipeline-before.jpg||The old CostCertified pipeline board with saturated column headers and large dollar totals
+CAP|Before: CostCertified's pipeline.
+
+ROW|center-l
+H4|The pipeline, after
+P|I renamed things to the words contractors already use on site. Prospects became **Clients** and Proposals became **Estimates**. Groups now describe the next step: **Needs your approval** sits at the top, followed by **Never sent** and **Sent but never viewed**. Invoices sort into **Not invoiced**, **Partially invoiced** and **90+ days past-due**, so money that needs chasing is the first thing you see.
+P|Totals and values moved into a quiet line under each column title, and color went into a thin rule so the stages still read at a glance without competing with the cards.
+
+ROW|wide
+I|pipeline-after.jpg||The redesigned Bolster pipeline with plain column names and action-based groups
+CAP|After: the same board in Bolster, sorted by what needs doing.
+
+ROW|divider
+
+ROW|center-l
+H3|==Rule 2: reduce clicks==
+P|Messages went through three rounds, and it shows how I work on one feature. Every round followed the same loop: audit the current screen for usability issues, bugs and missing features, sketch several concepts, take the strongest one further, then test with the team before testing with customers.
+
+ROW|cols-2
+I|messages-v1.jpg|panel|Audit of the old Messages screen with hand-drawn notes
+H4|Round 1: audit
+P|Separate inboxes for project chats, direct messages, company chats and system notifications meant checking four places. Names broke ("null null (Client)") and system messages came from no one in particular. The fix: one inbox sorted by latest activity, with every system message coming from a sender called Bolster.
+COL
+I|messages-v2.jpg|panel|Second concept for Messages with filter chips and notes
+H4|Round 2: one inbox
+P|One list with filters for All, Unread, Groups and Direct. The same screen showed the next problem: automatic events like "backed-up a version of a quote" filled the conversation until nobody could find what a client actually said.
+
+ROW|wide
+I|messages-final.jpg|panel|Final Messages design with With client and Internal only channels
+CAP|Approved: project channels with the client conversation and internal talk kept apart.
+
+ROW|center-l
+P|The approved version gives each project a **With client** channel and an **Internal only** channel side by side, so a contractor can talk to their crew without worrying about what the homeowner sees. Events are one plain sentence with a link for detail: "[Client name] approved the estimate. Project is booked." Each project shows its status (Booked, In-progress, Archived), and each channel says what it's for, such as "Post project related messages here."
+
+ROW|divider
+
+ROW|split
+I|homeowner-mobile.jpg||Three phone screens of the homeowner selection flow and the mobile pipeline
+COL
+H3|==Rule 3: one decision at a time==
+P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. On mobile the selection flow asks for one thing per step: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
+P|The mobile pipeline follows the same idea for contractors. Each stage is one row with its count and value, and tapping it opens that stage only.
+
+ROW|divider
+
+ROW|split-r
+H3|==Rule 4: use what they already know==
+P|The estimate is the heart of the product and a big spreadsheet of line items, quantities and prices. The safe move for mobile would have been a cut-down card view. I went the other way and kept the full spreadsheet on the phone.
+P|Contractors already estimate in spreadsheets, and the best reference for a spreadsheet on a small screen is one they've seen before: Excel's mobile app. I studied how it handles zooming and moving around a big sheet, and borrowed what fit, including a mini map and zoom buttons. The result works the same as on desktop, so there's nothing new to learn and a contractor can price a job from the site instead of driving back to the office.
+COL
+I|estimate-mobile.jpg|panel|Excel on mobile next to the Bolster estimate spreadsheet on mobile
+CAP|Excel on mobile (left) as the reference for Bolster's mobile estimate (right).
+
+ROW|divider
+
+ROW|center-l
+H3|==Trust is part of usability==
+P|For a contractor who's wary of software, a product that looks patched together feels risky to run a business on. Before the rebrand, the logo, marketing and product each looked like a different company.
+
+ROW|wide
+I|brand-before.jpg|panel|CostCertified logo, marketing graphic, social post and old estimate screen
+CAP|Before: messy, hard to trust, and disconnected across channels.
+
+ROW|split
+I|brand-system.jpg||Bolster brand colors and brand images
+COL
+H4|From fragmented to one system
+P|I worked with marketing to line up the messaging and visuals, then built the Bolster design system on the new brand: Level Yellow, Pitch Black, Cement, Flame White and Blueprint, with reusable components shared across web, mobile and marketing.
+P|The system mattered for users, because every screen that looks familiar is one less screen to relearn. It also mattered for the team. With shared components and specs agreed with developers, I could own the end-to-end design of 12 core features and ship each as an MVP within 11 months.
+
+ROW|wide
+I|brand-after.jpg|panel|Bolster brand applied to a social post, phone, laptop and logo
+CAP|After: one brand from social posts to the product.
+
+ROW|wide
+I|features.jpg|panel|Grid of Bolster's core features grouped by outcome
+CAP|The core features, grouped by what they do for a contractor.
+
+ROW|divider
+
+ROW|center
+H3|==Results==
+P|Retention and sign-ups come from HubSpot. Reviews come from Capterra.
+
+ROW|cols-4|center
+BIG|+20%
+LEAD|user retention
+COL
+BIG|+35%
+LEAD|new sign-ups, credited to mobile
+COL
+BIG|12
+LEAD|core feature MVPs in 11 months
+COL
+BIG|4.3
+LEAD|average on Capterra, from 38 reviews
+
+ROW|center
+I|cross-device.jpg||Bolster on two phones and a laptop
+CAP|The same pipeline and messages on phone and desktop.
+
+ROW|center-l
+QUOTE|I used to be the guy who would list 10–15 items and there here's your price. Now, I look at it and tell people it's like going to the grocery store. That's what we give you – no questions, no surprises.
+CAP|Pete Farris, Epic Remodelers
+
+ROW|divider
+
+ROW|center-l
+H3|==What I'd work on next==
+P|Ease of Use is the lowest Capterra score at 4.0, below the 4.3 overall. One reviewer put a finger on why: bids are slow for the first couple of months while you build up your items and assemblies. The product gets easier once it's set up, and setup is where the Tough Guy gives up. With more time I'd go after that first month: starter templates by trade and guided setup, so a new contractor sends a first estimate in days.
+P|The biggest thing I took from Bolster is the whiteboard. Deciding who we were designing for, and naming the hardest user out loud, settled more design arguments than any review did.

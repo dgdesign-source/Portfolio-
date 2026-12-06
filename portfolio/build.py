@@ -22,16 +22,12 @@ SITE = {
     "url": "",  # set to https://yourdomain.com once live, for social previews
     "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
-ORDER = ["smartops", "sprint", "intranet"]
+ORDER = ["bolster", "smartops", "sprint", "intranet"]
 GATED = [
     {"title": "Legacy asset management platform modernization",
      "kind": "B2B SaaS platform redesign",
      "thumb": S3T + "/64f2614137753900025d2965/thumbnail/Frame_5810-bfabcc83-cded-4557-994d-84abc7ad8625.webp",
      "note": "Under NDA. Email me for the password."},
-    {"title": "An all-in-one platform for construction and renovation",
-     "kind": "B2B2C SaaS platform",
-     "thumb": S3T + "/6aecb00d116e481d2697dcff/thumbnail/Frame_5813-4455ed8d-adf4-4139-881b-139f0bd832ad.webp",
-     "note": "Email me for a link to the Figma case study deck."},
 ]
 SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations and membership in one app.",
          "img": S3 + "/624541c51325818baceb67be/QVTq8Upfme4JGa9R.png",
@@ -44,19 +40,19 @@ THUMB_FILES = {
     "smartops": "SmartOps-thumb.jpg",
     "six-hour-design-sprint": "6-Hour Design Sprint-thumb.png",
     "company-intranet": "Company intranet-thumb.jpg",
+    "bolster": "construction platform-thumb.jpg",
 }
 GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
-GATED[1]["thumb"] = "thumb:construction platform-thumb.jpg"
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
 
 # Short descriptions shown on the work cards
 SUMMARIES = {
     "smartops": "A custom platform for a geotechnical and environmental drilling company. It automates estimating, project management and invoicing.",
     "six-hour-design-sprint": "A mobile trivia game concept that uses role-playing game mechanics to make learning more engaging for students and teachers.",
+    "bolster": "A construction and renovation platform for contractors and homeowners who don't like software. I designed every screen around how they already work, from plain-language pipelines to a full estimate spreadsheet on the phone.",
     "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
 }
 GATED[0]["note"] = "A redesign of a B2B SaaS platform built on Ruby on Rails about 20 years ago. It moves the product to a modern tech stack with responsive web and mobile layouts so it scales and is easier to use. The case study is a Figma deck, available on request."
-GATED[1]["note"] = "A B2B and B2C SaaS platform that makes construction management simpler for contractors, vendors and homeowners who aren't comfortable with technology. The work also gave the product a consistent brand and made it work across devices. The case study is a Figma deck, available on request."
 
 
 def thumb_out(name):
@@ -225,6 +221,13 @@ def render_blocks(cs, prefix):
 ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "bleed", "divider"}
 
 
+def case_img(cs, f, prefix):
+    """Image for a case study: META|assets=local reads src/<slug>/, otherwise the uxfolio copy."""
+    if cs.get("assets") == "local":
+        return f"{prefix}assets/{cs['slug']}/{f}"
+    return asset(f"{S3}/{cs['id']}/{f}", prefix)
+
+
 def render_rows(cs, prefix):
     rows = []
     for tag, val in cs["blocks"]:
@@ -249,7 +252,7 @@ def render_rows(cs, prefix):
         if tag == "I":
             f, _, rest = val.partition("|")
             opt, _, alt = rest.partition("|")
-            src = asset(f"{S3}/{cs['id']}/{f}", prefix)
+            src = case_img(cs, f, prefix)
             cls = "x-fig panel" if opt == "panel" else "x-fig"
             return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
         if tag in ("H3", "H4", "H5"):
@@ -513,7 +516,7 @@ LAPTOP_SVG = ('<svg viewBox="0 0 1872 1212" aria-hidden="true">'
 def build_case_rows(cs, cases):
     p = "../../"
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
-    hero_src = asset(f"{S3}/{cs['id']}/{cs['hero']}", p)
+    hero_src = case_img(cs, cs["hero"], p)
     fg = cs.get("hero_img")
     fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
     fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
@@ -740,6 +743,10 @@ def main():
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
             shutil.copy(src, os.path.join(OUT, "assets", name))
+    for cs in cases:
+        local = os.path.join(ROOT, "src", cs["slug"])
+        if cs.get("assets") == "local" and os.path.isdir(local):
+            shutil.copytree(local, os.path.join(OUT, "assets", cs["slug"]), dirs_exist_ok=True)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_home(cases))
     for cs in cases:
