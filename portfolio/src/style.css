@@ -483,3 +483,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-tc .x-big { font-size: clamp(2.25rem, 3.4vw, 3.25rem); white-space: nowrap; margin-bottom: var(--space-3); }
 .x-case .x-lead { font-size: var(--text-lg); line-height: 1.35; margin-bottom: var(--space-3); }
 .x-cols-3 h3 { margin-top: 0; }
+
+/* hero display: narrow condensed serif */
+:root { --font-display: "Libre Caslon Condensed", "Newsreader", Georgia, serif; }
+.hero .frame h1, .statement { font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
