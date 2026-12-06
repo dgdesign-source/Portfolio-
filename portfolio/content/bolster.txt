@@ -97,14 +97,34 @@ CAP|Approved: project channels with the client conversation and internal talk ke
 ROW|center-l
 P|The approved version gives each project a **With client** channel and an **Internal only** channel side by side, so a contractor can talk to their crew without worrying about what the homeowner sees. Events are one plain sentence with a link for detail: "[Client name] approved the estimate. Project is booked." Each project shows its status (Booked, In-progress, Archived), and each channel says what it's for, such as "Post project related messages here."
 
+ROW|center-l
+H4|Payments setup: six steps down to three
+P|Before a contractor can take payments in Bolster, they fill in a payments profile. It was six steps: type, business, address, decision-makers, terms, and business account terms. Six screens of legal forms is a lot to ask of someone who just wants to get paid.
+P|I merged the first three steps into one. Picking Organization or Sole proprietorship at the top now shows only the fields that apply to that business. Decision-makers stayed as it was, and the two terms steps became one, which I tried in three layouts before picking one.
+
+ROW|cols-2
+I|kyc-before.jpg||The old six-step payments profile, on the terms step
+CAP|Before: six steps, with terms split across two of them.
+COL
+I|kyc-after.jpg|panel|The new first step with Organization and Sole proprietorship choices
+CAP|After: three steps. The business type decides which fields appear.
+
 ROW|divider
 
-ROW|split
-I|homeowner-mobile.jpg||Three phone screens of the homeowner selection flow and the mobile pipeline
-COL
+ROW|center-l
 H3|==Rule 3: one decision at a time==
-P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. On mobile the selection flow asks for one thing per step: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
+P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. They see the estimate as a presentation, and every choice waiting for them is marked Selections, with "Not viewed" until they open it. Opening one asks for one thing at a time: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
 P|The mobile pipeline follows the same idea for contractors. Each stage is one row with its count and value, and tapping it opens that stage only.
+
+ROW|cols-3|phones
+I|mobile-presentation.png||Homeowner presentation with selections marked Not viewed and Viewed
+CAP|The homeowner's presentation, with open choices flagged.
+COL
+I|mobile-selections.png||Selection screen with tier, finish and color choices
+CAP|One choice per row: tier, finish, color.
+COL
+I|mobile-pipeline.png||Mobile pipeline with one row per stage
+CAP|The contractor's pipeline, one stage per row.
 
 ROW|divider
 
@@ -115,6 +135,19 @@ P|Contractors already estimate in spreadsheets, and the best reference for a spr
 COL
 I|estimate-mobile.jpg|panel|Excel on mobile next to the Bolster estimate spreadsheet on mobile
 CAP|Excel on mobile (left) as the reference for Bolster's mobile estimate (right).
+
+ROW|center-l
+P|On the phone the sheet keeps the same rows and line types as on desktop. Adding a line opens one short menu: cost item, assembly, task, text, image gallery or an AutoCost item. The grand total stays pinned to the bottom with a link to the full summary, and measurements like floor area live in a side panel, so changing one updates every item that uses it.
+
+ROW|cols-3|phones
+I|estimate-sheet.png||Mobile estimate spreadsheet with the add item menu open
+CAP|The estimate, with the add line menu open.
+COL
+I|estimate-dimensions.png||Dimensions side panel listing measurements and how many items use each
+CAP|Dimensions, and how many items use each one.
+COL
+I|estimate-summary.png||Pricing summary popup with costs, profit, tax and grand total
+CAP|The pricing summary behind the grand total.
 
 ROW|divider
 

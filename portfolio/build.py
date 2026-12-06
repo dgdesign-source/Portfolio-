@@ -294,7 +294,8 @@ def render_rows(cs, prefix):
             continue
         inner = "".join(
             '<div class="x-col">' + "".join(block(t, v) for t, v in col) + "</div>" for col in cols)
-        extra = " x-tc" if "center" in opts.split("|") else ""
+        flags = [o for o in opts.split("|") if o]
+        extra = (" x-tc" if "center" in flags else "") + "".join(f" x-{o}" for o in flags if o != "center")
         out.append(f'<section class="x-row x-{kind}{extra}">{inner}</section>')
     if seg_open:
         out.append("</div>")

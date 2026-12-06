@@ -490,3 +490,11 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* header Email me: keyline button, teal outline on hover */
 .site-head .btn-primary { background: transparent; color: var(--text); border-color: var(--line); }
 .site-head .btn-primary:hover, .site-head .btn-primary:focus-visible { background: transparent; color: var(--text); border-color: var(--brand); }
+
+/* rows of phone screens: stay three across on phones */
+.x-phones { column-gap: var(--space-6); align-items: start; max-width: 52rem; margin-inline: auto; }
+.x-phones .x-fig img { border-radius: var(--radius-md); }
+@media (max-width: 860px) {
+  .x-cols-3.x-phones { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); }
+  .x-phones .x-cap { font-size: var(--text-xs); }
+}
