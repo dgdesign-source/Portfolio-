@@ -78,6 +78,7 @@ H4|Round 2: one inbox
 P|One list with filters for All, Unread, Groups and Direct. The same screen showed the next problem: automatic events like "backed-up a version of a quote" filled the conversation until nobody could find what a client actually said.
 
 ROW|center-l
+H4|Round 3: approved
 P|The approved version gives each project a **With client** channel and an **Internal only** channel side by side, so a contractor can talk to their crew without worrying about what the homeowner sees. Events are one plain sentence with a link for detail: "[Client name] approved the estimate. Project is booked." Each project shows its status (Booked, In-progress, Archived), and each channel says what it's for, such as "Post project related messages here."
 
 ROW|wide

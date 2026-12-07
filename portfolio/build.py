@@ -695,6 +695,7 @@ def build_design_system(cases):
     <li><b>One accent.</b> Teal comes from the logo and marks actions, links, focus and results. Nothing else is colored.</li>
     <li><b>Serif speaks, sans works.</b> Newsreader carries statements and long reading; Schibsted Grotesk carries interface and headings.</li>
     <li><b>No divider lines.</b> Space and type separate sections, never a rule. Lines only outline things you can click or read as one unit, like chips, buttons and inputs.</li>
+    <li><b>One left edge.</b> Case study text, images, captions and results all start on the same left edge. Nothing is centered; reading text keeps a 41.5rem measure.</li>
     <li><b>One hero for every case study.</b> A serif statement over two lines with one teal italic accent, a sans subtitle over two lines, then tags. No hero image: the work starts below it.</li>
     <li><b>Tokens only.</b> New styles use the variables below; no one-off hex values or pixel sizes.</li>
   </ul>

@@ -608,3 +608,9 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-page-wide .x-fig.x-video.panel { width: 100%; }
 .x-video.phone { max-width: 20rem; margin-inline: auto; }
 .x-page-wide .x-fig.x-video.phone { width: 100%; max-width: 20rem; }
+
+/* case study content lines up on one left edge: text columns, captions, images and results
+   all start where the section starts (reading column keeps its 41.5rem measure) */
+.x-case .x-center, .x-case .x-center-l, .x-case .x-phones { margin-inline: 0; }
+.x-case .x-center, .x-case .x-tc, .x-case .x-cap { text-align: left; }
+.x-page-wide .x-fig img, .x-page-wide .x-fig.panel, .x-case .x-video.phone { margin-inline: 0; }
