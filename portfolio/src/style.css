@@ -614,3 +614,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-case .x-center, .x-case .x-center-l, .x-case .x-phones { margin-inline: 0; }
 .x-case .x-center, .x-case .x-tc, .x-case .x-cap { text-align: left; }
 .x-page-wide .x-fig img, .x-page-wide .x-fig.panel, .x-case .x-video.phone { margin-inline: 0; }
+
+/* |tight on a row: it continues the group above, so it keeps the group's gap instead of opening a new section */
+.x-case .x-row.x-tight, .x-page-wide .x-seg > .x-row.x-tight { padding-top: var(--space-6) !important; }

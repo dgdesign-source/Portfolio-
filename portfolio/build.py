@@ -213,6 +213,7 @@ def render_blocks(cs, prefix):
 #   ROW|wide      full content width             ROW|divider   extra space between sections (no line)
 #   ROW|bleed     image edge to edge of the window
 #   Add |center to any row to center its text, e.g. ROW|cols-3|center
+#   Add |tight to a row that continues the group above it (same gap as inside the group)
 #   AT|10:00|Label starts a timeline stop: a sticky rail on the left lists every stop
 #   (META|timeline_title=… heads it); on phones each stop shows as a label instead.
 # Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, FACTS (label::value;label::value,
