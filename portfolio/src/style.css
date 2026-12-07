@@ -703,3 +703,7 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 .bento-role-word { min-height: 0; flex: 1; align-items: center; margin: var(--space-4) 0; }
 .bento-quote blockquote { border: 0; padding: 0; }
 .bento-intro p + p { margin-top: var(--space-4); }
+/* frosted glass: the contour background shows through, blurred */
+.bento-card { background: color-mix(in srgb, var(--bg-raised) 55%, transparent); -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%); border-color: color-mix(in srgb, var(--neutral-50) 12%, transparent); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bento-card { background: var(--bg-raised); } }
+.bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 7%, transparent), color-mix(in srgb, var(--neutral-50) 2%, transparent) 60%), color-mix(in srgb, var(--bg-raised) 40%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--neutral-50) 8%, transparent), 0 12px 32px rgba(0, 0, 0, .25); }
