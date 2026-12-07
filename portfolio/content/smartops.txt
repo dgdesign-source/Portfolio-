@@ -18,8 +18,8 @@ ROW|split
 I|eSsSg5pNVRjZ2OLv.png||Drilling rig at a job site at sunset
 COL
 H3|==Context==
-P|A fast-growing Canadian geotechnical and environmental drilling company came to our agency because its way of working couldn't keep up with its growth. Every job moved from a sales quote to a field crew on paper forms, printed sheets and spreadsheets.
-P|They asked for a back-office tool to replace that. I treated it as one job passing through three sets of hands (sales, project managers, field crews) and designed for the places where it got dropped between them.
+P|A fast-growing Canadian geotechnical and environmental drilling company came to our agency because its way of working couldn't keep up with its growth. Every job moved from a sales quote to a field crew on **paper forms, printed sheets and spreadsheets**.
+P|They asked for a back-office tool to replace that. I treated it as **one job passing through three sets of hands** (sales, project managers, field crews) and designed for the places where it got dropped between them.
 
 ROW|wide|tight
 STRIP|6x::faster estimates;70%::fewer errors;80%::user adoption;90%+::lower quoting costs per year
@@ -31,9 +31,9 @@ I|HjOLZiEYx9MBkfZW.png||The client's paper forms, checklists and spreadsheets
 CAP|Paper forms, handwritten checklists and spreadsheets: the tools a job passed through before SmartOps.
 COL
 H3|==What I saw on site==
-P|I expected the mess to be out in the field. It was in the back office too. Paper and spreadsheets sat in piles with no system for finding anything.
-P|Project managers printed a tracking sheet for each project. When a crew finished a service, the PM typed it in by hand. Every job got entered more than once, and that repetitive work took a lot of time and frustrated the people doing it.
-P|I ran on-site interviews with sales, project managers and office staff, and shadowed PMs in the field to see the work they did between the office and the rig.
+P|I expected the mess to be out in the field. It was in the back office too. Paper and spreadsheets sat in piles with **no system for finding anything**.
+P|Project managers **printed a tracking sheet** for each project. When a crew finished a service, the PM **typed it in by hand**. Every job got **entered more than once**, and that repetitive work took a lot of time and frustrated the people doing it.
+P|I ran **on-site interviews** with sales, project managers and office staff, and **shadowed PMs in the field** to see the work they did between the office and the rig.
 
 ROW|divider
 AT|03|Who it's for
@@ -42,13 +42,13 @@ H3|==Three people touch every job==
 
 ROW|cols-3
 H4|Sales and office staff
-P|They write the quotes. They needed estimates that were fast and right the first time, without rebuilding the same list of services for every similar job.
+P|They write the quotes. They needed estimates that were **fast and right the first time**, without rebuilding the same list of services for every similar job.
 COL
 H4|Project managers
-P|They run the job once it's sold. They needed to see progress, crews and logged work in one place instead of on a printout.
+P|They run the job once it's sold. They needed to see progress, crews and logged work **in one place** instead of on a printout.
 COL
 H4|Field crews
-P|They work from small-screen laptops at the drill site. Years with their old software made them keyboard users. They needed a simple interface that asked for as little typing as possible.
+P|They work from **small-screen laptops** at the drill site. Years with their old software made them **keyboard users**. They needed a simple interface that asked for as little typing as possible.
 
 ROW|center-l
 H4|What we found, and what it meant for the design
@@ -59,8 +59,8 @@ ROW|divider
 AT|04|Scope
 ROW|split-r
 H3|==Choosing what to build first==
-P|The research turned up more problems than one release could fix. I ran impact-effort workshops with the client's stakeholders, ranking pain points such as estimate accuracy against search, and held co-creation sessions where PMs and office staff reacted to low- and high-fidelity mockups.
-P|We scoped the MVP around **quote to cash**: estimate, job and invoice. That's the path every dollar takes through the business, so it had to work first. Timesheets, expenses, daily reports and user management moved to later phases.
+P|The research turned up more problems than one release could fix. I ran **impact-effort workshops** with the client's stakeholders, ranking pain points such as estimate accuracy against search, and held **co-creation sessions** where PMs and office staff reacted to low- and high-fidelity mockups.
+P|We scoped the MVP around **quote to cash**: estimate, job and invoice. That's the path every dollar takes through the business, so it had to work first. Timesheets, expenses, daily reports and user management **moved to later phases**.
 P|Developers needed to start building soon, so the team agreed on three goals for the MVP.
 COL
 I|Alevqo4FNS3prHCW.webp||Prioritization workshop
@@ -79,8 +79,8 @@ ROW|divider
 AT|05|The estimate
 ROW|center-l
 H3|==An estimate that carries the whole job==
-P|Sales and office staff fill in as much about the job as they can at the quoting stage. That detail makes the quote accurate, and it's the same information operations needs later, so nobody has to ask for it again.
-P|Two features cut most of the time. Any list of services can be saved as a template, so a similar job starts from one instead of from scratch. And the services library searches as you type, so finding an item no longer means scrolling.
+P|Sales and office staff fill in as much about the job as they can at the quoting stage. That detail makes the quote accurate, and it's the same information operations needs later, so ==nobody has to ask for it again==.
+P|Two features cut most of the time. Any list of services can be **saved as a template**, so a similar job starts from one instead of from scratch. And the services library **searches as you type**, so finding an item no longer means scrolling.
 
 ROW|wide
 I|local:estimation-overview.jpg||Estimation overview: list of estimates with status, key metrics, search and filters
@@ -98,7 +98,7 @@ ROW|divider
 AT|06|The job
 ROW|center-l
 H3|==One click from estimate to job==
-P|When a quote is won, the estimate converts to a job in one click and carries everything from the estimate to a dedicated job page. The PM's printed tracking sheet became a job dashboard that shows the project's numbers as the crew logs work, so a PM can tell at a glance whether a job is on track.
+P|When a quote is won, the estimate ==converts to a job in one click== and carries everything from the estimate to a dedicated job page. The PM's printed tracking sheet became a job dashboard that shows the project's numbers as the crew logs work, so a PM can ==tell at a glance whether a job is on track==.
 
 ROW|wide
 I|3CNJF1p9AVuFfYpU.png||Converting an estimate to a job and the project dashboard
@@ -108,22 +108,22 @@ I|local:job-dashboard.jpg||Job dashboard: revenue, expense and margin, revenue v
 
 ROW|center-l
 H4|Built for a laptop at the rig
-P|Crews use small-screen laptops on site, so I designed the layouts for those screens first. Their old software had made them keyboard users, and a mouse is a pain to use at a drill site, so every crew form works from the keyboard alone.
+P|Crews use small-screen laptops on site, so I **designed the layouts for those screens first**. Their old software had made them keyboard users, and a mouse is a pain to use at a drill site, so ==every crew form works from the keyboard alone==.
 
 ROW|divider
 AT|07|Testing
 ROW|center-l
 H3|==What changed after the client started testing==
-P|We had the client testing three weeks in. They checked whether the estimate flow matched how they actually worked, whether the services library behaved the way they expected, and whether every calculation came out right. I also worked with the developers until the invoice PDFs rendered correctly.
-P|Testing showed me their day-to-day work in more detail than the interviews had. I made three changes:
-UL|Reordered the estimate steps to follow the order of their real daily tasks;Pre-filled the inputs they entered the same way on every job;Let them build service templates straight from the library, so a new quote starts from a template
+P|We had the client ==testing three weeks in==. They checked whether the estimate flow matched how they actually worked, whether the services library behaved the way they expected, and whether every calculation came out right. I also worked with the developers until the invoice PDFs rendered correctly.
+P|Testing showed me their day-to-day work in more detail than the interviews had. I made **three changes**:
+UL|**Reordered the estimate steps** to follow the order of their real daily tasks;**Pre-filled the inputs** they entered the same way on every job;Let them **build service templates** straight from the library, so a new quote starts from a template
 
 ROW|divider
 AT|08|Design system
 ROW|center-l
 H3|==A design system two developers could build from==
-P|I built a core Figma library first: global tokens, common UI elements, and layouts for the cards, tables and forms the product is mostly made of. I worked with the developers to turn it into a live version in Storybook.
-P|With one designer, two developers and a tight deadline, a shared library kept design from becoming the bottleneck and kept the product consistent as it grew.
+P|I built a core Figma library first: global tokens, common UI elements, and layouts for the cards, tables and forms the product is mostly made of. I worked with the developers to turn it into a **live version in Storybook**.
+P|With one designer, two developers and a tight deadline, a shared library ==kept design from becoming the bottleneck== and kept the product consistent as it grew.
 
 ROW|wide
 I|owRFHOhUZmgXG5Ev.png||SmartOps design system
@@ -132,13 +132,13 @@ ROW|divider
 AT|09|Results
 ROW|center-l
 H3|==Results==
-P|We delivered phase one on time and within budget. The project managers who tested the quote-to-job flow reported estimates **6x faster**, **70% fewer errors** and **80% user adoption**. The gains came from pre-filled inputs, the searchable services library and reusable templates.
-P|After launch the client reported quoting costs down by more than 90% a year. Archiving and finding old jobs got easier, and every job passed health and safety audits.
+P|We delivered phase one ==on time and within budget==. The project managers who tested the quote-to-job flow reported ==estimates 6x faster==, ==70% fewer errors== and ==80% user adoption==. The gains came from pre-filled inputs, the searchable services library and reusable templates.
+P|After launch the client reported ==quoting costs down by more than 90% a year==. Archiving and finding old jobs got easier, and ==every job passed health and safety audits==.
 QUOTE|The design team was able to adapt to our requests without missing a beat. The creative process was refreshing, and the results have been amazing. Our company has become more efficient through the development of this platform, which has helped reduce our operational cost and improve our client experience at the same time.
 
 ROW|divider
 AT|10|Takeaways
 ROW|center-l
 H3|==What I took away==
-P|Putting the product in front of the client three weeks in was nerve-racking, and it was the most useful thing we did. Their testing showed me the real order of their day, and the changes that came out of it are the ones behind the faster estimates.
-P|It also taught me not to get attached to a flow I'd designed from interviews alone. The next phase picks up what we left out of the MVP: timesheets, expenses, daily reports and user management.
+P|Putting the product in front of the client three weeks in was nerve-racking, and it was **the most useful thing we did**. Their testing showed me the real order of their day, and the changes that came out of it are the ones behind the faster estimates.
+P|It also taught me **not to get attached to a flow** I'd designed from interviews alone. The next phase picks up what we left out of the MVP: timesheets, expenses, daily reports and user management.
