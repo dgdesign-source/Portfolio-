@@ -36,10 +36,11 @@
   /* ---- Type ---- */
   --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
-  --text-xs: 0.8125rem;   /* 13 labels, chips */
-  --text-sm: 0.9375rem;   /* 15 UI, captions */
-  --text-md: 1.0625rem;   /* 17 UI body */
-  --text-read: 1.1875rem; /* 19 long-form reading, card titles */
+  /* Even-pixel scale: 12, 14, 16, 18, 22, 30, 44 (fluid sizes also land on even px) */
+  --text-xs: 0.75rem;     /* 12 labels, chips */
+  --text-sm: 0.875rem;    /* 14 UI, captions */
+  --text-md: 1rem;        /* 16 UI body, card descriptions */
+  --text-read: 1.125rem;  /* 18 long-form reading, card titles */
   --text-lg: 1.375rem;    /* 22 lead text, sub-headings */
   --text-xl: 1.875rem;    /* 30 section headings */
   --text-2xl: 2.75rem;    /* 44 page titles */
@@ -176,7 +177,7 @@ main > section, main > article { max-width: var(--page); margin-inline: auto; pa
 .contact h2 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 var(--space-3); max-width: 20ch; }
 .contact > p { color: var(--text-muted); max-width: 34rem; margin: 0 0 var(--space-6); }
 .contact-row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-.email-big { font-size: clamp(1.4rem, 3.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; word-break: break-all; }
+.email-big { font-size: clamp(1.375rem, 3.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; word-break: break-all; }
 
 /* ---------- case study ---------- */
 .cs-head { padding-block: var(--space-8) var(--space-6); max-width: 52rem; }
