@@ -640,7 +640,7 @@ def build_about():
         f'<li><span class="about-mark">{icon(sh)}</span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
-    roles = ["designer", "communicator", "problem solver", "brand builder", "mentor"]
+    roles = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
     role_list = "".join(f"<li>{r}</li>" for r in roles)
     body = f"""<section class="about-bento" aria-label="About Dan">
   <div class="bento-card bento-intro">
