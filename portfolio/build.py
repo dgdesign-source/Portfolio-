@@ -284,9 +284,9 @@ def render_rows(cs, prefix):
             for i, item in enumerate(val.split(";"), 1):
                 found, resp = (x.strip() for x in item.split(">>"))
                 cards.append(f'<li class="x-pair">'
-                             f'<p class="x-pair-k">We found</p><p class="x-pair-found">{inline(found)}</p>'
+                             f'<p class="x-pair-found"><span class="visually-hidden">We found: </span>{inline(found)}</p>'
                              f'<span class="x-pair-arrow" aria-hidden="true"></span>'
-                             f'<p class="x-pair-k is-brand">So the design</p><p class="x-pair-resp">{inline(resp)}</p></li>')
+                             f'<p class="x-pair-resp"><span class="visually-hidden">So the design: </span>{inline(resp)}</p></li>')
             return f'<ol class="x-pairs">{"".join(cards)}</ol>'
         if tag in ("UL", "OL"):
             t = tag.lower()
