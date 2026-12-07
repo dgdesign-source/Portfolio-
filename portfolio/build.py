@@ -273,6 +273,16 @@ def render_rows(cs, prefix):
         if tag == "NUMS":
             items = "".join(f'<li><span class="x-num">{i}</span><span>{inline(t)}</span></li>' for i, t in enumerate(val.split(";"), 1))
             return f'<ol class="x-nums">{items}</ol>'
+        if tag == "PAIRS":
+            # PAIRS|finding>>response;finding>>response  (finding card with its design answer)
+            cards = []
+            for i, item in enumerate(val.split(";"), 1):
+                found, resp = (x.strip() for x in item.split(">>"))
+                cards.append(f'<li class="x-pair">'
+                             f'<p class="x-pair-k">We found</p><p class="x-pair-found">{inline(found)}</p>'
+                             f'<span class="x-pair-arrow" aria-hidden="true"></span>'
+                             f'<p class="x-pair-k is-brand">So the design</p><p class="x-pair-resp">{inline(resp)}</p></li>')
+            return f'<ol class="x-pairs">{"".join(cards)}</ol>'
         if tag in ("UL", "OL"):
             t = tag.lower()
             return f"<{t}>" + "".join(f"<li>{inline(i)}</li>" for i in val.split(";")) + f"</{t}>"

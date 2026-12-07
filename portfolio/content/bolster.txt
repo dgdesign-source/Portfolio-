@@ -45,10 +45,9 @@ P|The bottom of the board sorts them into five personalities. The **Tough Guy** 
 P|I designed for the Tough Guy and Old School, because if they could finish a task without calling support, everyone else could too.
 
 ROW|center-l
-H4|!!What we found!!
-UL|Low tech literacy, for homeowners and contractors alike;They think and act in a straight line, one task after another, and don't explore menus;Motivation varies a lot from one business to the next;Personality and habits decide whether a tool sticks
-H4|++What it meant for the design++
-UL|Plain language and clear labels;Screens built around one action at a time;Tell people what just happened;Guide them through, so they never have to work it out
+H4|What we found, and what it meant for the design
+ROW|wide
+PAIRS|Low tech literacy, for homeowners and contractors alike>>Uses plain language and clear labels;They work in a straight line, one task after another, and don't explore menus>>Builds each screen around one action;Motivation varies a lot from one business to the next>>Tells people what just happened, so they know it worked;Personality and habits decide whether a tool sticks>>Guides people through, so they never have to work it out
 
 ROW|center-l
 H3|==Four rules I held every screen to==
