@@ -238,6 +238,13 @@ def case_img(cs, f, prefix):
     return asset(f"{S3}/{cs['id']}/{f}", prefix)
 
 
+def after_wide(html, wide):
+    """On a wide case study page, line the sections after the article up with its content column."""
+    if not wide:
+        return html
+    return html.replace('<section class="', '<section class="x-after-wide ', 1)
+
+
 def render_rows(cs, prefix):
     rows = []
     for tag, val in cs["blocks"]:
@@ -593,8 +600,8 @@ def build_case_rows(cs, cases):
   {case_hero(cs, p)}
 {body_rows}
 </article>
-{shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
-{contact_block("Want to work together?")}{tl_script}{VIDEO_SCRIPT if "<video" in rows_html else ""}"""
+{after_wide(shelf("More work", "Keep browsing", others).replace('id="work" ', ''), wide)}
+{after_wide(contact_block("Want to work together?"), wide)}{tl_script}{VIDEO_SCRIPT if "<video" in rows_html else ""}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
 
 

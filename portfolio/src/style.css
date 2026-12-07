@@ -649,3 +649,13 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .shelf:not(.grid) .card-body .chips { margin-top: var(--space-3); }
 .shelf-section:has(.shelf:not(.grid)) .sec-head h2 { font-size: var(--text-2xl); }
 @media (max-width: 760px) { .shelf:not(.grid) { grid-auto-columns: 68vw; } }
+
+/* sections after a wide case study (More work, contact) line up with its content column */
+main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
+.x-after-wide.shelf-section { padding-top: var(--space-10); }
+.x-after-wide .shelf:not(.grid) { margin-right: 0; padding-right: 0; }
+@media (min-width: 1101px) {
+  main > section.x-after-wide { padding-left: calc(var(--gutter) + 10rem + var(--space-8)); }
+}
+@media (min-width: 1101px) { .x-after-wide .shelf:not(.grid) { grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4); } }
+@media (min-width: 761px) and (max-width: 1100px) { .x-after-wide .shelf:not(.grid) { grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); } }
