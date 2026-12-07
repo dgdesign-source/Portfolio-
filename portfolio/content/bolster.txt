@@ -24,6 +24,9 @@ COL
 H5|Scope
 P|Research, product design, brand, design system
 
+ROW|wide
+STRIP|+20%::user retention;+35%::new sign-ups, credited to mobile;12::core feature MVPs in 11 months;4.3::Capterra rating from 38 reviews
+
 ROW|divider
 
 ROW|center-l
@@ -178,7 +181,7 @@ ROW|divider
 AT|08|Results
 ROW|center
 H3|==Results==
-P|Retention and sign-ups come from HubSpot. Reviews come from Capterra.
+P|Retention and sign-ups come from HubSpot, measured about three months after each release. We shipped features sprint by sprint, so each one had its own three-month window. Reviews come from Capterra.
 
 ROW|cols-4|center
 BIG|+20%

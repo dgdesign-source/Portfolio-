@@ -543,3 +543,11 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-case .x-pair .x-pair-resp { color: var(--text); }
 .x-case .x-pair .x-pair-k { color: var(--text-muted); }
 .x-case .x-pair .x-pair-k.is-brand { color: var(--brand); }
+
+/* quiet results row in the overview (STRIP block) */
+.x-case ul.x-strip { list-style: none; margin: 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-7); row-gap: var(--space-5); }
+.x-strip li { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; }
+.x-case .x-strip li::before { content: none; }
+.x-strip-n { font-size: var(--text-xl); line-height: 1.1; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
+.x-strip-l { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.4; }
+@media (max-width: 860px) { .x-case ul.x-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-5); } }

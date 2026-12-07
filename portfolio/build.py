@@ -273,6 +273,11 @@ def render_rows(cs, prefix):
         if tag == "NUMS":
             items = "".join(f'<li><span class="x-num">{i}</span><span>{inline(t)}</span></li>' for i, t in enumerate(val.split(";"), 1))
             return f'<ol class="x-nums">{items}</ol>'
+        if tag == "STRIP":
+            # STRIP|number::label;number::label  (quiet row of key results)
+            items = "".join(f'<li><span class="x-strip-n">{inline(n.strip())}</span><span class="x-strip-l">{inline(l.strip())}</span></li>'
+                            for n, l in (i.split("::") for i in val.split(";")))
+            return f'<ul class="x-strip">{items}</ul>'
         if tag == "PAIRS":
             # PAIRS|finding>>response;finding>>response  (finding card with its design answer)
             cards = []
