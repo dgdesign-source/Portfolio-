@@ -82,17 +82,17 @@ H3|==An estimate that carries the whole job==
 P|Sales and office staff fill in as much about the job as they can at the quoting stage. That detail makes the quote accurate, and it's the same information operations needs later, so nobody has to ask for it again.
 P|Two features cut most of the time. Any list of services can be saved as a template, so a similar job starts from one instead of from scratch. And the services library searches as you type, so finding an item no longer means scrolling.
 
-ROW|bleed
-I|K9WaIcwXlvRFlssD.png||SmartOps estimate screens
+ROW|wide
+I|local:estimation-overview.jpg||Estimation overview: list of estimates with status, key metrics, search and filters
 
-ROW|bleed
-I|t2sStxLojKH7E3pE.png||SmartOps estimate screens
+ROW|wide
+I|local:estimation-details.jpg||New estimate: project details, client search and a bottom bar with live revenue, cost, profit and margin
 
-ROW|bleed
-I|8fDE09VkJNVGIBS8.png||SmartOps estimate screens
+ROW|wide
+I|local:add-services.jpg||Adding services to an estimate from a template, grouped in collapsible categories
 
-ROW|bleed
-I|BJf7pn6xWlBSRvAu.png||SmartOps estimate screens
+ROW|wide
+I|local:invoice-pdf.jpg||PDF review: the estimate renders as a legal-size PDF to update, download or email
 
 ROW|divider
 AT|06|The job
@@ -100,11 +100,11 @@ ROW|center-l
 H3|==One click from estimate to job==
 P|When a quote is won, the estimate converts to a job in one click and carries everything from the estimate to a dedicated job page. The PM's printed tracking sheet became a job dashboard that shows the project's numbers as the crew logs work, so a PM can tell at a glance whether a job is on track.
 
-ROW|bleed
+ROW|wide
 I|3CNJF1p9AVuFfYpU.png||Converting an estimate to a job and the project dashboard
 
-ROW|bleed
-I|o8shG5zgskbZE0sE.png||SmartOps job dashboard
+ROW|wide
+I|local:job-dashboard.jpg||Job dashboard: revenue, expense and margin, revenue vs expense chart and daily breakdown
 
 ROW|center-l
 H4|Built for a laptop at the rig
@@ -125,7 +125,7 @@ H3|==A design system two developers could build from==
 P|I built a core Figma library first: global tokens, common UI elements, and layouts for the cards, tables and forms the product is mostly made of. I worked with the developers to turn it into a live version in Storybook.
 P|With one designer, two developers and a tight deadline, a shared library kept design from becoming the bottleneck and kept the product consistent as it grew.
 
-ROW|bleed
+ROW|wide
 I|owRFHOhUZmgXG5Ev.png||SmartOps design system
 
 ROW|divider

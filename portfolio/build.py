@@ -233,6 +233,8 @@ def case_img(cs, f, prefix):
     """Image for a case study: META|assets=local reads src/<slug>/, otherwise the uxfolio copy."""
     if cs.get("assets") == "local":
         return f"{prefix}assets/{cs['slug']}/{f}"
+    if f.startswith("local:"):  # one image from src/<slug>/ in a case study that otherwise uses the uxfolio copies
+        return f"{prefix}assets/{cs['slug']}/{f[6:]}"
     return asset(f"{S3}/{cs['id']}/{f}", prefix)
 
 
@@ -801,7 +803,7 @@ def main():
             shutil.copy(src, os.path.join(OUT, "assets", name))
     for cs in cases:
         local = os.path.join(ROOT, "src", cs["slug"])
-        if cs.get("assets") == "local" and os.path.isdir(local):
+        if os.path.isdir(local):
             shutil.copytree(local, os.path.join(OUT, "assets", cs["slug"]), dirs_exist_ok=True)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_home(cases))
