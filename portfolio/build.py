@@ -532,21 +532,29 @@ LAPTOP_SVG = ('<svg viewBox="0 0 1872 1212" aria-hidden="true">'
 def build_case_rows(cs, cases):
     p = "../../"
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
-    hero_src = case_img(cs, cs["hero"], p)
+    text_hero = cs.get("hero") == "none"
+    hero_src = "" if text_hero else case_img(cs, cs["hero"], p)
     fg = cs.get("hero_img")
     fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
     fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
                f'<div class="x-laptop">{LAPTOP_SVG}<img src="{fg_src}" alt=""></div></div>') if fg else ""
-    mobile_img = "" if fg else f'<img class="x-hero-img" src="{hero_src}" alt="">'
+    mobile_img = "" if (fg or text_hero) else f'<img class="x-hero-img" src="{hero_src}" alt="">'
     rail, tl_script = timeline_rail(cs)
     rows_html = render_rows(cs, p)
     body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
     wide = " x-page-wide" if cs.get("page") == "wide" else ""
+    extra = (" " + html.escape(cs["hero_class"])) if cs.get("hero_class") else ""
+    if text_hero:
+        hero_open = f'<header class="x-hero x-hero-type{extra}">'
+    else:
+        bg_img = "" if fg else f"background-image:url('{hero_src}')"
+        hero_open = (f'<header class="x-hero{" has-fg" if fg else ""}{extra}" '
+                     f'style="background-color:{html.escape(cs.get("hero_bg", "#F1F4F3"))};{bg_img}">')
     body = f"""<article class="x-case{wide}">
-  <header class="x-hero{' has-fg' if fg else ''}{(' ' + html.escape(cs['hero_class'])) if cs.get('hero_class') else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
+  {hero_open}
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
-      <h1>{html.escape(cs['title'])}</h1>
+      <h1>{inline(cs['hero_title']) if cs.get('hero_title') else html.escape(cs['title'])}</h1>
       <p>{html.escape(cs['subtitle'])}</p>
       {chips(cs['tags'])}
     </div>

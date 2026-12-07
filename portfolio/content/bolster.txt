@@ -5,9 +5,8 @@ META|subtitle=How I redesigned Bolster's construction platform around the people
 META|tags=B2B2C SaaS, Construction, Mobile, Design system
 META|layout=rows
 META|assets=local
-META|hero=hero.jpg
-META|hero_bg=#F4F2ED
-META|hero_class=x-hero-fade
+META|hero=none
+META|hero_title=Software for contractors who'd _rather not_ use software
 META|page=wide
 META|timeline_title=On this page
 

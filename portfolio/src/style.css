@@ -565,16 +565,19 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-pair-icon { width: 2.75rem; height: 2.75rem; box-shadow: 0 0 0 1px rgba(4, 191, 191, .25), 0 0 18px rgba(4, 191, 191, .35); }
 .x-pair-icon svg { filter: drop-shadow(0 0 3px rgba(95, 214, 214, .6)); }
 
-/* hero with a photo behind the text: fade the photo out under the text on desktop,
-   crop to the subject on tablet and phone (Bolster) */
-.x-hero-fade { position: relative; }
-.x-hero-fade::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, var(--hero-fade, #F4F2ED) 0%, var(--hero-fade, #F4F2ED) 30%, rgba(244, 242, 237, 0) 58%); }
-.x-hero-fade .x-hero-text { position: relative; z-index: 1; }
+/* text-only hero: no image, the statement carries the header (Bolster) */
+.x-hero.x-hero-type { aspect-ratio: auto; max-height: none; min-height: 0; display: block; background: none; color: var(--text);
+  padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(3rem, 7vw, 5.5rem); border-bottom: 1px solid var(--line); }
+.x-hero-type .x-hero-text > * { max-width: none; }
+.x-hero-type .back { color: var(--text-muted); }
+.x-hero-type h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-display); line-height: 1.02;
+  letter-spacing: -0.025em; max-width: 15ch; text-wrap: balance; margin: var(--space-7) 0 var(--space-5); }
+.x-hero-type h1 em { font-style: italic; color: var(--brand); padding-right: 0.04em; }
+.x-case .x-hero-type p { font-family: var(--font-serif); font-size: var(--text-xl); line-height: 1.35; color: var(--text-muted);
+  max-width: 30ch; margin: 0 0 var(--space-6); }
+.x-hero-type .chip { color: var(--text-muted); border: 1px solid rgba(255, 255, 255, .16); background: transparent; }
 @media (max-width: 860px) {
-  .x-hero-fade::before { display: none; }
-  .x-hero-fade .x-hero-img { height: auto; aspect-ratio: 16 / 9; object-position: 100% 60%; margin-top: var(--space-5); }
-}
-@media (max-width: 560px) {
-  .x-hero-fade .x-hero-img { aspect-ratio: 6 / 5; }
+  .x-hero.x-hero-type { padding-block: var(--space-7) var(--space-7); }
+  .x-hero-type h1 { margin-top: var(--space-6); }
+  .x-case .x-hero-type p { font-size: var(--text-lg); }
 }
