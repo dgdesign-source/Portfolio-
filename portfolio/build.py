@@ -218,8 +218,14 @@ def render_blocks(cs, prefix):
 # Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, FACTS (label::value;label::value,
 # the project facts panel under the hero), NUMS (numbered steps
 # joined by a line, items separated by ;), and I|file|panel|alt
-# ("panel" puts the image on white, for art made for a white page).
+# ("panel" puts the image on white, for art made for a white page),
+# VID|file.mp4|panel or phone|alt (silent looping video; add file-poster.jpg next to it).
 ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "bleed", "divider"}
+
+
+# Looping videos stop and show controls for people who ask for reduced motion.
+VIDEO_SCRIPT = """
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".x-video video").forEach(function(v){v.pause();v.removeAttribute("autoplay");v.controls=true;});}</script>"""
 
 
 def case_img(cs, f, prefix):
@@ -256,6 +262,16 @@ def render_rows(cs, prefix):
             src = case_img(cs, f, prefix)
             cls = "x-fig panel" if opt == "panel" else "x-fig"
             return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+        if tag == "VID":
+            # VID|file.mp4|option|alt  plays muted on a loop like a GIF; file-poster.jpg shows while it loads.
+            # option: panel (white backing), phone (narrow, for portrait phone recordings), or empty
+            f, _, rest = val.partition("|")
+            opt, _, alt = rest.partition("|")
+            src = case_img(cs, f, prefix)
+            poster = case_img(cs, f.rsplit(".", 1)[0] + "-poster.jpg", prefix)
+            cls = "x-fig x-video" + "".join(f" {o}" for o in opt.split(",") if o)
+            return (f'<figure class="{cls}"><video src="{src}" poster="{poster}" autoplay muted loop playsinline '
+                    f'preload="metadata" aria-label="{html.escape(alt)}"></video></figure>')
         if tag in ("H3", "H4", "H5"):
             lv = {"H3": 2, "H4": 3, "H5": 4}[tag]
             return f"<h{lv}>{inline(val)}</h{lv}>"
@@ -560,7 +576,7 @@ def build_case_rows(cs, cases):
 {body_rows}
 </article>
 {shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
-{contact_block("Want to work together?")}{tl_script}"""
+{contact_block("Want to work together?")}{tl_script}{VIDEO_SCRIPT if "<video" in rows_html else ""}"""
     return page(f"{cs['title']} — {SITE['name']}", cs["subtitle"], body, p, "work")
 
 

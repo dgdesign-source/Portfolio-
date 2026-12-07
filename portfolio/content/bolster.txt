@@ -96,12 +96,24 @@ COL
 I|kyc-after.jpg|panel|The new first step with Organization and Sole proprietorship choices
 CAP|After: three steps. The business type decides which fields appear.
 
+ROW|center-l
+H4|Expenses: upload the receipt instead of typing it
+P|To log an expense, the contractor drops in a receipt or bill. Bolster reads the total, vendor and receipt number from it, so the contractor only checks those fields, ticks which estimate items the cost belongs to, and saves. It takes three short steps, one screen each, and the cost lands on the right lines of the budget.
+
+ROW|wide
+VID|budget-expense.mp4||Logging an expense by uploading a receipt, checking the extracted details and matching it to estimate items
+CAP|Upload the receipt, check what Bolster read, match it to the estimate.
+
 ROW|divider
 AT|05|One step at a time
 ROW|center-l
 H3|==Rule 3: one step at a time==
 P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. They see the estimate as a presentation, and every choice waiting for them is marked Selections, with "Not viewed" until they open it. Opening one asks for one thing at a time: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
 P|The mobile pipeline follows the same idea for contractors. Each stage is one row with its count and value, and tapping it opens that stage only.
+
+ROW|wide
+VID|estimate-to-presentation.mp4||A contractor builds a kitchen estimate from assemblies and dimensions, then the homeowner's presentation with selections marked Not viewed
+CAP|The contractor builds the estimate, and the homeowner gets it as a presentation with each open choice marked.
 
 ROW|cols-3|phones
 I|mobile-presentation.png||Homeowner presentation with selections marked Not viewed and Viewed
@@ -126,6 +138,10 @@ CAP|Excel on mobile (left) as the reference for Bolster's mobile estimate (right
 
 ROW|center-l
 P|On the phone the sheet keeps the same rows and line types as on desktop. Adding a line opens one short menu: cost item, assembly, task, text, image gallery or an AutoCost item. The grand total stays pinned to the bottom with a link to the full summary, and measurements like floor area live in a side panel, so changing one updates every item that uses it.
+
+ROW|center
+VID|estimate-mobile.mp4|panel,phone|The full estimate spreadsheet on a phone: zooming with the mini map, opening an item and the project menu
+CAP|The full estimate on a phone, with the mini map at the bottom for moving around the sheet.
 
 ROW|cols-3|phones
 I|estimate-sheet.png||Mobile estimate spreadsheet with the add item menu open

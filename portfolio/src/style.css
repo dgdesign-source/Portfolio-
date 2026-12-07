@@ -601,3 +601,10 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* side-by-side panels share one height, so the text under them lines up */
 .x-case :is(.x-cols-2, .x-cols-3) > .x-col > .x-fig.panel:first-child { width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
 .x-case :is(.x-cols-2, .x-cols-3) > .x-col > .x-fig.panel:first-child img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* looping videos (VID block): same frame as images */
+.x-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: var(--bg-raised); }
+.x-video.panel video { border-radius: 0; background: var(--paper); }
+.x-page-wide .x-fig.x-video.panel { width: 100%; }
+.x-video.phone { max-width: 20rem; margin-inline: auto; }
+.x-page-wide .x-fig.x-video.phone { width: 100%; max-width: 20rem; }
