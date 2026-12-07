@@ -110,11 +110,14 @@ AT|05|One step at a time
 ROW|center-l
 H3|==One step at a time==
 P|Homeowners pick finishes for their renovation in Bolster, and a full spec sheet would overwhelm most of them. They see the estimate as a presentation, and every choice waiting for them is marked Selections, with "Not viewed" until they open it. Opening one asks for one thing at a time: tier first (Premium, Mid level or Entry), then finish, then color, under a photo of the room.
-P|The mobile pipeline follows the same idea for contractors. Each stage is one row with its count and value, and tapping it opens that stage only.
 
 ROW|wide
 VID|estimate-to-presentation.mp4||A contractor builds a kitchen estimate from assemblies and dimensions, then the homeowner's presentation with selections marked Not viewed
 CAP|The contractor builds the estimate, and the homeowner gets it as a presentation with each open choice marked.
+
+ROW|center-l|tight
+H4|One choice at a time, on the phone
+P|On mobile, the homeowner gets the same presentation and makes one choice per row: tier, then finish, then color. The contractor's pipeline follows the same idea. Each stage is one row with its count and value, and tapping it opens that stage only.
 
 ROW|cols-3|phones
 I|mobile-presentation.png||Homeowner presentation with selections marked Not viewed and Viewed
