@@ -4,7 +4,8 @@ META|title=Company Intranet
 META|subtitle=Stay connected anywhere through an easy-to-use company intranet app.
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/622ce8dbac1f320003deba98/thumbnail/Frame_5812-c88d2296-6c22-4d62-bf2b-7405abe077ef.webp
 META|tags=Responsive web, Enterprise, UX research
-META|hero=thumb
+META|hero_title=A company intranet // for staying _connected_ anywhere
+META|hero_subtitle=An easy-to-use intranet app // that keeps the whole company in touch.
 H3|🚧 The challenge
 P|A fast-growing financial company wanted a custom-built, modern and user-friendly portal for their employees to stay connected with the company. The portal would provide a central place to access the most up-to-date company information, including employee profiles and organizational documents. It also needed to be scalable and customizable.
 H3|💡 The solution

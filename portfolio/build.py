@@ -210,12 +210,13 @@ def render_blocks(cs, prefix):
 #   ROW|split     image/text columns, 5:6      ROW|split-r   text/image, 6:5
 #   ROW|cols-2 | cols-3 | cols-4   equal columns  (separate columns with COL)
 #   ROW|center    centered narrow column         ROW|center-l  narrow column, left aligned
-#   ROW|wide      full content width             ROW|divider   thin rule
+#   ROW|wide      full content width             ROW|divider   extra space between sections (no line)
 #   ROW|bleed     image edge to edge of the window
 #   Add |center to any row to center its text, e.g. ROW|cols-3|center
 #   AT|10:00|Label starts a timeline stop: a sticky rail on the left lists every stop
 #   (META|timeline_title=… heads it); on phones each stop shows as a label instead.
-# Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, NUMS (numbered steps
+# Blocks inside a row: H3 H4 H5 P LEAD NOTE CAP UL OL BIG QUOTE, FACTS (label::value;label::value,
+# the project facts panel under the hero), NUMS (numbered steps
 # joined by a line, items separated by ;), and I|file|panel|alt
 # ("panel" puts the image on white, for art made for a white page).
 ROW_KINDS = {"split", "split-r", "cols-2", "cols-3", "cols-4", "center", "center-l", "wide", "bleed", "divider"}
@@ -273,6 +274,11 @@ def render_rows(cs, prefix):
         if tag == "NUMS":
             items = "".join(f'<li><span class="x-num">{i}</span><span>{inline(t)}</span></li>' for i, t in enumerate(val.split(";"), 1))
             return f'<ol class="x-nums">{items}</ol>'
+        if tag == "FACTS":
+            # FACTS|Role::Senior product designer;Timeline::Feb 2024 to Feb 2025
+            items = "".join(f'<div><dt>{inline(k.strip())}</dt><dd>{inline(v.strip())}</dd></div>'
+                            for k, v in (i.split("::", 1) for i in val.split(";")))
+            return f'<dl class="x-facts">{items}</dl>'
         if tag == "STRIP":
             # STRIP|number::label;number::label  (quiet row of key results)
             items = "".join(f'<li><span class="x-strip-n">{inline(n.strip())}</span><span class="x-strip-l">{inline(l.strip())}</span></li>'
@@ -305,7 +311,7 @@ def render_rows(cs, prefix):
             seg_open = True
             continue
         if kind == "divider":
-            out.append('<hr class="x-rule">')
+            out.append('<hr class="x-rule" aria-hidden="true">')
             continue
         inner = "".join(
             '<div class="x-col">' + "".join(block(t, v) for t, v in col) + "</div>" for col in cols)
@@ -495,20 +501,32 @@ def build_home(cases):
     return page(f"{SITE['name']} — {SITE['role']}", SITE["bio"], body, p, "home")
 
 
+def hero_lines(text):
+    """Hero text split into lines at //, each line its own block (see .x-hero-type)."""
+    return "".join('<span class="ln">' + inline(t.strip()) + '</span>' for t in text.split("//"))
+
+
+def case_hero(cs, p):
+    """The hero every case study shares: back link, serif statement, sans subtitle, tags. No image."""
+    title = hero_lines(cs["hero_title"]) if cs.get("hero_title") else html.escape(cs["title"])
+    sub = hero_lines(cs["hero_subtitle"]) if cs.get("hero_subtitle") else html.escape(cs["subtitle"])
+    return f"""<header class="x-hero x-hero-type">
+    <div class="x-hero-text">
+      <a class="back" href="{p}index.html#work">All work</a>
+      <h1>{title}</h1>
+      <p>{sub}</p>
+      {chips(cs['tags'])}
+    </div>
+  </header>"""
+
+
 def build_case(cs, cases):
     p = "../../"
     if cs.get("layout") == "rows":
         return build_case_rows(cs, cases)
-    hero = f'<img class="cs-hero" src="{asset(cs["thumb"], p)}" alt="">' if cs.get("hero") == "thumb" else ""
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     body = f"""<article class="cs">
-  <header class="cs-head">
-    <a class="back" href="{p}index.html#work">All work</a>
-    <h1>{html.escape(cs['title'])}</h1>
-    <p class="cs-sub">{html.escape(cs['subtitle'])}</p>
-    {chips(cs['tags'])}
-  </header>
-  {hero}
+  {case_hero(cs, p)}
   <div class="prose">
 {render_blocks(cs, p)}
   </div>
@@ -532,34 +550,13 @@ LAPTOP_SVG = ('<svg viewBox="0 0 1872 1212" aria-hidden="true">'
 def build_case_rows(cs, cases):
     p = "../../"
     others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
-    text_hero = cs.get("hero") == "none"
-    hero_src = "" if text_hero else case_img(cs, cs["hero"], p)
-    fg = cs.get("hero_img")
-    fg_src = asset(S3 + "/" + cs["id"] + "/" + fg, p) if fg else ""
-    fg_html = (f'<div class="x-hero-art" style="background-image:url(\'{hero_src}\')">'
-               f'<div class="x-laptop">{LAPTOP_SVG}<img src="{fg_src}" alt=""></div></div>') if fg else ""
-    mobile_img = "" if (fg or text_hero) else f'<img class="x-hero-img" src="{hero_src}" alt="">'
+    others = [case_card(c, p) for c in cases if c["slug"] != cs["slug"]] + [gated_card(g, p) for g in GATED]
     rail, tl_script = timeline_rail(cs)
     rows_html = render_rows(cs, p)
     body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
     wide = " x-page-wide" if cs.get("page") == "wide" else ""
-    extra = (" " + html.escape(cs["hero_class"])) if cs.get("hero_class") else ""
-    if text_hero:
-        hero_open = f'<header class="x-hero x-hero-type{extra}">'
-    else:
-        bg_img = "" if fg else f"background-image:url('{hero_src}')"
-        hero_open = (f'<header class="x-hero{" has-fg" if fg else ""}{extra}" '
-                     f'style="background-color:{html.escape(cs.get("hero_bg", "#F1F4F3"))};{bg_img}">')
     body = f"""<article class="x-case{wide}">
-  {hero_open}
-    <div class="x-hero-text">
-      <a class="back" href="{p}index.html#work">All work</a>
-      <h1>{''.join('<span class="ln">' + inline(t.strip()) + '</span>' for t in cs['hero_title'].split('//')) if cs.get('hero_title') else html.escape(cs['title'])}</h1>
-      <p>{''.join('<span class="ln">' + inline(t.strip()) + '</span>' for t in cs['hero_subtitle'].split('//')) if cs.get('hero_subtitle') else html.escape(cs['subtitle'])}</p>
-      {chips(cs['tags'])}
-    </div>
-    {fg_html}{mobile_img}
-  </header>
+  {case_hero(cs, p)}
 {body_rows}
 </article>
 {shelf("More work", "Keep browsing", others).replace('id="work" ', '')}
@@ -635,13 +632,13 @@ DS_COLORS = [
     ("Primitives", [("neutral-950", "#101212"), ("neutral-900", "#181B1B"), ("neutral-800", "#242828"), ("neutral-700", "#343939"),
                     ("neutral-400", "#9AA3A3"), ("neutral-50", "#F1F4F3"), ("teal-300", "#5FD6D6"), ("teal-400", "#04BFBF"), ("teal-950", "#062A2A")]),
     ("Semantic", [("bg", "neutral-950 · page"), ("bg-raised", "neutral-900 · cards, tiles"), ("bg-hover", "neutral-800 · chips, hover"),
-                  ("line", "neutral-700 · dividers"), ("text", "neutral-50 · body text"), ("text-muted", "neutral-400 · secondary text"),
+                  ("line", "neutral-700 · outlines on chips and inputs"), ("text", "neutral-50 · body text"), ("text-muted", "neutral-400 · secondary text"),
                   ("brand", "teal-400 · logo, actions, accents"), ("brand-hover", "teal-300 · hover, focus ring"),
                   ("brand-subtle", "teal-950 · tinted chip"), ("on-brand", "#041D1D · text on teal")]),
 ]
 DS_TYPE = [
     ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
-    ("text-2xl", "Schibsted 700 · 44px · page titles", '<p style="margin:0;font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.025em;line-height:1">SmartOps</p>'),
+    ("hero", "Newsreader 400 · 32–52px · case study hero, two lines, one teal italic accent", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.12;letter-spacing:-0.015em">Level up<br>in <em style="color:var(--brand)">six hours</em></p>'),
     ("text-2xl", "Newsreader 400 · 44px · section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-2xl);line-height:1.1">Selected work</p>'),
     ("text-xl", "Schibsted 700 · 30px · case study headings", '<p style="margin:0;font-size:var(--text-xl);font-weight:700">Context</p>'),
     ("text-lg", "Schibsted 700 · 22px · card titles", '<p style="margin:0;font-size:var(--text-lg);font-weight:700">Company Intranet</p>'),
@@ -681,6 +678,8 @@ def build_design_system(cases):
     <li><b>Show work whole.</b> Thumbnails and screenshots keep their real proportions. Nothing gets cropped to fit a box.</li>
     <li><b>One accent.</b> Teal comes from the logo and marks actions, links, focus and results. Nothing else is colored.</li>
     <li><b>Serif speaks, sans works.</b> Newsreader carries statements and long reading; Schibsted Grotesk carries interface and headings.</li>
+    <li><b>No divider lines.</b> Space and type separate sections, never a rule. Lines only outline things you can click or read as one unit, like chips, buttons and inputs.</li>
+    <li><b>One hero for every case study.</b> A serif statement over two lines with one teal italic accent, a sans subtitle over two lines, then tags. No hero image: the work starts below it.</li>
     <li><b>Tokens only.</b> New styles use the variables below; no one-off hex values or pixel sizes.</li>
   </ul>
 </section>

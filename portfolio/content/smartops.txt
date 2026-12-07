@@ -5,9 +5,8 @@ META|subtitle=A digital transformation designed to streamline processes and enha
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/622ce90dac1f320003deba99/thumbnail/Frame_5811-3f2e8541-4c79-4e76-b056-8dfc8e2e1559.webp
 META|tags=B2B SaaS, Web app, Design system
 META|layout=rows
-META|hero=mGMUhNbEDvxAqtyR.png
-META|hero_bg=#D8F1E1
-META|hero_img=jc1vVkiJRHXh3BVb.png
+META|hero_title=A back office that replaced // paper with _one workflow_
+META|hero_subtitle=How I designed SmartOps to connect sales and operations // for a fast-growing drilling company.
 
 ROW|split
 I|eSsSg5pNVRjZ2OLv.png||Drilling rig at a job site at sunset

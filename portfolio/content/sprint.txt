@@ -5,8 +5,8 @@ META|subtitle=Designing an RPG trivia game for students and teachers, from brief
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/6529b4d880f1a100029a98b8/thumbnail/Frame_141-bfbc695d-cce1-46c0-8380-606f9f361980.webp
 META|tags=Design sprint, Mobile game, EdTech
 META|layout=rows
-META|hero=UAUEwrvZYam87OTU.webp
-META|hero_bg=#F2D9FC
+META|hero_title=Level up // in _six hours_
+META|hero_subtitle=Designing an RPG trivia game for students and teachers, // from brief to pitch in _one day_.
 META|timeline_title=6 hours, 10 a.m. to 4 p.m.
 
 AT|10:00|Briefing & interviews
