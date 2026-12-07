@@ -640,15 +640,62 @@ def build_about():
         f'<li><span class="about-mark">{icon(sh)}</span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
-    body = f"""<section class="about-intro">
-  <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="128" height="128">
-  <div>
+    roles = ["designer", "communicator", "problem solver", "brand builder", "mentor"]
+    role_list = "".join(f"<li>{r}</li>" for r in roles)
+    body = f"""<section class="about-bento" aria-label="About Dan">
+  <div class="bento-card bento-intro">
+    <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="96" height="96">
     <h1>Hi, I’m Dan.</h1>
     <p>I’m a product designer in Calgary. I’ve been designing products end to end for over five years, and before that I spent about eight years doing graphic design and branding.</p>
-    <p>My favourite quote is Bruce Lee’s “be water, my friend,” and it’s pretty much how I approach design. Every product, team and problem is a different shape, so I go with the flow and adjust how I work to fit it.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
   </div>
+
+  <div class="bento-card bento-role" aria-label="I’m a {', '.join(roles[:-1])} and {roles[-1]}">
+    <p class="bento-k" aria-hidden="true">I’m a</p>
+    <p class="bento-role-word" aria-hidden="true"><span data-roles="{'|'.join(roles)}">{roles[0]}</span></p>
+    <ol class="bento-role-trail" aria-hidden="true">{role_list}</ol>
+  </div>
+
+  <div class="bento-card bento-place">
+    <p class="bento-k">Based in</p>
+    <p class="bento-big">Calgary, AB</p>
+    <p class="bento-sub"><span class="bento-dot" aria-hidden="true"></span><span data-clock>Mountain Time</span></p>
+  </div>
+
+  <div class="bento-card bento-years">
+    <p class="bento-k">Experience</p>
+    <dl class="bento-stats">
+      <div><dt>5+</dt><dd>years of end-to-end product design</dd></div>
+      <div><dt>8</dt><dd>years of graphic design and branding</dd></div>
+    </dl>
+  </div>
+
+  <figure class="bento-card bento-quote">
+    <blockquote>“Be water, my friend.”</blockquote>
+    <figcaption>Bruce Lee, and pretty much how I approach design. Every product, team and problem is a different shape, so I adjust how I work to fit it.</figcaption>
+  </figure>
 </section>
+<script>
+(function(){{
+  var el=document.querySelector('[data-roles]'), trail=document.querySelectorAll('.bento-role-trail li');
+  if(el){{
+    var words=el.getAttribute('data-roles').split('|'), i=0;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mark(){{ trail.forEach(function(li,k){{ li.classList.toggle('is-on',k===i); li.classList.toggle('is-done',k<i); }}); }}
+    mark();
+    if(!still) setInterval(function(){{
+      el.classList.add('is-out');
+      setTimeout(function(){{ i=(i+1)%words.length; el.textContent=words[i]; mark(); el.classList.remove('is-out'); el.classList.add('is-in');
+        requestAnimationFrame(function(){{ requestAnimationFrame(function(){{ el.classList.remove('is-in'); }}); }}); }}, 260);
+    }}, 2400);
+  }}
+  var c=document.querySelector('[data-clock]');
+  if(c&&window.Intl){{
+    var f=new Intl.DateTimeFormat('en-CA',{{hour:'numeric',minute:'2-digit',timeZone:'America/Edmonton'}});
+    var tick=function(){{ c.textContent=f.format(new Date())+' local time'; }}; tick(); setInterval(tick,30000);
+  }}
+}})();
+</script>
 
 <section class="about-sec" aria-labelledby="more">
   <h2 id="more">A bit more about me</h2>
