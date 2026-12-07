@@ -617,3 +617,11 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 
 /* |tight on a row: it continues the group above, so it keeps the group's gap instead of opening a new section */
 .x-case .x-row.x-tight, .x-page-wide .x-seg > .x-row.x-tight { padding-top: var(--space-6) !important; }
+
+/* numbered steps (NUMS) start on the left edge like everything else: circle, then label under it */
+.x-case ol.x-nums { padding-left: 0; }
+.x-nums li { align-items: flex-start; text-align: left; padding-right: var(--space-4); }
+.x-nums li + li::before { left: calc(-100% + 3.25rem); right: calc(100% + 0.5rem); }
+
+/* case study section titles: serif, like the hero (teal stays the accent) */
+.x-case h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
