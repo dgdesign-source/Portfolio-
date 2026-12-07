@@ -646,7 +646,8 @@ def build_about():
   <div class="bento-card bento-intro">
     <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="96" height="96">
     <h1>Hi, I’m Dan.</h1>
-    <p>I’m a product designer in Calgary. I’ve been designing products end to end for over five years, and before that I spent about eight years doing graphic design and branding.</p>
+    <p>I’m a product designer in Calgary with more than six years in UI/UX and product design. I design B2B and consumer products end to end, from research to dev hand-off, and I’ve done it in construction, IoT, energy and fintech.</p>
+    <p>The work I like most is taking a complicated workflow or an old system and turning it into something people can pick up and use. Before product, I spent eight years in graphic design and branding, so I still sweat the visual details.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
   </div>
 
@@ -665,7 +666,7 @@ def build_about():
   <div class="bento-card bento-years">
     <p class="bento-k">Experience</p>
     <dl class="bento-stats">
-      <div><dt>5+</dt><dd>years of end-to-end product design</dd></div>
+      <div><dt>6+</dt><dd>years of UI/UX and product design</dd></div>
       <div><dt>8</dt><dd>years of graphic design and branding</dd></div>
     </dl>
   </div>
@@ -712,7 +713,7 @@ def build_about():
     names = ",".join(sorted(set(ABOUT_CARD_ICONS) | {sh for sh, _, _ in ABOUT_STEPS}))
     head = (f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names={names}&display=block">\n'
             '<script>document.fonts&&document.fonts.load(\'24px "Material Symbols Outlined"\',"code").then(function(f){if(f.length)document.documentElement.classList.add("icons-ready")});</script>\n')
-    return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than five years of end-to-end product design and eight years in graphic design and branding.", body, p, "about", head)
+    return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than six years of UI/UX and product design and eight years in graphic design and branding.", body, p, "about", head)
 
 
 # ---------- design system page ----------
