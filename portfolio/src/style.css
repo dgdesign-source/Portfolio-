@@ -505,9 +505,12 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-page-wide .x-tl-wrap { grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-8); }
 .x-page-wide .x-row { padding-block: var(--space-5); }
 .x-page-wide .x-row + .x-center { padding-top: var(--space-5); }
-.x-page-wide .x-rule { margin: var(--space-7) 0 var(--space-5); }
+.x-page-wide .x-rule { margin: var(--space-9) 0 var(--space-5); }
 .x-page-wide .x-seg > .x-row:first-of-type,
-.x-page-wide .x-seg > .x-seg-time + .x-row { padding-top: var(--space-7); }
+.x-page-wide .x-seg > .x-seg-time + .x-row { padding-top: var(--space-8); }
+/* a new heading inside a section gets room above it */
+.x-page-wide .x-seg > .x-row:not(:first-of-type):has(> .x-col > h2:first-child) { padding-top: var(--space-9); }
+.x-page-wide .x-seg > .x-row:not(:first-of-type):has(> .x-col > h3:first-child) { padding-top: var(--space-8); }
 .x-page-wide .x-center, .x-page-wide .x-center-l { max-width: 41.5rem; }
 .x-page-wide .x-center-l h3 { margin-top: var(--space-6); }
 .x-page-wide .x-center-l > .x-col > h3:first-child { margin-top: 0; }

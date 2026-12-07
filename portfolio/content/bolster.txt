@@ -24,9 +24,6 @@ COL
 H5|Scope
 P|Research, product design, brand, design system
 
-ROW|wide
-STRIP|+20%::user retention;+35%::new sign-ups, credited to mobile;12::core feature MVPs in 11 months;4.3::Capterra rating from 38 reviews
-
 ROW|divider
 
 ROW|center-l
