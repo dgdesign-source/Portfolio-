@@ -22,15 +22,15 @@ P|Those read like three projects. After the research I treated them as one, beca
 
 ROW|divider
 AT|02|Who it's for
-ROW|split
-I|whiteboard.jpg||Whiteboard sorting contractors by motivation, tech comfort, process, business structure, expectations and personality
-CAP|The whiteboard we used to sort contractors before designing for them.
-COL
+ROW|split-r
 H3|==Who we were designing for==
 P|I pulled together interviews, notes from our relationship managers and web research, then mapped contractors on a whiteboard with the questions that changed how they'd use the product:
 UL|Are they motivated to change?;Are they comfortable with tech?;How do they do the work today, and do they want their old process rebuilt in new software or coaching on a new one?;Do they use subcontractors, and what do they keep in house?;Are they trying to scale, and how involved do they want onboarding to be?
 P|The bottom of the board sorts them into five personalities. The **Tough Guy** is controlling, a know-it-all and a bad listener. **Old School** is closed minded and has little patience. **Happy Go Lucky** is easy going and open to new ideas. And the **Unicorn** is the customer every software company wishes it had.
 P|I designed for the Tough Guy and Old School, because if they could finish a task without calling support, everyone else could too.
+COL
+I|whiteboard.jpg||Whiteboard sorting contractors by motivation, tech comfort, process, business structure, expectations and personality
+CAP|The whiteboard we used to sort contractors before designing for them.
 
 ROW|center-l
 H4|What we found, and what it meant for the design
