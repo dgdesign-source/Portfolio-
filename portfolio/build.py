@@ -583,7 +583,13 @@ def build_case_rows(cs, cases):
     rows_html = render_rows(cs, p)
     body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
     wide = " x-page-wide" if cs.get("page") == "wide" else ""
-    body = f"""<article class="x-case{wide}">
+    # META|accent=#hex,#hover,#subtle,#on-brand: per case study highlight color
+    acc = cs.get("accent", "")
+    style = ""
+    if acc:
+        a_, h_, s_, o_ = [x.strip() for x in acc.split(",")]
+        style = f' style="--brand:{a_};--brand-hover:{h_};--brand-subtle:{s_};--on-brand:{o_};--focus:{h_}"'
+    body = f"""<article class="x-case{wide}"{style}>
   {case_hero(cs, p)}
 {body_rows}
 </article>

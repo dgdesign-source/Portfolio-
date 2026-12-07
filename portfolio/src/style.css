@@ -565,8 +565,8 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-case .x-pair { text-align: center; }
 .x-pair-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: var(--space-5) auto; border-radius: 50%; background: var(--brand-subtle); color: var(--brand); flex: 0 0 auto; }
 /* lit bulb: soft teal glow */
-.x-pair-icon { width: 2.75rem; height: 2.75rem; box-shadow: 0 0 0 1px rgba(4, 191, 191, .25), 0 0 18px rgba(4, 191, 191, .35); }
-.x-pair-icon svg { filter: drop-shadow(0 0 3px rgba(95, 214, 214, .6)); }
+.x-pair-icon { width: 2.75rem; height: 2.75rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 35%, transparent); }
+.x-pair-icon svg { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand-hover) 60%, transparent)); }
 
 /* text-only hero: no image, the statement carries the header (Bolster) */
 .x-hero.x-hero-type { aspect-ratio: auto; max-height: none; min-height: 0; display: block; background: none; color: var(--text);
