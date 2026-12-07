@@ -555,7 +555,7 @@ def build_case_rows(cs, cases):
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
       <h1>{''.join('<span class="ln">' + inline(t.strip()) + '</span>' for t in cs['hero_title'].split('//')) if cs.get('hero_title') else html.escape(cs['title'])}</h1>
-      <p>{html.escape(cs['subtitle'])}</p>
+      <p>{''.join('<span class="ln">' + inline(t.strip()) + '</span>' for t in cs['hero_subtitle'].split('//')) if cs.get('hero_subtitle') else html.escape(cs['subtitle'])}</p>
       {chips(cs['tags'])}
     </div>
     {fg_html}{mobile_img}

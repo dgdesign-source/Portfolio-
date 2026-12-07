@@ -1,7 +1,8 @@
 META|slug=bolster
 META|id=bolster
 META|title=Software for contractors who'd rather not use software
-META|subtitle=How I redesigned Bolster's construction platform around the people who trust it least.
+META|subtitle=How I redesigned Bolster's construction platform for contractors who think and work one step at a time.
+META|hero_subtitle=How I redesigned Bolster's construction platform // for contractors who think and work _one step at a time_.
 META|tags=B2B2C SaaS, Construction, Mobile, Design system
 META|layout=rows
 META|assets=local
