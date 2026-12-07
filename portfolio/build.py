@@ -646,7 +646,6 @@ def build_about():
   <div class="bento-card bento-intro">
     <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="96" height="96">
     <h1>Hi, I’m Dan.</h1>
-    <p>I’m a product designer in Calgary with more than six years in UI/UX and product design. I design B2B and consumer products end to end, from research to dev hand-off, and I’ve done it in construction, IoT, energy and fintech.</p>
     <p>The work I like most is taking a complicated workflow or an old system and turning it into something people can pick up and use. Before product, I spent eight years in graphic design and branding, so I still sweat the visual details.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
   </div>
