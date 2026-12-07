@@ -120,9 +120,7 @@ UL|Reordered the estimate steps to follow the order of their real daily tasks;Pr
 
 ROW|divider
 AT|08|Design system
-ROW|split
-I|rp04f0XNLsO2gQS0.webp||Design system components
-COL
+ROW|center-l
 H3|==A design system two developers could build from==
 P|I built a core Figma library first: global tokens, common UI elements, and layouts for the cards, tables and forms the product is mostly made of. I worked with the developers to turn it into a live version in Storybook.
 P|With one designer, two developers and a tight deadline, a shared library kept design from becoming the bottleneck and kept the product consistent as it grew.
