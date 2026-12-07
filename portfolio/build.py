@@ -630,6 +630,53 @@ def icon(name):
     return f'<span class="material-symbols-outlined" aria-hidden="true">{name}</span>'
 
 
+STRENGTHS = [  # (label, score out of 10, color) clockwise from the top
+    ("Research", 8, "#D48CF0"),
+    ("Execution", 9, "#D6D64F"),
+    ("Collaboration", 8.5, "#4FD18B"),
+    ("Product thinking", 9, "#55A8F2"),
+    ("Visual design", 9.5, "#F0A35E"),
+]
+
+
+def strength_chart():
+    """Pentagon radar chart of product strengths, as inline SVG with HTML labels."""
+    import math
+    cx = cy = 150
+    R = 118
+    n = len(STRENGTHS)
+    ang = [math.radians(-90 + 360 * i / n) for i in range(n)]
+    pt = lambda i, r: (cx + r * math.cos(ang[i]), cy + r * math.sin(ang[i]))
+    f = lambda x: f"{x:.1f}"
+    rings = "".join(
+        f'<polygon points="{" ".join(f(pt(i, R * k / 5)[0]) + "," + f(pt(i, R * k / 5)[1]) for i in range(n))}" class="rc-ring{" is-outer" if k == 5 else ""}"/>'
+        for k in range(1, 6))
+    spokes = "".join(f'<line x1="{cx}" y1="{cy}" x2="{f(pt(i, R)[0])}" y2="{f(pt(i, R)[1])}" class="rc-spoke"/>' for i in range(n))
+    pts = [pt(i, R * s / 10) for i, (_, s, _) in enumerate(STRENGTHS)]
+    defs, wedges, edges, dots = "", "", "", ""
+    for i in range(n):
+        j = (i + 1) % n
+        (x1, y1), (x2, y2) = pts[i], pts[j]
+        c1, c2 = STRENGTHS[i][2], STRENGTHS[j][2]
+        defs += (f'<linearGradient id="rg{i}" gradientUnits="userSpaceOnUse" x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}">'
+                 f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>')
+        wedges += f'<polygon points="{cx},{cy} {f(x1)},{f(y1)} {f(x2)},{f(y2)}" fill="url(#rg{i})" class="rc-wedge"/>'
+        edges += f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" stroke="url(#rg{i})" class="rc-edge"/>'
+    for i, (x, y) in enumerate(pts):
+        c = STRENGTHS[i][2]
+        dots += f'<line x1="{cx}" y1="{cy}" x2="{f(x)}" y2="{f(y)}" stroke="{c}" class="rc-ray"/><circle cx="{f(x)}" cy="{f(y)}" r="4" fill="var(--bg)" stroke="{c}" class="rc-dot"/>'
+    labels = ""
+    for i, (name, s, c) in enumerate(STRENGTHS):
+        lx, ly = pt(i, R + 12)
+        cs_ = math.cos(ang[i])
+        side = "l" if cs_ < -0.3 else "r" if cs_ > 0.3 else ("t" if math.sin(ang[i]) < 0 else "b")
+        labels += f'<span class="rc-label is-{side}" style="left:{lx / 3:.2f}%;top:{ly / 3:.2f}%;--c:{c}">{html.escape(name)}</span>'
+    items = "".join(f"<li>{html.escape(nm)}: {s:g} out of 10</li>" for nm, s, _ in STRENGTHS)
+    return (f'<div class="rc"><svg viewBox="0 0 300 300" aria-hidden="true" focusable="false"><defs>{defs}</defs>'
+            f'{rings}{spokes}{wedges}{edges}{dots}</svg>{labels}</div>'
+            f'<ul class="visually-hidden">{items}</ul>')
+
+
 def build_about():
     p = "../"
     more = "".join(
@@ -641,25 +688,26 @@ def build_about():
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
     roles = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
-    role_list = "".join(f"<li>{r}</li>" for r in roles)
+    chart = strength_chart()
     body = f"""<section class="about-bento" aria-label="About Dan">
   <div class="bento-card bento-intro">
-    <img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="96" height="96">
-    <h1>Hi, I’m Dan.</h1>
-    <p>The work I like most is taking a complicated workflow or an old system and turning it into something people can pick up and use. Before product, I spent eight years in graphic design and branding, so I still sweat the visual details.</p>
+    <div class="bento-hello"><img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="56" height="56"><p>Hi, I’m Dan.</p></div>
+    <h1 class="bento-iam"><span class="visually-hidden">I’m a product designer, communicator, problem solver, project manager and mentor.</span><span aria-hidden="true">I’m a <em data-roles="{'|'.join(roles)}">{roles[0]}</em><i class="bento-caret"></i>.</span></h1>
+    <p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
+    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
+    <div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div>
   </div>
 
-  <div class="bento-card bento-role" aria-label="I’m a {', '.join(roles[:-1])} and {roles[-1]}">
-    <p class="bento-k" aria-hidden="true">I’m a</p>
-    <p class="bento-role-word" aria-hidden="true"><span data-roles="{'|'.join(roles)}">{roles[0]}</span></p>
-    <ol class="bento-role-trail" aria-hidden="true">{role_list}</ol>
+  <div class="bento-card bento-chart">
+    <p class="bento-k">Product strengths</p>
+    {chart}
   </div>
 
   <div class="bento-card bento-place">
     <p class="bento-k">Based in</p>
     <p class="bento-big">Calgary, AB</p>
-    <p class="bento-sub"><span class="bento-dot" aria-hidden="true"></span><span data-clock>Mountain Time</span></p>
+    <p class="bento-sub"><span class="bento-dot" aria-hidden="true"></span>Mountain Time</p>
   </div>
 
   <div class="bento-card bento-years">
@@ -677,22 +725,26 @@ def build_about():
 </section>
 <script>
 (function(){{
-  var el=document.querySelector('[data-roles]'), trail=document.querySelectorAll('.bento-role-trail li');
-  if(el){{
-    var words=el.getAttribute('data-roles').split('|'), i=0;
-    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function mark(){{ trail.forEach(function(li,k){{ li.classList.toggle('is-on',k===i); li.classList.toggle('is-done',k<i); }}); }}
-    mark();
-    if(!still) setInterval(function(){{
-      el.classList.add('is-out');
-      setTimeout(function(){{ i=(i+1)%words.length; el.textContent=words[i]; mark(); el.classList.remove('is-out'); el.classList.add('is-in');
-        requestAnimationFrame(function(){{ requestAnimationFrame(function(){{ el.classList.remove('is-in'); }}); }}); }}, 260);
-    }}, 2400);
-  }}
-  var c=document.querySelector('[data-clock]');
-  if(c&&window.Intl){{
-    var f=new Intl.DateTimeFormat('en-CA',{{hour:'numeric',minute:'2-digit',timeZone:'America/Edmonton'}});
-    var tick=function(){{ c.textContent=f.format(new Date())+' local time'; }}; tick(); setInterval(tick,30000);
+  var el=document.querySelector('[data-roles]');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(el&&!still){{
+    var words=el.getAttribute('data-roles').split('|'), w=0, n=words[0].length, del=false;
+    (function step(){{
+      var word=words[w], wait=del?45:85;
+      if(!del&&n===word.length){{ del=true; wait=1800; }}
+      else if(del&&n===0){{ del=false; w=(w+1)%words.length; wait=350; }}
+      else {{ n+=del?-1:1; }}
+      el.textContent=words[w].slice(0,n);
+      setTimeout(step,wait);
+    }})();
+  }} else if(el) {{ document.querySelector('.bento-caret').style.display='none'; }}
+  var d=document.querySelector('[data-date]'), c=document.querySelector('[data-clock]');
+  if(window.Intl&&c){{
+    var tz='America/Edmonton';
+    var fd=new Intl.DateTimeFormat('en-CA',{{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:tz}});
+    var ft=new Intl.DateTimeFormat('en-GB',{{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:tz}});
+    var tick=function(){{ var now=new Date(); d.textContent=fd.format(now)+' · Calgary'; c.textContent=ft.format(now); }};
+    tick(); setInterval(tick,1000);
   }}
 }})();
 </script>

@@ -710,3 +710,49 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 /* more see-through glass (Dan, Dec 2026) */
 .bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 4%, transparent), transparent 60%), color-mix(in srgb, var(--bg-raised) 8%, transparent); -webkit-backdrop-filter: blur(6px) saturate(115%); backdrop-filter: blur(6px) saturate(115%); }
 .bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 4%, transparent), transparent 60%), color-mix(in srgb, var(--bg-raised) 4%, transparent); -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); }
+
+/* about: intro card after Dan's reference ("I'm a ___." with a typing caret, date and time footer) */
+.bento-hello { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.bento-hello .about-photo { width: 3.5rem; height: 3.5rem; margin: 0; }
+.bento-hello p { margin: 0; font-family: var(--font-sans); font-size: var(--text-md); color: var(--text-muted); }
+.bento-intro h1.bento-iam { font-size: clamp(var(--text-4xl), 4.4vw, var(--text-5xl)); margin: 0 0 var(--space-5); }
+.bento-iam em { font-style: italic; color: var(--brand); }
+.bento-caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; background: var(--brand); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bento-caret { display: none; } }
+.bento-intro p { font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.65; color: var(--text-muted); max-width: 38rem; }
+.bento-intro p + p { margin-top: var(--space-3); }
+.bento-intro .hero-actions { margin-top: var(--space-6); padding-top: 0; }
+.bento-foot { margin-top: auto; padding-top: var(--space-6); display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* product strengths radar chart */
+.bento-chart { grid-column: span 4; }
+.rc { position: relative; width: 100%; max-width: 22rem; margin: var(--space-3) auto 0; aspect-ratio: 1; }
+.rc svg { width: 100%; height: 100%; overflow: visible; }
+.rc-ring { fill: none; stroke: var(--neutral-50); stroke-opacity: .07; stroke-dasharray: 2 3; }
+.rc-ring.is-outer { stroke-opacity: .12; stroke-dasharray: none; }
+.rc-spoke { stroke: var(--neutral-50); stroke-opacity: .06; }
+.rc-wedge { opacity: .16; }
+.rc-edge { stroke-width: 1.5; }
+.rc-ray { stroke-width: 1; stroke-opacity: .45; }
+.rc-dot { stroke-width: 2; }
+.rc-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: var(--text-xs); line-height: 1; padding: .35rem .6rem; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+@media (max-width: 1000px) { .bento-chart { grid-column: span 6; } .bento-role { display: none; } }
+@media (max-width: 640px) { .bento-chart { grid-column: auto; } .rc { max-width: 18rem; } }
+.bento-chart { justify-content: flex-start; }
+.bento-chart .rc { max-width: 25rem; margin: auto; }
+.bento-caret { margin-left: 1px; }
+.rc-label.is-t { transform: translate(-50%, -100%); }
+.rc-label.is-b { transform: translate(-50%, 0); }
+.rc-label.is-l { transform: translate(-100%, -50%); }
+.rc-label.is-r { transform: translate(0, -50%); }
+.bento-chart .rc { max-width: 19rem; width: 72%; margin: var(--space-7) auto auto; }
+@media (max-width: 640px) { .bento-chart .rc { width: 62%; } }
+.bento-chart .rc { width: 64%; max-width: 18rem; margin: auto; }
+@media (max-width: 640px) { .bento-chart .rc { width: 58%; margin: var(--space-6) auto var(--space-5); } }
+@media (min-width: 1001px) {
+  .bento-intro { grid-column: span 7; }
+  .bento-chart { grid-column: span 5; }
+  .bento-chart .rc { width: 66%; max-width: 21rem; }
+}
+@media (max-width: 400px) { .bento-chart .rc { width: 52%; } }
