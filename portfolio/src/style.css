@@ -561,3 +561,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* finding cards: no rule, centered action icon between finding and response */
 .x-case .x-pair { text-align: center; }
 .x-pair-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: var(--space-5) auto; border-radius: 50%; background: var(--brand-subtle); color: var(--brand); flex: 0 0 auto; }
+/* lit bulb: soft teal glow */
+.x-pair-icon { width: 2.75rem; height: 2.75rem; box-shadow: 0 0 0 1px rgba(4, 191, 191, .25), 0 0 18px rgba(4, 191, 191, .35); }
+.x-pair-icon svg { filter: drop-shadow(0 0 3px rgba(95, 214, 214, .6)); }
