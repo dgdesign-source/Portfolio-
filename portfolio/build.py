@@ -667,7 +667,7 @@ DS_TYPE = [
     ("hero", "Newsreader 400 · 32–52px · case study hero, two lines, one teal italic accent", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.12;letter-spacing:-0.015em">Level up<br>in <em style="color:var(--brand)">six hours</em></p>'),
     ("text-2xl", "Newsreader 400 · 44px · section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-2xl);line-height:1.1">Selected work</p>'),
     ("section", "Newsreader 400 · 28–36px · case study section titles, teal", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(1.75rem,2.6vw,2.25rem);line-height:1.15;color:var(--brand)">Context</p>'),
-    ("text-lg", "Schibsted 700 · 22px · card titles", '<p style="margin:0;font-size:var(--text-lg);font-weight:700">Company Intranet</p>'),
+    ("text-read", "Schibsted 500 · 19px · card titles", '<p style="margin:0;font-size:var(--text-read);font-weight:500">Company Intranet</p>'),
     ("text-read", "Newsreader 400 · 19px · case study text", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-read)">The client’s legacy estimation process relied on paper forms and siloed spreadsheets.</p>'),
     ("text-md", "Schibsted 400 · 17px · interface", '<p style="margin:0">Have a product idea? Send me an email.</p>'),
     ("text-sm", "Schibsted 500 · 15px · nav, buttons, captions", '<p style="margin:0;font-size:var(--text-sm);font-weight:500">Request access</p>'),
