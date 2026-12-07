@@ -416,7 +416,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-fig img { width: 100%; border-radius: var(--radius-md); }
 .x-fig.panel { background: var(--paper); border-radius: var(--radius-md); padding: var(--space-4); }
 .x-fig.panel img { border-radius: 0; }
-.x-cols-3 .x-fig { margin-bottom: var(--space-4); }
 .x-center .x-fig, .x-wide .x-fig { margin-top: var(--space-2); }
 
 @media (max-width: 860px) {
@@ -596,3 +595,9 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-facts dd { margin: 0; font-size: var(--text-md); line-height: 1.45; color: var(--text); }
 @media (max-width: 860px) { .x-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-5); } }
 @media (max-width: 420px) { .x-facts { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+/* one gap between an image and the text under it, everywhere (captions sit closer) */
+.x-case .x-fig + :is(h2, h3, h4, p, ul, ol, dl):not(.x-cap) { margin-top: var(--space-5); }
+/* side-by-side panels share one height, so the text under them lines up */
+.x-case :is(.x-cols-2, .x-cols-3) > .x-col > .x-fig.panel:first-child { width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.x-case :is(.x-cols-2, .x-cols-3) > .x-col > .x-fig.panel:first-child img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
