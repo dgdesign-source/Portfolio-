@@ -707,3 +707,6 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 .bento-card { background: color-mix(in srgb, var(--bg-raised) 55%, transparent); -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%); border-color: color-mix(in srgb, var(--neutral-50) 12%, transparent); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bento-card { background: var(--bg-raised); } }
 .bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 5%, transparent), color-mix(in srgb, var(--neutral-50) 1%, transparent) 60%), color-mix(in srgb, var(--bg-raised) 22%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--neutral-50) 8%, transparent), 0 12px 32px rgba(0, 0, 0, .25); }
+/* more see-through glass (Dan, Dec 2026) */
+.bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 4%, transparent), transparent 60%), color-mix(in srgb, var(--bg-raised) 8%, transparent); -webkit-backdrop-filter: blur(6px) saturate(115%); backdrop-filter: blur(6px) saturate(115%); }
+.bento-card { background: linear-gradient(145deg, color-mix(in srgb, var(--neutral-50) 4%, transparent), transparent 60%), color-mix(in srgb, var(--bg-raised) 4%, transparent); -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); }
