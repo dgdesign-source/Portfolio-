@@ -558,3 +558,6 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-case .x-pair .x-pair-resp { min-height: 0; }
 @media (min-width: 1101px) { .x-case .x-pair .x-pair-found { flex: 0 0 auto; min-height: 5.8em; } }
 @media (min-width: 561px) and (max-width: 1100px) { .x-case .x-pair .x-pair-found { flex: 0 0 auto; min-height: 4.35em; } }
+/* finding cards: no rule, centered action icon between finding and response */
+.x-case .x-pair { text-align: center; }
+.x-pair-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: var(--space-5) auto; border-radius: 50%; background: var(--brand-subtle); color: var(--brand); flex: 0 0 auto; }

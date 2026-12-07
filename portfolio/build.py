@@ -285,7 +285,7 @@ def render_rows(cs, prefix):
                 found, resp = (x.strip() for x in item.split(">>"))
                 cards.append(f'<li class="x-pair">'
                              f'<p class="x-pair-found"><span class="visually-hidden">We found: </span>{inline(found)}</p>'
-                             f'<span class="x-pair-arrow" aria-hidden="true"></span>'
+                             f'<span class="x-pair-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>'
                              f'<p class="x-pair-resp"><span class="visually-hidden">So the design: </span>{inline(resp)}</p></li>')
             return f'<ol class="x-pairs">{"".join(cards)}</ol>'
         if tag in ("UL", "OL"):
