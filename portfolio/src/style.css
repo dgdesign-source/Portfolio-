@@ -571,7 +571,8 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-hero-type .x-hero-text > * { max-width: none; }
 .x-hero-type .back { color: var(--text-muted); }
 .x-hero-type h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.12;
-  letter-spacing: -0.015em; max-width: 22ch; text-wrap: balance; margin: var(--space-6) 0 var(--space-4); }
+  letter-spacing: -0.015em; max-width: none; text-wrap: balance; margin: var(--space-6) 0 var(--space-4); }
+.x-hero-type h1 .ln { display: block; text-wrap: balance; }
 .x-hero-type h1 em { font-style: italic; color: var(--brand); padding-right: 0.04em; }
 .x-case .x-hero-type p { font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.5; color: var(--text-muted);
   max-width: 62rem; text-wrap: pretty; margin: 0 0 var(--space-6); }

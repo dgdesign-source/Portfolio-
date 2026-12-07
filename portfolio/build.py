@@ -554,7 +554,7 @@ def build_case_rows(cs, cases):
   {hero_open}
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
-      <h1>{inline(cs['hero_title']) if cs.get('hero_title') else html.escape(cs['title'])}</h1>
+      <h1>{''.join('<span class="ln">' + inline(t.strip()) + '</span>' for t in cs['hero_title'].split('//')) if cs.get('hero_title') else html.escape(cs['title'])}</h1>
       <p>{html.escape(cs['subtitle'])}</p>
       {chips(cs['tags'])}
     </div>
