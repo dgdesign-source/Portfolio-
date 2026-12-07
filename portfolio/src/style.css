@@ -662,7 +662,7 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 
 /* ---------- about: dashboard (bento) hero ---------- */
 .about-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); padding-block: var(--space-7) var(--space-8); }
-.bento-card { margin: 0; background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; min-width: 0; }
+.bento-card { margin: 0; background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: var(--space-6); display: flex; flex-direction: column; min-width: 0; }
 .bento-intro { grid-column: span 8; }
 .bento-role { grid-column: span 4; justify-content: space-between; }
 .bento-place, .bento-years, .bento-quote { grid-column: span 4; }
