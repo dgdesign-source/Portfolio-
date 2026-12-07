@@ -40,7 +40,9 @@ PAIRS|Low tech literacy, for homeowners and contractors alike>>Uses plain langua
 ROW|center-l
 H3|==Four rules I held every screen to==
 P|I turned the research into four rules the team could check work against. The next four sections show each one in practice.
-NUMS|Plain words;Fewer clicks;One step at a time;Familiar tools
+
+ROW|wide|tight
+RULES|Plain words::Say it the way contractors say it on site.::#t-03;Fewer clicks::Cut every step that doesn't help get the job done.::#t-04;One step at a time::One decision per screen, in the order people think.::#t-05;Familiar tools::Build on what they already use, like the spreadsheet.::#t-06
 
 ROW|divider
 AT|03|Plain words

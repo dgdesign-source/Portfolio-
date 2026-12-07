@@ -296,6 +296,15 @@ def render_rows(cs, prefix):
             items = "".join(f'<div><dt>{inline(k.strip())}</dt><dd>{inline(v.strip())}</dd></div>'
                             for k, v in (i.split("::", 1) for i in val.split(";")))
             return f'<dl class="x-facts">{items}</dl>'
+        if tag == "RULES":
+            # RULES|title::one line::#anchor;...  principles that hold at the same time (not steps):
+            # a card per rule, each linking to the section that shows it
+            cards = []
+            for i, item in enumerate(val.split(";"), 1):
+                t, d, href = (x.strip() for x in item.split("::"))
+                cards.append(f'<li><a class="x-rule-card" href="{html.escape(href)}"><span class="x-rule-n">{i:02d}</span>'
+                             f'<span class="x-rule-t">{inline(t)}</span><span class="x-rule-d">{inline(d)}</span></a></li>')
+            return f'<ol class="x-rules">{"".join(cards)}</ol>'
         if tag == "STRIP":
             # STRIP|number::label;number::label  (quiet row of key results)
             items = "".join(f'<li><span class="x-strip-n">{inline(n.strip())}</span><span class="x-strip-l">{inline(l.strip())}</span></li>'
