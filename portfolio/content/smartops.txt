@@ -1,12 +1,12 @@
 META|slug=smartops
 META|id=622ce90dac1f320003deba99
-META|title=SmartOps
-META|subtitle=A digital transformation designed to streamline processes and enhance overall business performance.
+META|title=Paperless quoting for a growing drilling company
+META|subtitle=A web portal that connects sales and operations, built and shipped on time and on budget.
 META|thumb=https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project/622ce90dac1f320003deba99/thumbnail/Frame_5811-3f2e8541-4c79-4e76-b056-8dfc8e2e1559.webp
 META|tags=B2B SaaS, Web app, Design system
 META|layout=rows
-META|hero_title=A back office that replaced // paper with _one workflow_
-META|hero_subtitle=How I designed SmartOps to connect sales and operations // for a fast-growing drilling company.
+META|hero_title=_Paperless quoting_ for a // growing drilling company
+META|hero_subtitle=A web portal that connects sales and operations, // built and shipped on time and on budget.
 
 ROW|split
 I|eSsSg5pNVRjZ2OLv.png||Drilling rig at a job site at sunset

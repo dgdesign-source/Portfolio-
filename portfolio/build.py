@@ -47,7 +47,7 @@ THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
 
 # Short descriptions shown on the work cards
 SUMMARIES = {
-    "smartops": "A custom platform for a geotechnical and environmental drilling company. It automates estimating, project management and invoicing.",
+    "smartops": "SmartOps moved a geotechnical drilling company's quoting off paper forms and spreadsheets. Estimates got 6x faster and the client reported quoting costs down by over 90%.",
     "six-hour-design-sprint": "A mobile trivia game concept that uses role-playing game mechanics to make learning more engaging for students and teachers.",
     "bolster": "A construction and renovation platform for contractors and homeowners who don't like software. I designed every screen around how they already work, from plain-language pipelines to a full estimate spreadsheet on the phone.",
     "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
