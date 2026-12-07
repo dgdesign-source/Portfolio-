@@ -564,3 +564,17 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* lit bulb: soft teal glow */
 .x-pair-icon { width: 2.75rem; height: 2.75rem; box-shadow: 0 0 0 1px rgba(4, 191, 191, .25), 0 0 18px rgba(4, 191, 191, .35); }
 .x-pair-icon svg { filter: drop-shadow(0 0 3px rgba(95, 214, 214, .6)); }
+
+/* hero with a photo behind the text: fade the photo out under the text on desktop,
+   crop to the subject on tablet and phone (Bolster) */
+.x-hero-fade { position: relative; }
+.x-hero-fade::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--hero-fade, #F4F2ED) 0%, var(--hero-fade, #F4F2ED) 30%, rgba(244, 242, 237, 0) 58%); }
+.x-hero-fade .x-hero-text { position: relative; z-index: 1; }
+@media (max-width: 860px) {
+  .x-hero-fade::before { display: none; }
+  .x-hero-fade .x-hero-img { height: auto; aspect-ratio: 16 / 9; object-position: 100% 60%; margin-top: var(--space-5); }
+}
+@media (max-width: 560px) {
+  .x-hero-fade .x-hero-img { aspect-ratio: 6 / 5; }
+}

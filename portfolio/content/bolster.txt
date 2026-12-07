@@ -7,6 +7,7 @@ META|layout=rows
 META|assets=local
 META|hero=hero.jpg
 META|hero_bg=#F4F2ED
+META|hero_class=x-hero-fade
 META|page=wide
 META|timeline_title=On this page
 

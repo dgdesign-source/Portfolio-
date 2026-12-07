@@ -543,7 +543,7 @@ def build_case_rows(cs, cases):
     body_rows = f'<div class="x-tl-wrap">{rail}<div class="x-tl-main">{rows_html}</div></div>' if rail else rows_html
     wide = " x-page-wide" if cs.get("page") == "wide" else ""
     body = f"""<article class="x-case{wide}">
-  <header class="x-hero{' has-fg' if fg else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
+  <header class="x-hero{' has-fg' if fg else ''}{(' ' + html.escape(cs['hero_class'])) if cs.get('hero_class') else ''}" style="background-color:{html.escape(cs.get('hero_bg', '#F1F4F3'))};{'' if fg else f"background-image:url('{hero_src}')"}">
     <div class="x-hero-text">
       <a class="back" href="{p}index.html#work">All work</a>
       <h1>{html.escape(cs['title'])}</h1>
