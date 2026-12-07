@@ -665,8 +665,13 @@ DS_COLORS = [
 DS_TYPE = [
     ("text-display", "Newsreader 400 · 40–76px", '<p class="statement" style="margin:0">Hi, I’m Dan</p>'),
     ("hero", "Newsreader 400 · 32–52px · case study hero, two lines, one teal italic accent", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.12;letter-spacing:-0.015em">Level up<br>in <em style="color:var(--brand)">six hours</em></p>'),
-    ("text-2xl", "Newsreader 400 · 44px · section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-2xl);line-height:1.1">Selected work</p>'),
-    ("section", "Newsreader 400 · 28–36px · case study section titles, teal", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(1.75rem,2.6vw,2.25rem);line-height:1.15;color:var(--brand)">Context</p>'),
+    ("text-5xl", "Newsreader 400 · 40px · page and section titles", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-5xl);line-height:1.1">Selected work</p>'),
+    ("section", "Newsreader 400 · 28–32px · case study section titles, teal", '<p style="margin:0;font-family:var(--font-serif);font-size:clamp(var(--text-2xl),2.6vw,var(--text-4xl));line-height:1.15;color:var(--brand)">Context</p>'),
+    ("text-4xl", "Newsreader 400 · 32px", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-4xl);line-height:1.15">Thirty-two</p>'),
+    ("text-3xl", "Newsreader 400 · 30px · sub-section titles, quotes", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-3xl);line-height:1.2">Thirty</p>'),
+    ("text-2xl", "Schibsted 500 · 28px", '<p style="margin:0;font-size:var(--text-2xl);font-weight:500;line-height:1.2">Twenty-eight</p>'),
+    ("text-xl", "Schibsted 500 · 24px", '<p style="margin:0;font-size:var(--text-xl);font-weight:500;line-height:1.25">Twenty-four</p>'),
+    ("text-lg", "Schibsted 400 · 22px · lead text", '<p style="margin:0;font-size:var(--text-lg);line-height:1.3">Twenty-two</p>'),
     ("text-read", "Schibsted 500 · 18px · card titles", '<p style="margin:0;font-size:var(--text-read);font-weight:500">Company Intranet</p>'),
     ("text-read", "Newsreader 400 · 18px · case study text", '<p style="margin:0;font-family:var(--font-serif);font-size:var(--text-read)">The client’s legacy estimation process relied on paper forms and siloed spreadsheets.</p>'),
     ("text-md", "Schibsted 400 · 16px · interface, card descriptions", '<p style="margin:0">Have a product idea? Send me an email.</p>'),
@@ -719,7 +724,7 @@ def build_design_system(cases):
 
 <section class="ds-sec" id="type">
   <h2>Typography</h2>
-  <p>Two families, eight sizes. Every size lands on an even pixel value (12, 14, 16, 18, 22, 30, 44). Body text stays at 16px or larger; reading text runs at 18px with a 40rem measure.</p>
+  <p>Two families, eight sizes. Every size lands on an even pixel value: 12, 14, 16, 18, 22, 24, 28, 30, 32, 40. Page titles are 40px. Body text stays at 16px or larger; reading text runs at 18px with a 40rem measure.</p>
   {typ}
 </section>
 
