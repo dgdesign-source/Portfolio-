@@ -41,15 +41,15 @@ H3|==Listening: a map people can read==
 P|The map is the product, so I tested the new layout with customers early. My first concepts paired an asset list with the map and asked three questions. Should the side panel sit on the left or the right? Do color-coded pins help? Are quick filters at the top worth the space?
 
 ROW|wide
-I|map-concepts.webp|panel|Two early concepts: a map with the asset list on the left, and a map with color-coded pins and insight filters
+I|map-concepts.webp|gray|Two early concepts: a map with the asset list on the left, and a map with color-coded pins and insight filters
 CAP|Early concepts for the side panel, color-coded pins and insight filters.
 
 ROW|cols-2
-I|feedback-pros.webp|panel|Interview notes on the concept: customers liked the left panel, asset cards and color coding
+I|feedback-pros.webp|gray|Interview notes on the concept: customers liked the left panel, asset cards and color coding
 H4|What worked
 P|Customers liked the ==**panel on the left**== and the ==**asset cards**==, with a photo, the address and when the asset last reported. One customer pointed out that seeing when each asset last updated, without clicking into it one by one, was a big change from the old app. Quick filters by asset type made sense to everyone.
 COL
-I|feedback-cons.webp|panel|Interview notes on the concept: questions about the pin bubbles, next to the competitor map customers used
+I|feedback-cons.webp|gray|Interview notes on the concept: questions about the pin bubbles, next to the competitor map customers used
 H4|What didn't
 P|==**The pins were the problem.**== The bubble shapes confused people, the color coding was a good start but needed work, and customers wanted pins to show the exact spot, because a bubble covering a yard is no help when you're looking for one pump.
 
@@ -78,7 +78,7 @@ H3|==Watching: the filter nobody finished==
 P|Interviews told us filters were a good idea. The old app already had one, and the obvious plan was to restyle it with the same fields. Before I did that, I looked at how people actually used it. The field I cared about was ==**Last Seen**==, which filters assets by when they last reported their location.
 
 ROW|split
-I|old-filter-dropdown.webp|panel|The old filter panel with the Last Seen dropdown open, listing nine time options
+I|old-filter-dropdown.webp|gray|The old filter panel with the Last Seen dropdown open, listing nine time options
 COL
 H4|Nine options in a dropdown
 P|Last Seen was a dropdown with ==nine options== after a blank first row, 10 minutes, 1 hour, 1 day, 2 days, 7 days, 15 days, 30 days and All time. Choosing one did nothing until you scrolled down and clicked a ==**separate Filter button**==.
@@ -109,7 +109,7 @@ H3|==Replacing a feature leadership wanted to keep==
 P|==**Leadership wanted to play it safe: same fields, new look.**== I brought the session data to that conversation. ==Over half== the people who opened Last Seen left without using it, and ==a third== of the rest lost their choice. Keeping it would have meant rebuilding something most people couldn't use.
 
 ROW|split
-I|filter-v1.webp|panel|First iteration: a Last GPS Report range slider from All time to Now inside a filter dialog
+I|filter-v1.webp|gray|First iteration: a Last GPS Report range slider from All time to Now inside a filter dialog
 COL
 H4|First iteration
 P|I replaced the dropdown with a ==**range slider**== called Last GPS Report, running from All time to Now, and made the main button say what would happen: ==**Show 120 assets**==.
@@ -120,7 +120,7 @@ H4|What shipped
 P|The final filter calls it ==**Last Location Reported**==, in words customers use, and the slider runs from under a day to 30+ days, with a ==**Never Reported**== switch for assets that have never sent a location. Groups and flags sit in the same panel, and the flags also appear as one-click chips above the map. ==**Apply Filters**== is the one clear action at the bottom.
 
 ROW|wide
-VID|filter-final.mp4|panel|The new filter: opening the panel, choosing groups and flags, then dragging the Last Location Reported slider from under one day to 30+ days
+VID|filter-final.mp4|panel,gray|The new filter: opening the panel, choosing groups and flags, then dragging the Last Location Reported slider from under one day to 30+ days
 CAP|The new filter, with the Last Location Reported slider and Never Reported switch.
 
 ROW|center-l
@@ -134,7 +134,7 @@ H3|==Building it to last==
 P|To get the redesign built across web and mobile, I set up a ==**design system in Figma**== and matched it with ==**live components in Storybook**==, so designers and developers worked from the same parts. Every color pair in the app went through an ==**accessibility check**==, with contrast ratios noted right on the screens.
 
 ROW|wide
-I|design-system.webp|panel|Geoforce design system in Figma: input states in light and dark, next to a button spacing chart
+I|design-system.webp|gray|Geoforce design system in Figma: input states in light and dark, next to a button spacing chart
 CAP|The design system: input states in light and dark mode, and button spacing.
 
 ROW|wide
@@ -145,7 +145,7 @@ ROW|center-l
 P|The same system carried into the asset detail page, which brings maintenance, notifications and tracking history together for one asset, with its route on the map.
 
 ROW|wide
-I|asset-detail.webp|panel|Asset detail page in dark mode with maintenance, notifications and a map of the asset's tracking history
+I|asset-detail.webp|gray|Asset detail page in dark mode with maintenance, notifications and a map of the asset's tracking history
 CAP|Asset detail: maintenance, notifications and tracking history in one place.
 
 ROW|divider
