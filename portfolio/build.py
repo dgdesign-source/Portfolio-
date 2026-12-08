@@ -673,9 +673,10 @@ def strength_chart():
             f'<ul class="visually-hidden">{items}</ul>')
 
 
-HOME_INTRO = """<p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
-    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>"""
-ABOUT_INTRO = """<p>A lot of my job happens away from the screen. I interview users, walk clients through sprint reviews and live demos, and stay close to developers until a design ships the way it was meant to. After launch I audit what we built and start the next round.</p>"""
+HOME_INTRO = """<p>I turn complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, and eight in graphic design and branding before that.</p>"""
+ABOUT_INTRO = """<p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
+    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems. A lot of that work happens away from the screen: I interview users, walk clients through sprint reviews and live demos, and stay close to developers until a design ships the way it was meant to.</p>
+    <p>After launch I audit what we built, find what still trips people up, and start the next round.</p>"""
 ROLES = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
 
 
