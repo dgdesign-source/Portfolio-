@@ -685,8 +685,7 @@ def bento_top(p, actions):
     <h1 class="bento-iam"><span class="visually-hidden">I’m a product designer, communicator, problem solver, project manager and mentor.</span><span aria-hidden="true">I’m a <em data-roles="{'|'.join(roles)}">{roles[0]}</em><i class="bento-caret"></i>.</span></h1>
     <p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
     <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>
-    <div class="hero-actions">{actions}</div>
-    <div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div>
+    <div class="bento-bottom"><div class="hero-actions">{actions}</div><div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div></div>
   </div>
 
   <div class="bento-card bento-chart">

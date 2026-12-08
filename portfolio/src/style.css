@@ -759,3 +759,21 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 
 /* home hero: the two top dashboard cards from About */
 .home-bento { padding-block: var(--space-7) var(--space-6); }
+
+/* shorter top cards (Dec 2026): tighter padding and type, buttons and date/time share one row */
+@media (min-width: 641px) {
+  .bento-intro, .bento-chart { padding: var(--space-5) var(--space-6); }
+}
+.bento-hello { margin-bottom: var(--space-3); }
+.bento-hello .about-photo { width: 2.75rem; height: 2.75rem; }
+.bento-intro h1.bento-iam { font-size: clamp(var(--text-3xl), 3.6vw, var(--text-4xl)); margin-bottom: var(--space-3); }
+.bento-intro p { line-height: 1.55; }
+.bento-intro p + p { margin-top: var(--space-2); }
+.bento-bottom { margin-top: auto; padding-top: var(--space-5); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.bento-bottom .hero-actions { margin: 0; padding: 0; }
+.bento-bottom .bento-foot { margin: 0; padding: 0; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.bento-chart .rc { width: 60%; max-width: 17rem; margin: var(--space-2) auto auto; }
+@media (max-width: 640px) {
+  .bento-bottom .bento-foot { align-items: flex-start; text-align: left; }
+  .bento-chart .rc { width: 52%; margin: var(--space-5) auto var(--space-3); }
+}
