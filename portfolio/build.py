@@ -22,7 +22,7 @@ SITE = {
     "url": "",  # set to https://yourdomain.com once live, for social previews
     "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
-ORDER = ["bolster", "smartops", "sprint", "intranet"]
+ORDER = ["bolster", "geoforce", "smartops", "sprint", "intranet"]
 GATED = [
     {"title": "Legacy asset management platform modernization",
      "kind": "B2B SaaS platform redesign",
@@ -41,6 +41,7 @@ THUMB_FILES = {
     "six-hour-design-sprint": "6-Hour Design Sprint-thumb.png",
     "company-intranet": "Company intranet-thumb.jpg",
     "bolster": "construction platform-thumb.jpg",
+    "geoforce": "Geoforce-thumb.jpg",
 }
 GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
@@ -50,6 +51,7 @@ SUMMARIES = {
     "smartops": "SmartOps moved a geotechnical drilling company's quoting off paper forms and spreadsheets. Estimates got 6x faster and the client reported quoting costs down by over 90%.",
     "six-hour-design-sprint": "A mobile trivia game concept that uses role-playing game mechanics to make learning more engaging for students and teachers.",
     "bolster": "A construction and renovation platform for contractors and homeowners who don't like software. I designed every screen around how they already work, from plain-language pipelines to a full estimate spreadsheet on the phone.",
+    "geoforce": "Geoforce's asset tracking app was losing customers. Session data showed most people opened the old time filter and left without using it, which gave me the case to replace it instead of restyling it.",
     "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
 }
 GATED[0]["note"] = "A redesign of a B2B SaaS platform built on Ruby on Rails about 20 years ago. It moves the product to a modern tech stack with responsive web and mobile layouts so it scales and is easier to use. The case study is a Figma deck, available on request."
