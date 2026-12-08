@@ -13,7 +13,7 @@ META|timeline_title=On this page
 
 AT|01|Overview
 ROW|wide
-FACTS|Role::Senior UI and UX designer;Timeline::Nov 2022 to Aug 2023;Product::Geoforce asset tracking, web and mobile;Scope::User research, product analytics, product design, design system
+FACTS|Role::Senior UI & UX designer;Timeline::Nov 2022 to Aug 2023;Product::Geoforce asset tracking, web and mobile;Scope::User research, product analytics, product design, design system
 
 ROW|center-l
 H3|==Context==
