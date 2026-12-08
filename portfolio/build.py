@@ -22,13 +22,8 @@ SITE = {
     "url": "",  # set to https://yourdomain.com once live, for social previews
     "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
-ORDER = ["bolster", "geoforce", "smartops", "sprint", "intranet"]
-GATED = [
-    {"title": "Legacy asset management platform modernization",
-     "kind": "B2B SaaS platform redesign",
-     "thumb": S3T + "/64f2614137753900025d2965/thumbnail/Frame_5810-bfabcc83-cded-4557-994d-84abc7ad8625.webp",
-     "note": "Under NDA. Email me for the password."},
-]
+ORDER = ["bolster", "geoforce", "smartops", "sprint"]  # intranet hidden: add "intranet" back to show it again
+GATED = []  # cards for case studies shared on request (title, kind, thumb, note)
 SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations and membership in one app.",
          "img": S3 + "/624541c51325818baceb67be/QVTq8Upfme4JGa9R.png",
          "href": "https://www.behance.net/gallery/87672995/SHO-Sushi-app-design", "cta": "View on Behance"}]
@@ -43,7 +38,6 @@ THUMB_FILES = {
     "bolster": "construction platform-thumb.jpg",
     "geoforce": "Let the data make the hard call-thumb.jpg",
 }
-GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
 
 # Short descriptions shown on the work cards
@@ -54,7 +48,6 @@ SUMMARIES = {
     "geoforce": "Geoforce's asset tracking app was losing customers. Session data showed most people opened the old time filter and left without using it, which gave me the case to replace it instead of restyling it.",
     "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
 }
-GATED[0]["note"] = "A redesign of a B2B SaaS platform built on Ruby on Rails about 20 years ago. It moves the product to a modern tech stack with responsive web and mobile layouts so it scales and is easier to use. The case study is a Figma deck, available on request."
 
 
 def thumb_out(name):
@@ -527,7 +520,7 @@ def build_home(cases):
 {bento_top(p, f'<a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{p}about/index.html">More about me</a>', HOME_INTRO)}
 </section>
 {BENTO_SCRIPT}
-{shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items).replace('class="shelf"', 'class="shelf grid"')}
+{shelf("Selected work", f"{len(cases)} case studies" + (f" and {len(GATED)} shared on request" if GATED else ""), items).replace('class="shelf"', 'class="shelf grid"')}
 {side}
 {contact_block("Let’s talk")}"""
     return page(f"{SITE['name']} — {SITE['role']}", SITE["bio"], body, p, "home")
