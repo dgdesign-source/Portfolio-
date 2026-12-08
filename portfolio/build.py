@@ -41,7 +41,7 @@ THUMB_FILES = {
     "six-hour-design-sprint": "6-Hour Design Sprint-thumb.png",
     "company-intranet": "Company intranet-thumb.jpg",
     "bolster": "construction platform-thumb.jpg",
-    "geoforce": "Geoforce-thumb.jpg",
+    "geoforce": "Let the data make the hard call-thumb.jpg",
 }
 GATED[0]["thumb"] = "thumb:Legacy asset management-thumb.jpg"
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
