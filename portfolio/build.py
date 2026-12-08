@@ -272,11 +272,12 @@ def render_rows(cs, prefix):
             f, _, rest = val.partition("|")
             opt, _, alt = rest.partition("|")
             src = case_img(cs, f, prefix)
-            cls = "x-fig panel" if opt == "panel" else "x-fig"
+            # option: panel (white backing) or gray (the #323232 backing SmartOps images have baked in)
+            cls = {"panel": "x-fig panel", "gray": "x-fig panel gray"}.get(opt, "x-fig")
             return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
         if tag == "VID":
             # VID|file.mp4|option|alt  plays muted on a loop like a GIF; file-poster.jpg shows while it loads.
-            # option: panel (white backing), phone (narrow, for portrait phone recordings), or empty
+            # option: panel (white backing), panel,gray (gray backing), phone (narrow, for portrait phone recordings), or empty
             f, _, rest = val.partition("|")
             opt, _, alt = rest.partition("|")
             src = case_img(cs, f, prefix)

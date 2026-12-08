@@ -610,6 +610,8 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 /* looping videos (VID block): same frame as images */
 .x-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: var(--bg-raised); }
 .x-video.panel video { border-radius: 0; background: var(--paper); }
+/* gray image box: same #323232 as the backing baked into the SmartOps screens */
+.x-fig.panel.gray, .x-video.panel.gray video { background: #323232; }
 .x-page-wide .x-fig.x-video.panel { width: 100%; }
 .x-video.phone { max-width: 20rem; margin-inline: auto; }
 .x-page-wide .x-fig.x-video.phone { width: 100%; max-width: 20rem; }
