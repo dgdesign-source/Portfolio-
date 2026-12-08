@@ -631,11 +631,11 @@ def icon(name):
 
 
 STRENGTHS = [  # (label, score out of 10, color) clockwise from the top
-    ("Research", 8, "#D48CF0"),
+    ("Research", 9, "#D48CF0"),
     ("Execution", 9, "#D6D64F"),
-    ("Collaboration", 8.5, "#4FD18B"),
+    ("Collaboration", 10, "#4FD18B"),
     ("Product thinking", 9, "#55A8F2"),
-    ("Visual design", 9.5, "#F0A35E"),
+    ("Visual design", 9, "#F0A35E"),
 ]
 
 
