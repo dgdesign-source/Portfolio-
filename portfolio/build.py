@@ -523,7 +523,7 @@ def build_home(cases):
   <div><p class="kind">Side project</p><h3>{html.escape(s['title'])}</h3><p>{html.escape(s['desc'])}</p><a class="btn btn-secondary" href="{s['href']}">{html.escape(s['cta'])}</a></div>
 </section>""" for s in SIDE)
     body = f"""<section class="about-bento home-bento" aria-label="About Dan">
-{bento_top(p, f'<a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{p}about/index.html">More about me</a>')}
+{bento_top(p, f'<a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{p}about/index.html">More about me</a>', HOME_INTRO)}
 </section>
 {BENTO_SCRIPT}
 {shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items).replace('class="shelf"', 'class="shelf grid"')}
@@ -673,18 +673,20 @@ def strength_chart():
             f'<ul class="visually-hidden">{items}</ul>')
 
 
+HOME_INTRO = """<p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
+    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>"""
+ABOUT_INTRO = """<p>A lot of my job happens away from the screen. I interview users, walk clients through sprint reviews and live demos, and stay close to developers until a design ships the way it was meant to. After launch I audit what we built and start the next round.</p>"""
 ROLES = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
 
 
-def bento_top(p, actions):
+def bento_top(p, actions, intro):
     """Intro card ("I'm a ___." typing) and the product strengths card, shared by home and About."""
     roles = ROLES
     chart = strength_chart()
     return f"""  <div class="bento-card bento-intro">
     <div class="bento-hello"><img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="56" height="56"><p>Hi, I’m Dan.</p></div>
     <h1 class="bento-iam"><span class="visually-hidden">I’m a product designer, communicator, problem solver, project manager and mentor.</span><span aria-hidden="true">I’m a <em data-roles="{'|'.join(roles)}">{roles[0]}</em><i class="bento-caret"></i>.</span></h1>
-    <p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
-    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>
+    {intro}
     <div class="bento-bottom"><div class="hero-actions">{actions}</div><div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div></div>
   </div>
 
@@ -712,7 +714,7 @@ BENTO_SCRIPT = """<script>
   var d=document.querySelector('[data-date]'), c=document.querySelector('[data-clock]');
   if(window.Intl&&c){
     var tz='America/Edmonton';
-    var fd=new Intl.DateTimeFormat('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:tz});
+    var fd=new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:tz});
     var ft=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:tz});
     var tick=function(){ var now=new Date(); d.textContent=fd.format(now)+' · Calgary'; c.textContent=ft.format(now); };
     tick(); setInterval(tick,1000);
@@ -732,7 +734,7 @@ def build_about():
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
     body = f"""<section class="about-bento" aria-label="About Dan">
-{bento_top(p, f'<a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a>')}
+{bento_top(p, f'<a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a>', ABOUT_INTRO)}
   <div class="bento-card bento-place">
     <p class="bento-k">Based in</p>
     <p class="bento-big">Calgary, AB</p>

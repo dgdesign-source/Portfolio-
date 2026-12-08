@@ -777,3 +777,4 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
   .bento-bottom .bento-foot { align-items: flex-start; text-align: left; }
   .bento-chart .rc { width: 52%; margin: var(--space-5) auto var(--space-3); }
 }
+@media (min-width: 641px) { .bento-bottom .bento-foot { margin-left: auto; } }
