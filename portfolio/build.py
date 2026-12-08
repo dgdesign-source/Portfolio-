@@ -929,6 +929,9 @@ def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
     process_thumbs()
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    # custom domain for GitHub Pages (also set under repo Settings > Pages > Custom domain)
+    with open(os.path.join(OUT, "CNAME"), "w") as f:
+        f.write(SITE.get("domain", "danguodesign.com") + "\n")
     for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png", "topo.svg"):
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
