@@ -280,7 +280,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .hero .bio { margin-top: var(--space-6); }
 
 /* home: all work visible in two columns (phones: one) */
-.shelf.grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-7); overflow: visible; margin-right: 0; padding-right: 0; }
+.shelf.grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-5); overflow: visible; margin-right: 0; padding-right: 0; }
 .shelf-section:has(.shelf.grid) .shelf-nav { display: none; }
 @media (max-width: 760px) { .shelf.grid { grid-template-columns: 1fr; } }
 
