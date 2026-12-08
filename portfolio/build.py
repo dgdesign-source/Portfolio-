@@ -612,13 +612,21 @@ ABOUT_MORE = [
      "Outside of work I hang out in design communities, online and at Calgary UX. I've jumped into design contests, done some work for a non-profit, and I like mentoring and coaching other designers."),
 ]
 ABOUT_STEPS = [
-    ("person_search", "Research", "Empathize with users, understand their problems and needs, and look at possible solutions."),
-    ("palette", "Design guides", "Set up the style guide, design system and a web accessibility checklist."),
-    ("route", "User stories", "Map the journey, write personas, and pin down goals and pain points."),
-    ("lightbulb", "Conceptualize", "Explore options, test technical feasibility, and prototype."),
-    ("autorenew", "Define and iterate", "Iterate on the design, document it, and get it ready for dev handoff."),
-    ("code", "Dev handoff", "Align with developers, document decisions, and work closely with them through implementation."),
+    ("person_search", "Research", "Empathize with users and understand their problems and needs. In a new industry I use ChatGPT and Claude to learn the basics fast, so my first interviews can go deeper."),
+    ("palette", "Design guides", "Set up the style guide, design system and accessibility checklist, then turn them into a Markdown file that AI tools can build from."),
+    ("route", "User stories", "Map the journey, write personas, and pin down goals and pain points. AI helps me sort my notes into themes, and I check each theme against what people actually said."),
+    ("lightbulb", "Conceptualize", "Explore options, test technical feasibility, and build working prototypes with Claude and Figma Make, so people click through real data instead of static screens."),
+    ("autorenew", "Define and iterate", "With AI I can try more versions in the same time. I keep the one that holds up best, document it, and get it ready for dev handoff."),
+    ("code", "Dev handoff", "Align with developers, document decisions, and work closely with them through implementation. Engineers can generate on-brand screens from the same AI-ready design system I use."),
     ("monitoring", "Monitor and improve", "Collect feedback from customer success and users, track how the product performs, and find the next things to improve."),
+]
+ABOUT_AI = [
+    ("bolt", "Faster, more real prototypes",
+     "At Arcobi I set up a research and prototyping workflow with Claude, ChatGPT and Figma AI. I went from about one prototype every three days to three in the same time, and they worked well enough to click through in reviews, with filters, live calculations and spreadsheet exports."),
+    ("menu_book", "A design system AI can read",
+     "I turned our Figma design system into a Markdown file Claude could work from: tokens, component specs, layout patterns, usage and accessibility rules, and prompts. A product manager used it to build a branded market data dashboard without me, and engineers used it to generate dashboards for a new product."),
+    ("groups", "Bringing the team along",
+     "Colleagues in product, design, engineering, marketing and leadership picked up the workflow and now use it on their own. I also ran the early-access launch of an AI product built on the Model Context Protocol (MCP), from the PRD to the onboarding flow."),
 ]
 ABOUT_CARD_ICONS = ("brush", "devices", "school")
 
@@ -735,6 +743,10 @@ def build_about():
         f'<li><span class="about-mark">{icon(sh)}</span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
+    ai = "".join(
+        f'<div class="about-item"><span class="about-icon">{icon(sh)}</span>'
+        f'<dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>'
+        for sh, t, d in ABOUT_AI)
     body = f"""<section class="about-bento" aria-label="About Dan">
 {bento_top(p, f'<a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a>', ABOUT_INTRO)}
   <div class="bento-card bento-place">
@@ -763,14 +775,20 @@ def build_about():
   <dl class="about-more">{more}</dl>
 </section>
 
+<section class="about-sec" aria-labelledby="ai">
+  <h2 id="ai">How I use AI</h2>
+  <p class="about-lede">AI is part of almost every step of my work now. It speeds up research and prototyping, and it lets people outside design build screens that look like the product. The judgment calls are still mine.</p>
+  <dl class="about-more">{ai}</dl>
+</section>
+
 <section class="about-sec" aria-labelledby="how">
   <h2 id="how">How I work</h2>
-  <p class="about-lede">This is roughly how I work. Every project bends it a bit, but these are the steps I keep coming back to.</p>
+  <p class="about-lede">This is roughly how I work. Every project bends it a bit, but these are the steps I keep coming back to, with AI in most of them.</p>
   <ol class="about-steps">{steps}</ol>
   <p class="about-lede about-end">Want to see it in action? My case studies walk through real projects and the calls I made along the way. <a href="{p}index.html#work">Take a look.</a></p>
 </section>
 {contact_block("Want to work together?")}"""
-    names = ",".join(sorted(set(ABOUT_CARD_ICONS) | {sh for sh, _, _ in ABOUT_STEPS}))
+    names = ",".join(sorted(set(ABOUT_CARD_ICONS) | {sh for sh, _, _ in ABOUT_STEPS} | {sh for sh, _, _ in ABOUT_AI}))
     head = (f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names={names}&display=block">\n'
             '<script>document.fonts&&document.fonts.load(\'24px "Material Symbols Outlined"\',"code").then(function(f){if(f.length)document.documentElement.classList.add("icons-ready")});</script>\n')
     return page(f"About — {SITE['name']}", "Dan Guo is a product designer in Calgary with more than six years of UI/UX and product design and eight years in graphic design and branding.", body, p, "about", head)
