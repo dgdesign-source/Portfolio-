@@ -756,3 +756,6 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
   .bento-chart .rc { width: 66%; max-width: 21rem; }
 }
 @media (max-width: 400px) { .bento-chart .rc { width: 52%; } }
+
+/* home hero: the two top dashboard cards from About */
+.home-bento { padding-block: var(--space-7) var(--space-6); }

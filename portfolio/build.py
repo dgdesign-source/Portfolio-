@@ -522,16 +522,10 @@ def build_home(cases):
   <img src="{asset(s['img'], p)}" alt="" loading="lazy">
   <div><p class="kind">Side project</p><h3>{html.escape(s['title'])}</h3><p>{html.escape(s['desc'])}</p><a class="btn btn-secondary" href="{s['href']}">{html.escape(s['cta'])}</a></div>
 </section>""" for s in SIDE)
-    body = f"""<section class="hero">
-  <div class="frame">
-    <span class="frame-label" aria-hidden="true">{html.escape(SITE['role'])}</span>
-    <h1>Hi, I’m Dan</h1>
-    <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
-  </div>
-  
-  <p class="bio">{html.escape(SITE['bio'])}</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{asset(SITE['resume'], p)}">Resume</a></div>
+    body = f"""<section class="about-bento home-bento" aria-label="About Dan">
+{bento_top(p, f'<a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{p}about/index.html">More about me</a>')}
 </section>
+{BENTO_SCRIPT}
 {shelf("Selected work", f"{len(cases)} case studies and {len(GATED)} shared on request", items).replace('class="shelf"', 'class="shelf grid"')}
 {side}
 {contact_block("Let’s talk")}"""
@@ -679,6 +673,55 @@ def strength_chart():
             f'<ul class="visually-hidden">{items}</ul>')
 
 
+ROLES = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
+
+
+def bento_top(p, actions):
+    """Intro card ("I'm a ___." typing) and the product strengths card, shared by home and About."""
+    roles = ROLES
+    chart = strength_chart()
+    return f"""  <div class="bento-card bento-intro">
+    <div class="bento-hello"><img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="56" height="56"><p>Hi, I’m Dan.</p></div>
+    <h1 class="bento-iam"><span class="visually-hidden">I’m a product designer, communicator, problem solver, project manager and mentor.</span><span aria-hidden="true">I’m a <em data-roles="{'|'.join(roles)}">{roles[0]}</em><i class="bento-caret"></i>.</span></h1>
+    <p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
+    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>
+    <div class="hero-actions">{actions}</div>
+    <div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div>
+  </div>
+
+  <div class="bento-card bento-chart">
+    <p class="bento-k">Product strengths</p>
+    {chart}
+  </div>"""
+
+
+BENTO_SCRIPT = """<script>
+(function(){
+  var el=document.querySelector('[data-roles]');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(el&&!still){
+    var words=el.getAttribute('data-roles').split('|'), w=0, n=words[0].length, del=false;
+    (function step(){
+      var word=words[w], wait=del?45:85;
+      if(!del&&n===word.length){ del=true; wait=1800; }
+      else if(del&&n===0){ del=false; w=(w+1)%words.length; wait=350; }
+      else { n+=del?-1:1; }
+      el.textContent=words[w].slice(0,n);
+      setTimeout(step,wait);
+    })();
+  } else if(el) { document.querySelector('.bento-caret').style.display='none'; }
+  var d=document.querySelector('[data-date]'), c=document.querySelector('[data-clock]');
+  if(window.Intl&&c){
+    var tz='America/Edmonton';
+    var fd=new Intl.DateTimeFormat('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:tz});
+    var ft=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:tz});
+    var tick=function(){ var now=new Date(); d.textContent=fd.format(now)+' · Calgary'; c.textContent=ft.format(now); };
+    tick(); setInterval(tick,1000);
+  }
+})();
+</script>"""
+
+
 def build_about():
     p = "../"
     more = "".join(
@@ -689,23 +732,8 @@ def build_about():
         f'<li><span class="about-mark">{icon(sh)}</span>'
         f'<span class="about-n">{i:02d}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>'
         for i, (sh, t, d) in enumerate(ABOUT_STEPS, 1))
-    roles = ["product designer", "communicator", "problem solver", "project manager", "mentor"]
-    chart = strength_chart()
     body = f"""<section class="about-bento" aria-label="About Dan">
-  <div class="bento-card bento-intro">
-    <div class="bento-hello"><img class="about-photo" src="{p}assets/dan-profile.png" alt="Portrait of Dan Guo" width="56" height="56"><p>Hi, I’m Dan.</p></div>
-    <h1 class="bento-iam"><span class="visually-hidden">I’m a product designer, communicator, problem solver, project manager and mentor.</span><span aria-hidden="true">I’m a <em data-roles="{'|'.join(roles)}">{roles[0]}</em><i class="bento-caret"></i>.</span></h1>
-    <p>I specialize in turning complicated workflows and old systems into products people can pick up and use. I’ve spent six years in UI/UX and product design, after eight years in graphic design and branding, so I care about how a product works and how it looks.</p>
-    <p>I do my best work on B2B tools, new products built from scratch and redesigns of legacy systems, working closely with developers from research through hand-off.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div>
-    <div class="bento-foot"><span data-date>Calgary</span><span data-clock></span></div>
-  </div>
-
-  <div class="bento-card bento-chart">
-    <p class="bento-k">Product strengths</p>
-    {chart}
-  </div>
-
+{bento_top(p, f'<a class="btn btn-primary" href="{p}index.html#work">See my case studies</a><a class="btn btn-secondary" href="#contact">Get in touch</a>')}
   <div class="bento-card bento-place">
     <p class="bento-k">Based in</p>
     <p class="bento-big">Calgary, AB</p>
@@ -725,31 +753,7 @@ def build_about():
     <figcaption>Bruce Lee, and pretty much how I approach design. Every product, team and problem is a different shape, so I adjust how I work to fit it.</figcaption>
   </figure>
 </section>
-<script>
-(function(){{
-  var el=document.querySelector('[data-roles]');
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(el&&!still){{
-    var words=el.getAttribute('data-roles').split('|'), w=0, n=words[0].length, del=false;
-    (function step(){{
-      var word=words[w], wait=del?45:85;
-      if(!del&&n===word.length){{ del=true; wait=1800; }}
-      else if(del&&n===0){{ del=false; w=(w+1)%words.length; wait=350; }}
-      else {{ n+=del?-1:1; }}
-      el.textContent=words[w].slice(0,n);
-      setTimeout(step,wait);
-    }})();
-  }} else if(el) {{ document.querySelector('.bento-caret').style.display='none'; }}
-  var d=document.querySelector('[data-date]'), c=document.querySelector('[data-clock]');
-  if(window.Intl&&c){{
-    var tz='America/Edmonton';
-    var fd=new Intl.DateTimeFormat('en-CA',{{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:tz}});
-    var ft=new Intl.DateTimeFormat('en-GB',{{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:tz}});
-    var tick=function(){{ var now=new Date(); d.textContent=fd.format(now)+' · Calgary'; c.textContent=ft.format(now); }};
-    tick(); setInterval(tick,1000);
-  }}
-}})();
-</script>
+{BENTO_SCRIPT}
 
 <section class="about-sec" aria-labelledby="more">
   <h2 id="more">A bit more about me</h2>
