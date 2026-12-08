@@ -407,6 +407,7 @@ blockquote cite { font-style: normal; font-family: var(--font-sans); font-size: 
 .x-case p { color: var(--text-muted); margin: 0 0 var(--space-4); }
 .x-case strong { color: var(--text); font-weight: 600; }
 .x-case .hl { color: var(--brand); }
+.x-case .hl strong { color: inherit; }  /* bold inside a highlight keeps the accent color */
 .tag-bad { color: var(--tag-bad); font-weight: 600; }
 .tag-good { color: var(--tag-good); font-weight: 600; }
 .x-case ul, .x-case ol { color: var(--text-muted); padding-left: 1.3em; margin: 0 0 var(--space-4); }
