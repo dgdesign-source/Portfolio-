@@ -72,11 +72,11 @@ H3|==Fewer clicks==
 P|Messages went through three rounds, and it shows how I work on one feature. Every round followed the same loop: audit the current screen for usability issues, bugs and missing features, sketch several concepts, take the strongest one further, then test with the team before testing with customers.
 
 ROW|cols-2
-I|messages-v1.jpg|panel|Audit of the old Messages screen with hand-drawn notes
+I|messages-v1.jpg|gray|Audit of the old Messages screen with hand-drawn notes
 H4|Round 1: audit
 P|Separate inboxes for project chats, direct messages, company chats and system notifications meant checking four places. Names broke ("null null (Client)") and system messages came from no one in particular. The fix: one inbox sorted by latest activity, with every system message coming from a sender called Bolster.
 COL
-I|messages-v2.jpg|panel|Second concept for Messages with filter chips and notes
+I|messages-v2.jpg|gray|Second concept for Messages with filter chips and notes
 H4|Round 2: one inbox
 P|One list with filters for All, Unread, Groups and Direct. The same screen showed the next problem: automatic events like "backed-up a version of a quote" filled the conversation until nobody could find what a client actually said.
 
@@ -85,7 +85,7 @@ H4|Round 3: approved
 P|The approved version gives each project a **With client** channel and an **Internal only** channel side by side, so a contractor can talk to their crew without worrying about what the homeowner sees. Events are one plain sentence with a link for detail: "[Client name] approved the estimate. Project is booked." Each project shows its status (Booked, In-progress, Archived), and each channel says what it's for, such as "Post project related messages here."
 
 ROW|wide
-I|messages-final.jpg|panel|Final Messages design with With client and Internal only channels
+I|messages-final.jpg|gray|Final Messages design with With client and Internal only channels
 CAP|Approved: project channels with the client conversation and internal talk kept apart.
 
 ROW|center-l
@@ -97,7 +97,7 @@ ROW|cols-2
 I|kyc-before.jpg||The old six-step payments profile, on the terms step
 CAP|Before: six steps, with terms split across two of them.
 COL
-I|kyc-after.jpg|panel|The new first step with Organization and Sole proprietorship choices
+I|kyc-after.jpg|gray|The new first step with Organization and Sole proprietorship choices
 CAP|After: three steps. The business type decides which fields appear.
 
 ROW|center-l
@@ -140,14 +140,14 @@ P|The estimate is the heart of the product and a big spreadsheet of line items, 
 P|Contractors already estimate in spreadsheets, and the best reference for a spreadsheet on a small screen is one they've seen before: Excel's mobile app. I studied how it handles zooming and moving around a big sheet, and borrowed what fit, including a mini map and zoom buttons. The result works the same as on desktop, so there's nothing new to learn and a contractor can price a job from the site instead of driving back to the office.
 
 ROW|wide
-I|estimate-mobile.jpg|panel|Excel on mobile next to the Bolster estimate spreadsheet on mobile
+I|estimate-mobile.jpg|gray|Excel on mobile next to the Bolster estimate spreadsheet on mobile
 CAP|Excel on mobile (left) as the reference for Bolster's mobile estimate (right).
 
 ROW|center-l
 P|On the phone the sheet keeps the same rows and line types as on desktop. Adding a line opens one short menu: cost item, assembly, task, text, image gallery or an AutoCost item. The grand total stays pinned to the bottom with a link to the full summary, and measurements like floor area live in a side panel, so changing one updates every item that uses it.
 
 ROW|center
-VID|estimate-mobile.mp4|panel,phone|The full estimate spreadsheet on a phone: zooming with the mini map, opening an item and the project menu
+VID|estimate-mobile.mp4|panel,gray,phone|The full estimate spreadsheet on a phone: zooming with the mini map, opening an item and the project menu
 CAP|The full estimate on a phone, with the mini map at the bottom for moving around the sheet.
 
 ROW|cols-3|phones
@@ -167,7 +167,7 @@ H3|==Brand and trust==
 P|For a contractor who's wary of software, a product that looks patched together feels risky to run a business on. Before the rebrand, the logo, marketing and product each looked like a different company.
 
 ROW|wide
-I|brand-before.jpg|panel|CostCertified logo, marketing graphic, social post and old estimate screen
+I|brand-before.jpg|gray|CostCertified logo, marketing graphic, social post and old estimate screen
 CAP|Before: messy, hard to trust, and disconnected across channels.
 
 ROW|split
@@ -178,11 +178,11 @@ P|I worked with marketing to line up the messaging and visuals, then built the B
 P|The system mattered for users, because every screen that looks familiar is one less screen to relearn. It also mattered for the team. With shared components and specs agreed with developers, I could own the end-to-end design of 12 core features and ship each as an MVP within 11 months.
 
 ROW|wide
-I|brand-after.jpg|panel|Bolster brand applied to a social post, phone, laptop and logo
+I|brand-after.jpg|gray|Bolster brand applied to a social post, phone, laptop and logo
 CAP|After: one brand from social posts to the product.
 
 ROW|wide
-I|features.jpg|panel|Grid of Bolster's core features grouped by outcome
+I|features.jpg|gray|Grid of Bolster's core features grouped by outcome
 CAP|The core features, grouped by what they do for a contractor.
 
 ROW|divider
