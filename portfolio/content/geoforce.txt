@@ -17,8 +17,8 @@ FACTS|Role::Senior UI and UX designer;Timeline::Nov 2022 to Aug 2023;Product::Ge
 
 ROW|center-l
 H3|==Context==
-P|Geoforce puts GPS trackers on field equipment like pickup trucks, light towers, generators, pumps and trailers, and its web app shows where every asset is on a map. More than ==15,000 enterprise users== relied on it, and the app was slow, dated and hard to use. **Customers were leaving.**
-P|I led the redesign for web and mobile. Most of a redesign like this is craft: a cleaner map, consistent components, a layout that works on a phone. The part I want to show here is the decisions. In a redesign, the safe choice is to carry every old feature over with a new coat of paint. I used **research to decide which old features to rethink**, and to win the argument when the answer was to replace one.
+P|Geoforce puts GPS trackers on field equipment like pickup trucks, light towers, generators, pumps and trailers, and its web app shows where every asset is on a map. More than ==15,000 enterprise users== relied on it, and the app was slow, dated and hard to use. ==**Customers were leaving.**==
+P|I led the redesign for web and mobile. Most of a redesign like this is craft: a cleaner map, consistent components, a layout that works on a phone. The part I want to show here is the decisions. In a redesign, the safe choice is to carry every old feature over with a new coat of paint. I used ==**research to decide which old features to rethink**==, and to win the argument when the answer was to replace one.
 
 ROW|wide
 I|old-map.webp||The old Geoforce map with a satellite view, a row of icon buttons and a small popup for one asset
@@ -29,7 +29,7 @@ AT|02|Two kinds of evidence
 ROW|split-r
 H3|==What people say, and what they do==
 P|We started with the people who use Geoforce. The team mapped ==eight roles== on a wall, from the executive who wants utilization numbers to the field tech who needs to find one generator and the driver moving it between sites. The research kept pointing to the same pain points: the map behaved in dated ways, assets were hard to search for and find, navigation was confusing, and the same action looked different from screen to screen.
-P|From there I used two sources and checked them against each other. **Moderated interviews** told me what customers thought and wanted. **Pendo and Google Analytics** showed what they actually clicked. The map work leaned on the first, and the filter work on the second.
+P|From there I used two sources and checked them against each other. ==**Moderated interviews**== told me what customers thought and wanted. ==**Pendo and Google Analytics**== showed what they actually clicked. The map work leaned on the first, and the filter work on the second.
 COL
 I|research-wall.webp||A wall of printed personas, from executive to driver, with sticky dots marking opportunities
 CAP|Eight roles, each with goals, pain points and opportunities.
@@ -47,11 +47,11 @@ CAP|Early concepts for the side panel, color-coded pins and insight filters.
 ROW|cols-2
 I|feedback-pros.webp|panel|Interview notes on the concept: customers liked the left panel, asset cards and color coding
 H4|What worked
-P|Customers liked the **panel on the left** and the **asset cards**, with a photo, the address and when the asset last reported. One customer pointed out that seeing when each asset last updated, without clicking into it one by one, was a big change from the old app. Quick filters by asset type made sense to everyone.
+P|Customers liked the ==**panel on the left**== and the ==**asset cards**==, with a photo, the address and when the asset last reported. One customer pointed out that seeing when each asset last updated, without clicking into it one by one, was a big change from the old app. Quick filters by asset type made sense to everyone.
 COL
 I|feedback-cons.webp|panel|Interview notes on the concept: questions about the pin bubbles, next to the competitor map customers used
 H4|What didn't
-P|**The pins were the problem.** The bubble shapes confused people, the color coding was a good start but needed work, and customers wanted pins to show the exact spot, because a bubble covering a yard is no help when you're looking for one pump.
+P|==**The pins were the problem.**== The bubble shapes confused people, the color coding was a good start but needed work, and customers wanted pins to show the exact spot, because a bubble covering a yard is no help when you're looking for one pump.
 
 ROW|center-l
 H4|Pins, round two
@@ -65,7 +65,7 @@ I|old-pins-2.webp||Old pins clustered in West Texas on a satellite map
 CAP|Hundreds of assets in one area, all loading at once.
 
 ROW|center-l
-P|The approved map has **precise pins colored by asset type**, **numbered clusters** where assets overlap, the asset list on the left and flags for quick filtering at the top. It loads quickly and lets people search with filters instead of panning around.
+P|The approved map has ==**precise pins colored by asset type**==, ==**numbered clusters**== where assets overlap, the asset list on the left and flags for quick filtering at the top. It loads quickly and lets people search with filters instead of panning around.
 
 ROW|wide
 I|map-final.jpg||The new Geoforce map with asset cards on the left, color-coded pins and clusters, and flag filters above
@@ -75,13 +75,13 @@ ROW|divider
 AT|04|What they did: the filter
 ROW|center-l
 H3|==Watching: the filter nobody finished==
-P|Interviews told us filters were a good idea. The old app already had one, and the obvious plan was to restyle it with the same fields. Before I did that, I looked at how people actually used it. The field I cared about was **Last Seen**, which filters assets by when they last reported their location.
+P|Interviews told us filters were a good idea. The old app already had one, and the obvious plan was to restyle it with the same fields. Before I did that, I looked at how people actually used it. The field I cared about was ==**Last Seen**==, which filters assets by when they last reported their location.
 
 ROW|split
 I|old-filter-dropdown.webp|panel|The old filter panel with the Last Seen dropdown open, listing nine time options
 COL
 H4|Nine options in a dropdown
-P|Last Seen was a dropdown with ==nine options== after a blank first row, 10 minutes, 1 hour, 1 day, 2 days, 7 days, 15 days, 30 days and All time. Choosing one did nothing until you scrolled down and clicked a **separate Filter button**.
+P|Last Seen was a dropdown with ==nine options== after a blank first row, 10 minutes, 1 hour, 1 day, 2 days, 7 days, 15 days, 30 days and All time. Choosing one did nothing until you scrolled down and clicked a ==**separate Filter button**==.
 P|I went through ==100 recorded user sessions== in Pendo to see what happened when people opened it.
 
 ROW|cols-3|center
@@ -96,7 +96,7 @@ LEAD|of those never clicked Filter, so their choice was lost
 
 ROW|split-r
 H4|Where the problem was
-P|Most of the nine options went unused. All time took ==15%== of the selections and 1 day took ==10%==, and everything else shared what was left. The **label didn't say what was being filtered**, and picking a value without it applying was an **unusual pattern** that a third of people missed.
+P|Most of the nine options went unused. All time took ==15%== of the selections and 1 day took ==10%==, and everything else shared what was left. The ==**label didn't say what was being filtered**==, and picking a value without it applying was an ==**unusual pattern**== that a third of people missed.
 P|Restyling the dropdown would have kept both problems. The data said the problem was the dropdown itself, so ==I proposed taking it out==.
 COL
 I|dropdown-usage.webp||Donut chart of Last Seen selections: 56% didn't select, 15% All time, 10% 1 day
@@ -106,18 +106,18 @@ ROW|divider
 AT|05|Making the case
 ROW|center-l
 H3|==Replacing a feature leadership wanted to keep==
-P|**Leadership wanted to play it safe: same fields, new look.** I brought the session data to that conversation. ==Over half== the people who opened Last Seen left without using it, and ==a third== of the rest lost their choice. Keeping it would have meant rebuilding something most people couldn't use.
+P|==**Leadership wanted to play it safe: same fields, new look.**== I brought the session data to that conversation. ==Over half== the people who opened Last Seen left without using it, and ==a third== of the rest lost their choice. Keeping it would have meant rebuilding something most people couldn't use.
 
 ROW|split
 I|filter-v1.webp|panel|First iteration: a Last GPS Report range slider from All time to Now inside a filter dialog
 COL
 H4|First iteration
-P|I replaced the dropdown with a **range slider** called Last GPS Report, running from All time to Now, and made the main button say what would happen: **Show 120 assets**.
-P|Then the team asked whether we should drop time filtering completely, since so few people used it. I argued to keep it. **Low usage came from a confusing control.** Customers still had real reasons to filter by time, they set it differently from one fleet to the next, and the last report time was some of the most useful information about an asset.
+P|I replaced the dropdown with a ==**range slider**== called Last GPS Report, running from All time to Now, and made the main button say what would happen: ==**Show 120 assets**==.
+P|Then the team asked whether we should drop time filtering completely, since so few people used it. I argued to keep it. ==**Low usage came from a confusing control.**== Customers still had real reasons to filter by time, they set it differently from one fleet to the next, and the last report time was some of the most useful information about an asset.
 
 ROW|center-l
 H4|What shipped
-P|The final filter calls it **Last Location Reported**, in words customers use, and the slider runs from under a day to 30+ days, with a **Never Reported** switch for assets that have never sent a location. Groups and flags sit in the same panel, and the flags also appear as one-click chips above the map. **Apply Filters** is the one clear action at the bottom.
+P|The final filter calls it ==**Last Location Reported**==, in words customers use, and the slider runs from under a day to 30+ days, with a ==**Never Reported**== switch for assets that have never sent a location. Groups and flags sit in the same panel, and the flags also appear as one-click chips above the map. ==**Apply Filters**== is the one clear action at the bottom.
 
 ROW|wide
 VID|filter-final.mp4|panel|The new filter: opening the panel, choosing groups and flags, then dragging the Last Location Reported slider from under one day to 30+ days
@@ -125,13 +125,13 @@ CAP|The new filter, with the Last Location Reported slider and Never Reported sw
 
 ROW|center-l
 H4|One month of internal testing
-P|We ran the new filter internally for ==one month== before release. ==Nobody asked for the old dropdown back==, and finding assets was **faster and smoother**. That settled it, and the slider shipped.
+P|We ran the new filter internally for ==one month== before release. ==Nobody asked for the old dropdown back==, and finding assets was ==**faster and smoother**==. That settled it, and the slider shipped.
 
 ROW|divider
 AT|06|How it shipped
 ROW|center-l
 H3|==Building it to last==
-P|To get the redesign built across web and mobile, I set up a **design system in Figma** and matched it with **live components in Storybook**, so designers and developers worked from the same parts. Every color pair in the app went through an **accessibility check**, with contrast ratios noted right on the screens.
+P|To get the redesign built across web and mobile, I set up a ==**design system in Figma**== and matched it with ==**live components in Storybook**==, so designers and developers worked from the same parts. Every color pair in the app went through an ==**accessibility check**==, with contrast ratios noted right on the screens.
 
 ROW|wide
 I|design-system.webp|panel|Geoforce design system in Figma: input states in light and dark, next to a button spacing chart
@@ -168,5 +168,5 @@ ROW|divider
 AT|08|What I learned
 ROW|center-l
 H3|==What I'd take to the next project==
-P|Interviews and analytics answered different questions. Customers told me what they wanted from the map, and they were right. They also told me filters were a good idea, and they were right about that too, but only the session recordings showed that the filter they already had wasn't working. _I'd use both from day one again, and check one against the other before deciding anything big._
+P|Interviews and analytics answered different questions. Customers told me what they wanted from the map, and they were right. They also told me filters were a good idea, and they were right about that too, but only the session recordings showed that the filter they already had wasn't working. ==**I'd use both from day one again, and check one against the other before deciding anything big.**==
 P|Data also made the hard conversation easier. Telling leadership to replace a feature during a risky redesign would have been an opinion. Showing that ==56%== of people opened it and left without using it turned it into a decision the team could agree on, and the month of internal testing gave everyone a way to check it before customers saw it.
