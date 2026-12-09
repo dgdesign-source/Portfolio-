@@ -925,13 +925,30 @@ def build_design_system(cases):
     return page(f"Design system — {SITE['name']}", "Tokens and components for Dan Guo’s portfolio site.", body, p)
 
 
+def write_sitemap():
+    """List every built page in sitemap.xml for the custom domain."""
+    domain = SITE.get("domain", "danguodesign.com")
+    urls = []
+    for root, _, files in os.walk(OUT):
+        for fn in files:
+            if fn == "index.html":
+                rel = os.path.relpath(os.path.join(root, fn), OUT).replace(os.sep, "/")
+                urls.append("https://" + domain + "/" + rel[: -len("index.html")])
+    body = "".join(f"<url><loc>{u}</loc></url>" for u in sorted(urls))
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n")
+
+
 def main():
     cases = [parse(os.path.join(ROOT, "content", f"{n}.txt")) for n in ORDER]
     process_thumbs()
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     # custom domain for GitHub Pages (also set under repo Settings > Pages > Custom domain)
+    domain = SITE.get("domain", "danguodesign.com")
     with open(os.path.join(OUT, "CNAME"), "w") as f:
-        f.write(SITE.get("domain", "danguodesign.com") + "\n")
+        f.write(domain + "\n")
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: https://{domain}/sitemap.xml\n")
     for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png", "topo.svg"):
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
@@ -963,3 +980,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    write_sitemap()
