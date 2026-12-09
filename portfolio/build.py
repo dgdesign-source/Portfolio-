@@ -29,7 +29,10 @@ SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations
          "href": "https://www.behance.net/gallery/87672995/SHO-Sushi-app-design", "cta": "View on Behance"},
         {"title": "Illustration and infographics", "desc": "Infographics and illustrations that help a corporate client explain data to employees and on social media.",
          "img": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/5134d582749925.5dabfba9b2d54.png", "pos": "50% 78%",
-         "href": "https://www.behance.net/gallery/82749925/Illustration-Infographics", "cta": "View on Behance"}]
+         "href": "https://www.behance.net/gallery/82749925/Illustration-Infographics", "cta": "View on Behance"},
+        {"title": "Isometric city", "desc": "An illustration concept for a corporate client, showing how Calgary's oil and gas industry reaches everyday life.",
+         "img": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/18354487031699.5dae96c4e9daf.png", "pos": "50% 70%",
+         "href": "https://www.behance.net/gallery/87031699/Isometric-city", "cta": "View on Behance"}]
 
 DOWNLOAD = "--download" in sys.argv
 
