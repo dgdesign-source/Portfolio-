@@ -26,7 +26,10 @@ ORDER = ["bolster", "geoforce", "smartops", "sprint"]  # intranet hidden: add "i
 GATED = []  # cards for case studies shared on request (title, kind, thumb, note)
 SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations and membership in one app.",
          "img": S3 + "/624541c51325818baceb67be/QVTq8Upfme4JGa9R.png",
-         "href": "https://www.behance.net/gallery/87672995/SHO-Sushi-app-design", "cta": "View on Behance"}]
+         "href": "https://www.behance.net/gallery/87672995/SHO-Sushi-app-design", "cta": "View on Behance"},
+        {"title": "Illustration and infographics", "desc": "Infographics and illustrations that help a corporate client explain data to employees and on social media.",
+         "img": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/5134d582749925.5dabfba9b2d54.png", "pos": "50% 78%",
+         "href": "https://www.behance.net/gallery/82749925/Illustration-Infographics", "cta": "View on Behance"}]
 
 DOWNLOAD = "--download" in sys.argv
 
@@ -512,10 +515,20 @@ def shelf(title, sub, items):
 def build_home(cases):
     p = ""
     items = [case_card(c, p) for c in cases] + [gated_card(g, p) for g in GATED]
-    side = "".join(f"""<section class="side">
-  <img src="{asset(s['img'], p)}" alt="" loading="lazy">
+    side_items = "".join(f"""<li class="side-card">
+  <img src="{asset(s['img'], p)}" alt="" loading="lazy" style="object-position:{s.get('pos', '50% 50%')}">
   <div><p class="kind">Side project</p><h3>{html.escape(s['title'])}</h3><p>{html.escape(s['desc'])}</p><a class="btn btn-secondary" href="{s['href']}">{html.escape(s['cta'])}</a></div>
-</section>""" for s in SIDE)
+</li>""" for s in SIDE)
+    side = f"""<section class="shelf-section side-section" data-shelf aria-label="Side projects">
+  <div class="sec-head">
+    <div><h2>Side projects</h2></div>
+    <div class="shelf-nav">
+      <button type="button" class="icon-btn" data-prev aria-label="Previous side project">{ARROW_L}</button>
+      <button type="button" class="icon-btn" data-next aria-label="Next side project">{ARROW_R}</button>
+    </div>
+  </div>
+  <ol class="shelf side-shelf">{side_items}</ol>
+</section>"""
     body = f"""<section class="about-bento home-bento" aria-label="About Dan">
 {bento_top(p, f'<a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="{p}about/index.html">More about me</a>', HOME_INTRO)}
 </section>
