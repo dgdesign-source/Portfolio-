@@ -9,6 +9,10 @@ Edit case studies in content/*.txt and settings in SITE below, then rebuild.
 import html, os, re, sys, shutil, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# A short hash of the stylesheet, added to its URL so browsers fetch the new file after each change
+import hashlib
+with open(os.path.join(ROOT, "src", "style.css"), "rb") as _f:
+    CSS_VER = hashlib.md5(_f.read()).hexdigest()[:8]
 OUT = os.path.join(ROOT, "site")
 S3 = "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5f9b8b8525654400048afe9f"
 S3T = "https://uxfolio-prod.s3.us-east-1.amazonaws.com/uploads/processed/5f9b8b8525654400048afe9f/project"
@@ -441,7 +445,7 @@ def page(title, desc, body, prefix, current="", head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={CSS_VER}">
 {head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
