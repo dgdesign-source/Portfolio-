@@ -1,0 +1,117 @@
+META|slug=design-with-ai
+META|id=design-with-ai
+META|title=How I design with AI
+META|subtitle=How I built AI into every stage of my work as the only designer on a small energy software team, from research to a design system other people could build from.
+META|hero_title=One designer, // _AI at every stage_
+META|hero_subtitle=How I learn, research, scope, prototype and systematize with AI, // and where I keep the judgment calls.
+META|tags=AI workflow, Design systems, Prototyping, Energy
+META|layout=rows
+META|accent=#B9A6F2,#D2C6F7,#231C33,#17112A
+META|assets=local
+META|page=wide
+META|timeline_title=On this page
+
+AT|01|Overview
+ROW|wide
+FACTS|Role::Product designer, sole full-time designer;Timeline::Mar 2025 to Nov 2026;Company::Arcobi, formerly Arcus Power;Tools::Claude, ChatGPT, Figma AI, Figma
+
+ROW|center-l
+H3|==Context==
+P|One designer, a small cross-functional team, and more projects at once than one person could cover the usual way. I was designing new products, supporting a rebrand and keeping a design system alive, often in the same week. Research took days, a polished prototype took about three, and reviews waited on both.
+P|So I made AI part of ==**every stage of the work**==. This page is about how I work rather than what I built: the products are under NDA, so every diagram here is my own process, drawn from scratch.
+
+ROW|divider
+AT|02|Learn
+ROW|center-l
+H3|==Test on real work, keep what holds up==
+P|I learn a new AI tool by giving it ==**a small, real task**== from my current project. Demos show what a tool can do on a good day. A real task shows where it breaks. A tool reaches the team only after it has held up more than once.
+
+ROW|wide
+SVG|learning-loop.svg
+
+ROW|center-l
+P|This is how Claude, ChatGPT and Figma AI each found a place in my week, and why colleagues in other teams started using the same workflows on their own.
+
+ROW|divider
+AT|03|Research
+ROW|center-l
+H3|==Faster to a first picture, slower to a conclusion==
+P|Energy markets are dense with rules and jargon. I used AI to get up to speed on the domain and do the first pass of research, then spent my own time on the parts that need judgment. I walked into expert conversations ==**already speaking their language**==, so the time went on real questions instead of definitions.
+
+ROW|wide
+SVG|research-split.svg
+
+ROW|divider
+AT|04|Scope
+ROW|center-l
+H3|==From rough idea to agreed plan==
+P|I've worked on both sides of scoping: partnering with product managers who owned requirements, and, on my last project at Arcobi, ==**acting as project PM myself**==. AI helps in two places. I ask it to argue with a draft plan: what's missing, what breaks, which user gets stuck. And I build ==**a clickable prototype early**==, so the team agrees on something they can use instead of a paragraph they each read differently.
+P|The full story of that last project is its own case study: ==**[Power market data inside Claude and ChatGPT](../arcobi-mcp/index.html)**==, from PRD to public launch in one month.
+
+ROW|divider
+AT|05|Prototype
+ROW|center-l
+H3|==Review the real thing, early==
+P|I can't show the prototypes, so here is how I build them. Every prototype goes through ==**the same five steps**==, and each step ends with a check, so speed never comes at the cost of quality.
+
+ROW|wide
+SVG|prototype-method.svg
+
+ROW|cols-2
+H4|Frame the question
+P|Before I build anything, I write one sentence: the decision this prototype has to help the team make. If I can't write it, I'm not ready to build. It also tells me what to leave out.
+COL
+H4|Feed the context
+P|Every prototype starts from the same inputs: the AI-ready design system, sample data in the same shape as the real thing, and the user flow and edge cases agreed during scoping.
+
+ROW|center-l
+H4|The prompt structure
+P|The prompt follows a fixed structure. Here it is with the project details removed.
+CODE|Role: Build a clickable prototype for [user role].;;Decision to support: [the one sentence from step 1];;Design system: Follow design-system.md. Use only its tokens and components.;;Data: Use sample.csv. Do not invent values.;;Must include: [controls], [calculations], [export];;Out of scope: [what this prototype will not answer];;Before you finish: List every design-system rule you could not follow.
+
+ROW|cols-2
+H4|Generate and wire
+P|Claude produces the first version. Then I make it behave: ==**working calculations, settings that persist and results people can export**==. A static screen answers "does it look right?" A working prototype answers "does this work for my task?"
+COL
+H4|Verify, then review in the room
+P|Before anyone sees it, I check that it answers the question, that data scientists agree the numbers behave, that every control works, that it uses only design-system tokens, and contrast, labels and keyboard order by hand. Then I bring ==**several working directions**== to the review, and stakeholders decide in the meeting.
+
+ROW|divider
+AT|06|Systematize
+ROW|center-l
+H3|==A design system other people can build with==
+P|I built the design system in Figma from scratch. Then I rebuilt it as ==**plain files an AI reads before it builds anything**==, so the system works with no Figma access at all.
+P|Left alone, AI tools guess. They invent token names, drift from the brand within a session and forget earlier decisions in the next one. I based the fix on Hardik Pandya's article [Expose your design system to LLMs](https://hvpandya.com/llm-design-systems): write the system down in a form the AI can look up, so it stops guessing. I adapted that into one Markdown document with an AI guidance section that tells agents how to use it.
+
+ROW|wide
+SVG|design-system-parts.svg
+
+ROW|center-l
+P|A design system succeeds when people outside design use it. ==**A product manager built a branded market-data dashboard on their own.**== Engineers used the document to generate branded dashboards for the MCP early access.
+
+ROW|wide
+SVG|design-system-flow.svg
+
+ROW|divider
+AT|07|Judgment
+ROW|center-l
+H3|==What I hand to AI, and what I keep==
+P|AI makes a lot of output cheap. Choosing which output is right stays my job. The line moves as tools improve, but the right-hand column doesn't shrink, because it's where the accountability sits.
+
+ROW|cols-2
+H4|I hand to AI
+UL|First drafts of specs, summaries and flows;Variations on a layout or a flow;Domain explanations to get me started;Edge cases and stress tests of a plan;Production work inside the design system;Clickable prototypes
+COL
+H4|I keep
+UL|Deciding what problem we're solving;Choosing between options, and explaining why;Checking facts with the experts;Judging which risks matter;Setting the system's rules;What we test, with whom, and what we learn
+
+ROW|center-l
+H4|Where AI fell short
+UL|**Close isn't the same as correct.** Generated screens looked on-brand at a glance but drifted in the details, so I added explicit usage rules and examples, and I still review anything that ships.;**Accessibility isn't automatic.** Accessibility guidance went into the rules, and the final check stayed manual.;**A fast prototype can still be the wrong one.** Speed made it tempting to build before the question was clear, which is why every prototype now starts with one written question.
+
+ROW|divider
+AT|08|Reflection
+ROW|center-l
+H3|==What changed, and what I'd do next==
+P|The biggest change was ==**where my time went**==. Less of it went to production, and more went to framing problems, aligning people and checking quality.
+P|If I did it again, I'd measure from day one: time per prototype, review rounds and who used the system, so the story rests on data instead of memory. Next, I want to see how far this goes on a larger team, where the AI-ready design system becomes shared infrastructure instead of one designer's toolkit.
