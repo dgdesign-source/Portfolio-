@@ -749,7 +749,12 @@ BENTO_SCRIPT = """<script>
       el.textContent=words[w].slice(0,n);
       setTimeout(step,wait);
     })();
-  } else if(el) { document.querySelector('.bento-caret').style.display='none'; }
+  } else if(el) {
+    // Reduce Motion is on: no typing animation or caret, just swap the whole word every few seconds
+    document.querySelector('.bento-caret').style.display='none';
+    var all=el.getAttribute('data-roles').split('|'), k=0;
+    setInterval(function(){ k=(k+1)%all.length; el.textContent=all[k]; },2600);
+  }
   var d=document.querySelector('[data-date]'), c=document.querySelector('[data-clock]');
   if(window.Intl&&c){
     var tz='America/Edmonton';
