@@ -22,7 +22,8 @@ SITE = {
     "role": "Product designer",
     "email": os.environ.get("PORTFOLIO_EMAIL", "hello@example.com"),
     "linkedin": "https://www.linkedin.com/in/dan-guo/",
-    "resume": S3 + "/Resume_Product_Designer_Dan_Guo_2026_d8G.pdf",
+    # The resume PDF lives in src/ and is published under a web-safe name (no spaces)
+    "resume": "local:assets/Dan_Guo_Resume_Product_Designer_2026.pdf",
     "url": "",  # set to https://yourdomain.com once live, for social previews
     "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
@@ -110,6 +111,8 @@ def asset(url, prefix):
     """Local copy if downloaded, otherwise the original remote URL."""
     if url.startswith("thumb:"):
         return prefix + thumb_out(url[6:])
+    if url.startswith("local:"):
+        return prefix + url[6:]
     if not url.startswith("http") or "uxfolio" not in url:
         return url
     rel = local_name(url)
@@ -982,6 +985,9 @@ def main():
         f.write(domain + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: https://{domain}/sitemap.xml\n")
+    resume_src = os.path.join(ROOT, "src", "Resume_Product Designer_Dan Guo_2026.pdf")
+    if os.path.exists(resume_src):
+        shutil.copy(resume_src, os.path.join(OUT, SITE["resume"][6:]))
     for name in ("style.css", "favicon.svg", "Dglogo.png", "dan-profile.png", "topo.svg"):
         src = os.path.join(ROOT, "src", name)
         if os.path.exists(src):
