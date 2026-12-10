@@ -74,7 +74,7 @@ H4|Generate and wire
 P|Claude produces the first version. Then I make it behave: ==**working calculations, settings that persist and results people can export**==. A static screen answers "does it look right?" A working prototype answers "does this work for my task?"
 COL
 H4|Verify, then review in the room
-P|Before anyone sees it, I check that it answers the question, that data scientists agree the numbers behave, that every control works, that it uses only design-system tokens, and contrast, labels and keyboard order by hand. Then I bring ==**several working directions**== to the review, and stakeholders decide in the meeting.
+P|Before anyone sees it, I check that it answers the question, that data scientists agree the numbers behave, that every control works, that it uses only design-system tokens, and that it passes an accessibility check, which Claude runs and I review. Then I bring ==**several working directions**== to the review, and stakeholders decide in the meeting.
 
 ROW|divider
 AT|06|Systematize
@@ -107,11 +107,11 @@ UL|Deciding what problem we're solving;Choosing between options, and explaining 
 
 ROW|center-l
 H4|Where AI fell short
-UL|**Close isn't the same as correct.** Generated screens looked on-brand at a glance but drifted in the details, so I added explicit usage rules and examples, and I still review anything that ships.;**Accessibility isn't automatic.** Accessibility guidance went into the rules, and the final check stayed manual.;**A fast prototype can still be the wrong one.** Speed made it tempting to build before the question was clear, which is why every prototype now starts with one written question.
+UL|**Close isn't the same as correct.** Generated screens looked on-brand at a glance but drifted in the details, so I added explicit usage rules and examples, and I still review anything that ships.;**Not connected to the codebase.** The AI-ready design system and the prototypes weren't connected to the frontend codebase, so every change still needed a manual approval and a manual push to production. Developers were hesitant to adopt the approach until they had more time to test it.;**A fast prototype can still be the wrong one.** Speed made it tempting to build before the question was clear, which is why every prototype now starts with one written question.
 
 ROW|divider
 AT|08|Reflection
 ROW|center-l
 H3|==What changed, and what I'd do next==
 P|The biggest change was ==**where my time went**==. Less of it went to production, and more went to framing problems, aligning people and checking quality.
-P|If I did it again, I'd measure from day one: time per prototype, review rounds and who used the system, so the story rests on data instead of memory. Next, I want to see how far this goes on a larger team, where the AI-ready design system becomes shared infrastructure instead of one designer's toolkit.
+P|If I did it again, I'd measure from day one: time per prototype, review rounds and who used the system, so the story rests on data instead of memory. I'd also connect the design system to the frontend codebase sooner and give developers a small pilot, so they could test the approach before committing to it. Next, I want to see how far this goes on a larger team, where the AI-ready design system becomes shared infrastructure instead of one designer's toolkit.
