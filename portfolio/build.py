@@ -22,7 +22,7 @@ SITE = {
     "url": "",  # set to https://yourdomain.com once live, for social previews
     "bio": "A product designer is motivated by a passion for crafting intuitive, user-focused experiences that create a significant impact. I thrive in both collaborative teams and independent settings, developing elegant solutions for complex challenges.",
 }
-ORDER = ["bolster", "geoforce", "smartops", "sprint"]  # intranet hidden: add "intranet" back to show it again
+ORDER = ["arcobi-mcp", "bolster", "geoforce", "design-with-ai", "smartops", "sprint"]  # intranet hidden: add "intranet" back to show it again
 GATED = []  # cards for case studies shared on request (title, kind, thumb, note)
 SIDE = [{"title": "Sushi restaurant mobile app", "desc": "Ordering, reservations and membership in one app.",
          "img": S3 + "/624541c51325818baceb67be/QVTq8Upfme4JGa9R.png",
@@ -43,6 +43,8 @@ THUMB_FILES = {
     "company-intranet": "Company intranet-thumb.jpg",
     "bolster": "construction platform-thumb.jpg",
     "geoforce": "Let the data make the hard call-thumb.jpg",
+    "arcobi-mcp": "Arcobi MCP-thumb.jpg",
+    "design-with-ai": "Design with AI-thumb.jpg",
 }
 THUMB_WIDTH = 2220  # twice the widest card, so they stay sharp but light
 
@@ -52,6 +54,8 @@ SUMMARIES = {
     "six-hour-design-sprint": "A mobile trivia game concept that uses role-playing game mechanics to make learning more engaging for students and teachers.",
     "bolster": "A construction and renovation platform for contractors and homeowners who don't like software. I designed every screen around how they already work, from plain-language pipelines to a full estimate spreadsheet on the phone.",
     "geoforce": "Geoforce's asset tracking app was losing customers. Session data showed most people opened the old time filter and left without using it, which gave me the case to replace it instead of restyling it.",
+    "arcobi-mcp": "As project PM and designer, I took Arcobi's MCP early access from first requirements to a public launch inside Claude and ChatGPT in one month. Users then told us the data window I'd chosen was too short.",
+    "design-with-ai": "How I built AI into every stage of my design work as the only designer on the team, from research and scoping to prototypes and a design system other people could build from.",
     "company-intranet": "A custom intranet that keeps the company's employee directory and internal information current, in one place.",
 }
 
@@ -119,6 +123,7 @@ def asset(url, prefix):
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\[(.+?)\]\(((?:https?://|\.\./)[^)\s]+)\)", r'<a href="\2">\1</a>', s)  # [text](https://link)
     s = re.sub(r"==(.+?)==", r'<span class="hl">\1</span>', s)       # accent words
     s = re.sub(r"!!(.+?)!!", r'<span class="tag-bad">\1</span>', s)   # "Pain points" style label
     s = re.sub(r"\+\+(.+?)\+\+", r'<span class="tag-good">\1</span>', s)  # "Needs" style label
@@ -284,6 +289,14 @@ def render_rows(cs, prefix):
             cls = "x-fig x-video" + "".join(f" {o}" for o in opt.split(",") if o)
             return (f'<figure class="{cls}"><video src="{src}" poster="{poster}" autoplay muted loop playsinline '
                     f'preload="metadata" aria-label="{html.escape(alt)}"></video></figure>')
+        if tag == "SVG":
+            # SVG|file.svg  a line diagram from src/<slug>/, inlined so it uses the site's colors and fonts
+            with open(os.path.join(ROOT, "src", cs["slug"], val.strip()), encoding="utf-8") as f:
+                return f'<figure class="x-fig x-svg">{f.read().strip()}</figure>'
+        if tag == "CODE":
+            # CODE|line one;;line two  a short code or prompt sample, lines separated by ;;
+            lines = "\n".join(html.escape(l) for l in val.split(";;"))
+            return f'<pre class="x-code"><code>{lines}</code></pre>'
         if tag in ("H3", "H4", "H5"):
             lv = {"H3": 2, "H4": 3, "H5": 4}[tag]
             return f"<h{lv}>{inline(val)}</h{lv}>"

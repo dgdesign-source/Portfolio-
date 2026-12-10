@@ -1,0 +1,79 @@
+META|slug=arcobi-mcp
+META|id=arcobi-mcp
+META|title=One month from requirements to power market data in Claude and ChatGPT
+META|subtitle=How I took Arcobi's MCP early access from first requirements to a public launch as project PM and designer, and what users told us next.
+META|hero_title=Power market data, // _inside_ Claude and ChatGPT
+META|hero_subtitle=One month from first requirements to a public launch, // as _project PM and designer_.
+META|tags=AI product, MCP, Energy, Product management
+META|layout=rows
+META|accent=#F2B66D,#F7CE97,#2E2313,#1F1708
+META|assets=local
+META|page=wide
+META|timeline_title=On this page
+
+AT|01|Overview
+ROW|wide
+FACTS|Role::Project PM and product designer;Timeline::Sep 1 to Oct 1, 2026;Company::Arcobi, formerly Arcus Power;Scope::Requirements, PRD, backlog, delivery plan, onboarding journey, testing, launch
+
+ROW|center-l
+H3|==Context==
+P|Power market analysis is slow to assemble. Traders, operators and analysts pull data with Python scripts, run SQL queries and finish the work in spreadsheets. Arcobi had years of curated North American market data. The question was how to put it where people already think and ask questions: ==**inside an AI assistant**==.
+P|Arcobi-MCP connects that data to Claude and ChatGPT through the Model Context Protocol. I ran the early access as ==**project PM and designer**==, with no dedicated development resources and one month to launch. The product is under NDA, so this page shows the decisions, the plan and the demos Arcobi released publicly.
+
+ROW|divider
+AT|02|Decisions
+ROW|center-l
+H3|==Start with outage data==
+P|When an outage happens, operators and analysts have to find out what happened, and quickly. That question already sits in their day-to-day work. Leading with ==**outage data**== meant the MCP answered something they ask anyway, so it fit their existing workflow from the first conversation instead of asking them to build a new habit.
+
+ROW|center-l
+H3|==Test the data window, then listen==
+P|My hypothesis was that users mostly need the recent picture and the current trend. A ==**60-day rolling window**== would keep every answer focused on what's happening now, so I proposed trimming the data from 120 days to 60. We ran it as an ==**A/B test**==: 60 days against 120.
+P|Early-access users pointed somewhere else. They asked for ==**a full year, 365 days of data**==. Power market users want as much history as they can get, because more data makes their forecasts and analysis more accurate.
+P|The hypothesis didn't hold, and that was the useful result. The request for a full year became the clearest input for the next phase.
+
+ROW|divider
+AT|03|The journey
+ROW|center-l
+H3|==From invite to first question==
+P|An MCP only works if people get connected. I designed the path from receiving early access to asking the first question, and kept it as short as I could. Each participant gets ==**their own access key**==, which I worked out with the backend architect so every key traces to one person and we could watch usage per participant. A setup guide walks people through connecting Claude or ChatGPT without help. The first conversation starts with a question they already ask.
+
+ROW|wide
+SVG|journey.svg
+
+ROW|divider
+AT|04|The plan
+ROW|center-l
+H3|==One month, one deliverable a week==
+P|With no dedicated developers, the plan had to be tight. I wrote the PRD, kept the backlog and set a delivery plan where ==**every week ended with something the team could sign off**==. The chart below is a recreated version of that plan. The items are illustrative, and the real backlog is under NDA.
+
+ROW|wide
+SVG|delivery-plan.svg
+CAP|The work I owned as PM and designer is highlighted. Each diamond is a weekly deliverable.
+
+ROW|divider
+AT|05|Launch
+ROW|center-l
+H3|==Live in Claude and ChatGPT==
+P|The early access launched as ==**Arcobi-MCP**==, bringing power market data into Claude and ChatGPT, starting with ERCOT, the Texas grid. Arcobi announced it publicly with a demo for each assistant.
+
+ROW|split
+I|demo-claude.jpg||Arcobi-MCP in Claude: Houston's daily peak price and ERCOT generation outages charted together from one prompt
+COL
+H4|In Claude
+P|One prompt asks for 60 days of Houston's daily peak real-time price and total generation outages, charted together with a read on how closely they move. The chart, the correlation and a plain-language summary come back in the same conversation, ==**with no exports and no spreadsheet**==.
+
+ROW|split
+I|demo-chatgpt.jpg||Arcobi-MCP in ChatGPT: an interactive ERCOT hourly price dashboard with load zone, market and day filters
+COL
+H4|In ChatGPT
+P|One prompt works through ERCOT hourly prices across eight load zones and builds an ==**interactive dashboard inside the chat**==. Users filter by load zone, switch between day-ahead and real-time markets and compare weekdays with weekends. This demo ran on the 120-day version from the A/B test.
+P|[Watch the launch demo on LinkedIn](https://lnkd.in/p/dgVMW4rt)
+
+ROW|divider
+AT|06|What I learned
+ROW|center-l
+H3|==What I'd take to the next project==
+P|==**Fit the habit before adding features.**== Starting with outage data worked because operators already ask what happened after an outage. The MCP didn't need them to change how they work.
+P|==**Test the reasonable assumption.**== A 60-day window made sense on paper. Users asked for a full year. I'd rather find that out in early access than after a wide launch.
+P|==**At this size, PM and design are one job.**== Writing the PRD and designing the journey together meant scope and experience were decided in the same room, which is how a small team delivered in a month.
