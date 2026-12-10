@@ -798,7 +798,7 @@ main > section.x-after-wide { --page: 92rem; max-width: 92rem; }
 @media (max-width: 760px) { .shelf.side-shelf:not(.grid) { grid-auto-columns: 82vw; gap: var(--space-4); } }
 
 /* ---------- line diagrams and code samples (Arcobi case studies) ---------- */
-.x-svg svg { display: block; width: 100%; height: auto; max-width: 56rem; margin-inline: auto; }
+.x-svg svg { display: block; width: 100%; height: auto; max-width: 56rem; margin: 0; }
 .x-page-wide .x-svg { width: 100%; }
 @media (max-width: 860px) { .x-svg { overflow-x: auto; } .x-svg svg { min-width: 36rem; } }
 .x-code { margin: var(--space-5) 0 0; padding: var(--space-5); background: var(--bg-raised); border-radius: var(--radius-md); overflow-x: auto; }

@@ -32,7 +32,7 @@ def svg(w, h, label, body, uid):
               f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{EDGE}"/></marker>'
               f'<marker id="{uid}-arrow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" '
               f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{BRAND}"/></marker></defs>')
-    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}" xmlns="http://www.w3.org/2000/svg" '
+    return (f'<svg viewBox="24 0 {w-48} {h}" role="img" aria-label="{esc(label)}" xmlns="http://www.w3.org/2000/svg" '
             f'font-family="inherit">{marker}{body}</svg>\n')
 
 
@@ -70,12 +70,13 @@ def steps(uid, title, items, gates=None, loop=False):
     n = len(items)
     left, right = 24, 736
     span = (right - left) / n
-    cy, s = 92, 26
+    dy = 14 if loop else 0
+    cy, s = 92 + dy, 26
     xs = [left + span * (i + 0.5) for i in range(n)]
     body = [text(24, 30, title, 15, INK, 600)]
     if loop:  # a dashed line back from the last step to the first
-        body.append(arrow(f"M{xs[-1]:g} {cy-s-2}V64H{xs[0]:g}V{cy-s-3}", uid, brand=True, dash=True))
-        body.append(text((xs[0] + xs[-1]) / 2, 56, "next tool", 11.5, QUIET, anchor="middle", mono=True))
+        body.append(arrow(f"M{xs[-1]:g} {cy-s-2}V{cy-s-16}H{xs[0]:g}V{cy-s-3}", uid, brand=True, dash=True))
+        body.append(text((xs[0] + xs[-1]) / 2, cy - s - 22, "next tool", 11.5, QUIET, anchor="middle", mono=True))
     for i in range(n - 1):
         body.append(arrow(f"M{xs[i]+s+10:g} {cy}H{xs[i+1]-s-10:g}", uid))
     if gates:
@@ -84,14 +85,14 @@ def steps(uid, title, items, gates=None, loop=False):
         x = xs[i]
         body.append(f'<rect x="{x-s:g}" y="{cy-s}" width="{2*s}" height="{2*s}" rx="4" fill="none" stroke="{EDGE}" stroke-width="1.25"/>')
         body.append(icon(ic, round(x), cy))
-        body.append(text(x, 142, f"{i+1:02d}", 11.5, QUIET, anchor="middle", mono=True))
-        body.append(text(x, 164, name, 15, INK, 600, "middle"))
-        body.append(text(x, 184, d1, 11.5, QUIET, anchor="middle"))
-        body.append(text(x, 200, d2, 11.5, QUIET, anchor="middle"))
+        body.append(text(x, 142 + dy, f"{i+1:02d}", 11.5, QUIET, anchor="middle", mono=True))
+        body.append(text(x, 164 + dy, name, 15, INK, 600, "middle"))
+        body.append(text(x, 184 + dy, d1, 11.5, QUIET, anchor="middle"))
+        body.append(text(x, 200 + dy, d2, 11.5, QUIET, anchor="middle"))
         if gates:
             body.append(f'<path d="M{x:g} 216l6 6l-6 6l-6 -6z" fill="{BRAND}"/>')
             body.append(text(x, 248, gates[i], 11.5, INK, anchor="middle"))
-    return svg(760, 272 if gates else 222, title, "".join(body), uid)
+    return svg(760, (272 if gates else 222) + dy, title, "".join(body), uid)
 
 
 def learning_loop():
